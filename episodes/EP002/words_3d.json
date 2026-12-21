@@ -1,0 +1,1017 @@
+[
+  {
+    "word": "A",
+    "start": 0.04,
+    "end": 0.117
+  },
+  {
+    "word": "lawyer",
+    "start": 0.127,
+    "end": 0.369
+  },
+  {
+    "word": "signed",
+    "start": 0.379,
+    "end": 0.601
+  },
+  {
+    "word": "a",
+    "start": 0.611,
+    "end": 0.676
+  },
+  {
+    "word": "deal",
+    "start": 0.671,
+    "end": 0.863
+  },
+  {
+    "word": "to",
+    "start": 0.873,
+    "end": 0.944
+  },
+  {
+    "word": "take",
+    "start": 0.954,
+    "end": 1.156
+  },
+  {
+    "word": "a",
+    "start": 1.166,
+    "end": 1.231
+  },
+  {
+    "word": "90-year-old",
+    "start": 1.196,
+    "end": 1.892
+  },
+  {
+    "word": "woman's",
+    "start": 1.902,
+    "end": 2.175
+  },
+  {
+    "word": "house",
+    "start": 2.185,
+    "end": 2.427
+  },
+  {
+    "word": "the",
+    "start": 2.437,
+    "end": 2.528
+  },
+  {
+    "word": "day",
+    "start": 2.538,
+    "end": 2.689
+  },
+  {
+    "word": "she",
+    "start": 2.699,
+    "end": 2.861
+  },
+  {
+    "word": "died.",
+    "start": 2.871,
+    "end": 3.184
+  },
+  {
+    "word": "Except",
+    "start": 3.32,
+    "end": 3.582
+  },
+  {
+    "word": "he",
+    "start": 3.592,
+    "end": 3.657
+  },
+  {
+    "word": "died",
+    "start": 3.663,
+    "end": 3.875
+  },
+  {
+    "word": "first.",
+    "start": 3.885,
+    "end": 4.258
+  },
+  {
+    "word": "In",
+    "start": 4.41,
+    "end": 5.551
+  },
+  {
+    "word": "1965,",
+    "start": 5.622,
+    "end": 6.53
+  },
+  {
+    "word": "47-year-old",
+    "start": 6.54,
+    "end": 6.802
+  },
+  {
+    "word": "French",
+    "start": 6.812,
+    "end": 7.145
+  },
+  {
+    "word": "lawyer",
+    "start": 7.155,
+    "end": 7.519
+  },
+  {
+    "word": "Andr\u00e9",
+    "start": 7.549,
+    "end": 7.952
+  },
+  {
+    "word": "Raffray",
+    "start": 7.973,
+    "end": 8.174
+  },
+  {
+    "word": "thought",
+    "start": 8.184,
+    "end": 8.285
+  },
+  {
+    "word": "he",
+    "start": 8.295,
+    "end": 8.568
+  },
+  {
+    "word": "found",
+    "start": 8.578,
+    "end": 8.643
+  },
+  {
+    "word": "the",
+    "start": 8.648,
+    "end": 8.88
+  },
+  {
+    "word": "deal",
+    "start": 8.921,
+    "end": 8.986
+  },
+  {
+    "word": "of",
+    "start": 8.992,
+    "end": 9.057
+  },
+  {
+    "word": "a",
+    "start": 9.042,
+    "end": 9.486
+  },
+  {
+    "word": "lifetime.",
+    "start": 9.66,
+    "end": 9.811
+  },
+  {
+    "word": "Under",
+    "start": 9.821,
+    "end": 10.073
+  },
+  {
+    "word": "French",
+    "start": 10.083,
+    "end": 10.325
+  },
+  {
+    "word": "law,",
+    "start": 10.345,
+    "end": 10.476
+  },
+  {
+    "word": "you",
+    "start": 10.486,
+    "end": 10.587
+  },
+  {
+    "word": "can",
+    "start": 10.598,
+    "end": 10.759
+  },
+  {
+    "word": "pay",
+    "start": 10.769,
+    "end": 10.91
+  },
+  {
+    "word": "an",
+    "start": 10.92,
+    "end": 11.233
+  },
+  {
+    "word": "elderly",
+    "start": 11.243,
+    "end": 11.616
+  },
+  {
+    "word": "homeowner",
+    "start": 11.627,
+    "end": 11.949
+  },
+  {
+    "word": "monthly",
+    "start": 11.96,
+    "end": 12.302
+  },
+  {
+    "word": "cash",
+    "start": 12.313,
+    "end": 12.413
+  },
+  {
+    "word": "in",
+    "start": 12.424,
+    "end": 12.878
+  },
+  {
+    "word": "exchange",
+    "start": 12.888,
+    "end": 13.019
+  },
+  {
+    "word": "for",
+    "start": 13.029,
+    "end": 13.493
+  },
+  {
+    "word": "inheriting",
+    "start": 13.503,
+    "end": 13.624
+  },
+  {
+    "word": "their",
+    "start": 13.634,
+    "end": 14.068
+  },
+  {
+    "word": "apartment",
+    "start": 14.078,
+    "end": 14.189
+  },
+  {
+    "word": "when",
+    "start": 14.199,
+    "end": 14.27
+  },
+  {
+    "word": "they",
+    "start": 14.28,
+    "end": 14.552
+  },
+  {
+    "word": "pass",
+    "start": 14.562,
+    "end": 14.794
+  },
+  {
+    "word": "away.",
+    "start": 14.97,
+    "end": 15.311
+  },
+  {
+    "word": "Raffray",
+    "start": 15.321,
+    "end": 15.644
+  },
+  {
+    "word": "chose",
+    "start": 15.674,
+    "end": 15.916
+  },
+  {
+    "word": "Jeanne",
+    "start": 15.926,
+    "end": 16.38
+  },
+  {
+    "word": "Calment,",
+    "start": 16.572,
+    "end": 16.637
+  },
+  {
+    "word": "a",
+    "start": 16.592,
+    "end": 17.328
+  },
+  {
+    "word": "90-year-old",
+    "start": 17.338,
+    "end": 17.601
+  },
+  {
+    "word": "widow",
+    "start": 17.611,
+    "end": 17.752
+  },
+  {
+    "word": "with",
+    "start": 17.762,
+    "end": 17.934
+  },
+  {
+    "word": "no",
+    "start": 17.944,
+    "end": 18.236
+  },
+  {
+    "word": "heirs,",
+    "start": 18.257,
+    "end": 18.428
+  },
+  {
+    "word": "and",
+    "start": 18.438,
+    "end": 18.67
+  },
+  {
+    "word": "offered",
+    "start": 18.68,
+    "end": 18.781
+  },
+  {
+    "word": "her",
+    "start": 18.791,
+    "end": 19.941
+  },
+  {
+    "word": "2,500",
+    "start": 19.951,
+    "end": 20.264
+  },
+  {
+    "word": "francs",
+    "start": 20.274,
+    "end": 20.339
+  },
+  {
+    "word": "a",
+    "start": 20.315,
+    "end": 20.597
+  },
+  {
+    "word": "month,",
+    "start": 20.688,
+    "end": 20.9
+  },
+  {
+    "word": "about",
+    "start": 20.91,
+    "end": 21.152
+  },
+  {
+    "word": "five",
+    "start": 21.162,
+    "end": 21.424
+  },
+  {
+    "word": "hundred",
+    "start": 21.435,
+    "end": 21.828
+  },
+  {
+    "word": "dollars.",
+    "start": 21.98,
+    "end": 22.052
+  },
+  {
+    "word": "He",
+    "start": 22.062,
+    "end": 22.334
+  },
+  {
+    "word": "figured",
+    "start": 22.344,
+    "end": 22.506
+  },
+  {
+    "word": "she",
+    "start": 22.516,
+    "end": 22.667
+  },
+  {
+    "word": "had",
+    "start": 22.677,
+    "end": 22.909
+  },
+  {
+    "word": "maybe",
+    "start": 22.92,
+    "end": 23.071
+  },
+  {
+    "word": "three",
+    "start": 23.081,
+    "end": 23.323
+  },
+  {
+    "word": "years",
+    "start": 23.333,
+    "end": 23.616
+  },
+  {
+    "word": "left,",
+    "start": 23.676,
+    "end": 23.757
+  },
+  {
+    "word": "and",
+    "start": 23.767,
+    "end": 23.868
+  },
+  {
+    "word": "he",
+    "start": 23.878,
+    "end": 24.029
+  },
+  {
+    "word": "would",
+    "start": 24.039,
+    "end": 24.181
+  },
+  {
+    "word": "own",
+    "start": 24.191,
+    "end": 24.256
+  },
+  {
+    "word": "a",
+    "start": 24.251,
+    "end": 24.655
+  },
+  {
+    "word": "luxury",
+    "start": 24.665,
+    "end": 25.058
+  },
+  {
+    "word": "apartment",
+    "start": 25.068,
+    "end": 25.179
+  },
+  {
+    "word": "for",
+    "start": 25.19,
+    "end": 25.573
+  },
+  {
+    "word": "pennies.",
+    "start": 25.72,
+    "end": 25.958
+  },
+  {
+    "word": "Except",
+    "start": 25.968,
+    "end": 26.079
+  },
+  {
+    "word": "she",
+    "start": 26.089,
+    "end": 26.281
+  },
+  {
+    "word": "didn't",
+    "start": 26.291,
+    "end": 26.473
+  },
+  {
+    "word": "die",
+    "start": 26.483,
+    "end": 26.574
+  },
+  {
+    "word": "at",
+    "start": 26.584,
+    "end": 27.169
+  },
+  {
+    "word": "95.",
+    "start": 27.28,
+    "end": 27.413
+  },
+  {
+    "word": "She",
+    "start": 27.423,
+    "end": 27.615
+  },
+  {
+    "word": "didn't",
+    "start": 27.625,
+    "end": 27.787
+  },
+  {
+    "word": "die",
+    "start": 27.797,
+    "end": 27.877
+  },
+  {
+    "word": "at",
+    "start": 27.888,
+    "end": 28.372
+  },
+  {
+    "word": "100.",
+    "start": 28.52,
+    "end": 28.666
+  },
+  {
+    "word": "She",
+    "start": 28.676,
+    "end": 28.868
+  },
+  {
+    "word": "didn't",
+    "start": 28.878,
+    "end": 29.04
+  },
+  {
+    "word": "even",
+    "start": 29.05,
+    "end": 29.251
+  },
+  {
+    "word": "die",
+    "start": 29.261,
+    "end": 29.362
+  },
+  {
+    "word": "at",
+    "start": 29.372,
+    "end": 30.119
+  },
+  {
+    "word": "110.",
+    "start": 30.28,
+    "end": 30.353
+  },
+  {
+    "word": "For",
+    "start": 30.363,
+    "end": 30.605
+  },
+  {
+    "word": "thirty",
+    "start": 30.615,
+    "end": 30.878
+  },
+  {
+    "word": "straight",
+    "start": 30.888,
+    "end": 31.201
+  },
+  {
+    "word": "years,",
+    "start": 31.241,
+    "end": 31.604
+  },
+  {
+    "word": "Raffray",
+    "start": 31.614,
+    "end": 31.826
+  },
+  {
+    "word": "kept",
+    "start": 31.836,
+    "end": 32.149
+  },
+  {
+    "word": "mailing",
+    "start": 32.159,
+    "end": 32.462
+  },
+  {
+    "word": "checks",
+    "start": 32.472,
+    "end": 32.664
+  },
+  {
+    "word": "while",
+    "start": 32.674,
+    "end": 32.956
+  },
+  {
+    "word": "Jeanne",
+    "start": 32.976,
+    "end": 33.107
+  },
+  {
+    "word": "ate",
+    "start": 33.117,
+    "end": 33.521
+  },
+  {
+    "word": "chocolate",
+    "start": 33.531,
+    "end": 33.632
+  },
+  {
+    "word": "and",
+    "start": 33.642,
+    "end": 33.914
+  },
+  {
+    "word": "joked",
+    "start": 33.965,
+    "end": 34.146
+  },
+  {
+    "word": "about",
+    "start": 34.157,
+    "end": 34.268
+  },
+  {
+    "word": "his",
+    "start": 34.278,
+    "end": 34.621
+  },
+  {
+    "word": "terrible",
+    "start": 34.631,
+    "end": 34.964
+  },
+  {
+    "word": "bargain.",
+    "start": 35.13,
+    "end": 36.106
+  },
+  {
+    "word": "By",
+    "start": 36.136,
+    "end": 36.227
+  },
+  {
+    "word": "1995,",
+    "start": 36.237,
+    "end": 36.348
+  },
+  {
+    "word": "he",
+    "start": 36.358,
+    "end": 36.539
+  },
+  {
+    "word": "had",
+    "start": 36.549,
+    "end": 36.731
+  },
+  {
+    "word": "paid",
+    "start": 36.741,
+    "end": 36.852
+  },
+  {
+    "word": "more",
+    "start": 36.862,
+    "end": 37.084
+  },
+  {
+    "word": "than",
+    "start": 37.094,
+    "end": 37.159
+  },
+  {
+    "word": "double",
+    "start": 37.165,
+    "end": 37.629
+  },
+  {
+    "word": "the",
+    "start": 37.659,
+    "end": 37.982
+  },
+  {
+    "word": "apartment's",
+    "start": 37.992,
+    "end": 38.335
+  },
+  {
+    "word": "actual",
+    "start": 38.49,
+    "end": 38.64
+  },
+  {
+    "word": "value.",
+    "start": 38.65,
+    "end": 38.771
+  },
+  {
+    "word": "So",
+    "start": 38.781,
+    "end": 38.882
+  },
+  {
+    "word": "how",
+    "start": 38.892,
+    "end": 38.993
+  },
+  {
+    "word": "did",
+    "start": 39.003,
+    "end": 39.225
+  },
+  {
+    "word": "his",
+    "start": 39.235,
+    "end": 39.356
+  },
+  {
+    "word": "math",
+    "start": 39.366,
+    "end": 39.538
+  },
+  {
+    "word": "go",
+    "start": 39.548,
+    "end": 39.941
+  },
+  {
+    "word": "so",
+    "start": 39.951,
+    "end": 40.234
+  },
+  {
+    "word": "horribly",
+    "start": 40.39,
+    "end": 40.458
+  },
+  {
+    "word": "wrong?",
+    "start": 40.468,
+    "end": 40.72
+  },
+  {
+    "word": "You",
+    "start": 40.76,
+    "end": 41.083
+  },
+  {
+    "word": "see,",
+    "start": 41.093,
+    "end": 41.234
+  },
+  {
+    "word": "Raffray",
+    "start": 41.244,
+    "end": 41.81
+  },
+  {
+    "word": "had",
+    "start": 41.82,
+    "end": 41.981
+  },
+  {
+    "word": "accidentally",
+    "start": 41.991,
+    "end": 42.294
+  },
+  {
+    "word": "bet",
+    "start": 42.304,
+    "end": 42.374
+  },
+  {
+    "word": "against",
+    "start": 42.395,
+    "end": 42.707
+  },
+  {
+    "word": "the",
+    "start": 42.718,
+    "end": 43.232
+  },
+  {
+    "word": "oldest",
+    "start": 43.242,
+    "end": 43.575
+  },
+  {
+    "word": "verified",
+    "start": 43.585,
+    "end": 43.797
+  },
+  {
+    "word": "human",
+    "start": 43.807,
+    "end": 43.878
+  },
+  {
+    "word": "being",
+    "start": 43.888,
+    "end": 44.291
+  },
+  {
+    "word": "in",
+    "start": 44.44,
+    "end": 44.546
+  },
+  {
+    "word": "history.",
+    "start": 44.556,
+    "end": 44.757
+  },
+  {
+    "word": "That",
+    "start": 44.768,
+    "end": 45.0
+  },
+  {
+    "word": "same",
+    "start": 45.07,
+    "end": 45.151
+  },
+  {
+    "word": "year,",
+    "start": 45.171,
+    "end": 45.343
+  },
+  {
+    "word": "at",
+    "start": 45.353,
+    "end": 45.958
+  },
+  {
+    "word": "age",
+    "start": 46.008,
+    "end": 46.341
+  },
+  {
+    "word": "77,",
+    "start": 46.352,
+    "end": 46.644
+  },
+  {
+    "word": "Raffray",
+    "start": 46.654,
+    "end": 46.967
+  },
+  {
+    "word": "died",
+    "start": 47.007,
+    "end": 47.179
+  },
+  {
+    "word": "without",
+    "start": 47.189,
+    "end": 47.542
+  },
+  {
+    "word": "ever",
+    "start": 47.552,
+    "end": 47.734
+  },
+  {
+    "word": "sleeping",
+    "start": 47.744,
+    "end": 47.956
+  },
+  {
+    "word": "one",
+    "start": 47.966,
+    "end": 48.067
+  },
+  {
+    "word": "night",
+    "start": 48.077,
+    "end": 48.142
+  },
+  {
+    "word": "in",
+    "start": 48.137,
+    "end": 48.551
+  },
+  {
+    "word": "the",
+    "start": 48.68,
+    "end": 48.795
+  },
+  {
+    "word": "apartment.",
+    "start": 48.805,
+    "end": 48.977
+  },
+  {
+    "word": "And",
+    "start": 48.987,
+    "end": 49.259
+  },
+  {
+    "word": "under",
+    "start": 49.269,
+    "end": 49.532
+  },
+  {
+    "word": "French",
+    "start": 49.562,
+    "end": 49.693
+  },
+  {
+    "word": "law,",
+    "start": 49.703,
+    "end": 49.915
+  },
+  {
+    "word": "his",
+    "start": 49.925,
+    "end": 50.187
+  },
+  {
+    "word": "widow",
+    "start": 50.197,
+    "end": 50.379
+  },
+  {
+    "word": "still",
+    "start": 50.389,
+    "end": 50.454
+  },
+  {
+    "word": "had",
+    "start": 50.45,
+    "end": 50.601
+  },
+  {
+    "word": "to",
+    "start": 50.611,
+    "end": 50.894
+  },
+  {
+    "word": "keep",
+    "start": 50.934,
+    "end": 51.257
+  },
+  {
+    "word": "paying",
+    "start": 51.267,
+    "end": 51.459
+  },
+  {
+    "word": "Jeanne",
+    "start": 51.469,
+    "end": 51.721
+  },
+  {
+    "word": "every",
+    "start": 51.751,
+    "end": 51.973
+  },
+  {
+    "word": "month",
+    "start": 51.983,
+    "end": 52.104
+  },
+  {
+    "word": "until",
+    "start": 52.114,
+    "end": 52.518
+  },
+  {
+    "word": "she",
+    "start": 52.528,
+    "end": 52.851
+  },
+  {
+    "word": "finally",
+    "start": 52.871,
+    "end": 53.073
+  },
+  {
+    "word": "passed",
+    "start": 53.083,
+    "end": 53.275
+  },
+  {
+    "word": "away",
+    "start": 53.285,
+    "end": 53.557
+  },
+  {
+    "word": "two",
+    "start": 53.567,
+    "end": 53.87
+  },
+  {
+    "word": "years",
+    "start": 53.991,
+    "end": 54.082
+  },
+  {
+    "word": "later,",
+    "start": 54.092,
+    "end": 55.111
+  },
+  {
+    "word": "at",
+    "start": 55.111,
+    "end": 55.251
+  },
+  {
+    "word": "122.",
+    "start": 55.251,
+    "end": 55.391
+  }
+]

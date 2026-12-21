@@ -91,3 +91,38 @@ node scripts/run_json_episode.mjs EP###
 
 To ship a brand-new episode in one prompt, simply ask:
 > "Write `episodes/EP002/episode.json` about [topic] using our reusable `locationPreset` rooms and run `node scripts/run_json_episode.mjs EP002`."
+
+---
+
+## 6. True Cinematic 3D Blender Engine (`blender_engine/`)
+
+Upgrades `shorts-factory` from 2.5D billboards to **True 3D stylized characters & environments** rendered 100% headless inside the Linux cloud sandbox (following [`.agents/skills/viral-3d-short/3d_style_bible.md`](.agents/skills/viral-3d-short/3d_style_bible.md)).
+
+- **Render Engine:** Headless `Blender 4.0.2` (`BLENDER_EEVEE` under `xvfb-run -a` with Mesa `llvmpipe`), parallelized across 4 CPU workers, sharply upscaled via `ffmpeg` `lanczos` to `1080×1920` `30 fps` H.264 + AAC `192k` `48 kHz` stereo. *(Note: `google-colab-cli` requires an OS keyring backend & interactive PKCE OAuth stdin, so Sandbox Headless Blender is the default hands-free cloud path.)*
+- **Reusable Modules (`blender_engine/`):**
+  - `materials.py` — Blender 4.0 PBR material helpers (matte/satin shading, crisp speculars, procedural wood/stone bump, emissive practicals).
+  - `pip_3d.py` — True 3D Pip rig (mustard-yellow capsule hoodie, hood collar, drawstrings, navy pants, charcoal hair tuft, glossy round black-rimmed glasses, 7 expressions, 30 fps mouth sync, thin articulated limbs).
+  - `characters_3d.py` — Distinct 3D supporting cast (never clone generic blue dummies).
+  - `camera_and_lighting.py` — 9:16 DOF camera, `warm_day` / `warm_sunset` / `moody_dim` / `night_blue` presets, smooth 1-job-per-shot moves & impact shake.
+  - `props_3d.py` — Procedural 3D hero props & sets (ZERO floating PowerPoint banners).
+  - `audio_and_captions.py` — Phonetic TTS overrides (e.g. `"Jeanne Calment"` → `"Zhan Cal-mahn"` for TTS only while keeping captions spelled `"JEANNE CALMENT"`), `-20 dB` bed with `0.35s` pivot drop, synced SFX + gavel slam, `-14 LUFS`, and bold uppercase `.ass` captions (~23% from bottom, `#FFD43B` active highlight).
+  - `render_ep002.py` — Episode shot builder.
+
+### One-Command True-3D Workflow
+```bash
+# 1. Generate phonetic TTS audio, -14 LUFS mix, shot timings & ASS captions
+python3 scripts/render_3d_episode.py --episode episodes/EP002 --audio-only
+
+# 2. Mandatory 2x4 Visual QA Contact Sheet (inspect before full render!)
+python3 scripts/render_3d_episode.py --episode episodes/EP002 --qa-only
+
+# 3. Full Parallel 3D Render -> 1080x1920 MP4 + Burned Captions + FFprobe Verify
+python3 scripts/render_3d_episode.py --episode episodes/EP002 --full --workers 4
+
+# 4. Upload to Google Drive (YT_SHORTS_READY)
+bash scripts/upload_gdrive.sh \
+  episodes/EP002/EP002_3D_FINAL.mp4 \
+  episodes/EP002/EP002_POST_THIS.txt \
+  1a95WhkprmqwmkeLHxjgrM1b13kM1VQSw
+```
+

@@ -1,0 +1,216 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Shorts,DejaVu Sans,84,&H00FFFFFF,&H003BD4FF,&H000C0A0B,&H80000000,-1,0,0,0,100,100,2,0,1,8,4,2,60,120,442,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.04,0:00:00.13,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}A{\r} {\c&H00FFFFFF&}LAWYER
+Dialogue: 0,0:00:00.13,0:00:00.37,Shorts,,0,0,0,,{\c&H00FFFFFF&}A {\c&H003BD4FF&\fscx108\fscy108}LAWYER{\r}
+Dialogue: 0,0:00:00.38,0:00:00.61,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SIGNED{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:00.61,0:00:00.68,Shorts,,0,0,0,,{\c&H00FFFFFF&}SIGNED {\c&H003BD4FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:00:00.67,0:00:00.87,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DEAL{\r} {\c&H00FFFFFF&}TO
+Dialogue: 0,0:00:00.87,0:00:00.94,Shorts,,0,0,0,,{\c&H00FFFFFF&}DEAL {\c&H003BD4FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:00.95,0:00:01.17,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TAKE{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:01.17,0:00:01.23,Shorts,,0,0,0,,{\c&H00FFFFFF&}TAKE {\c&H003BD4FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:00:01.20,0:00:01.89,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}90-YEAR-OLD{\r}
+Dialogue: 0,0:00:01.90,0:00:02.19,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WOMAN'S{\r} {\c&H00FFFFFF&}HOUSE
+Dialogue: 0,0:00:02.19,0:00:02.43,Shorts,,0,0,0,,{\c&H00FFFFFF&}WOMAN'S {\c&H003BD4FF&\fscx108\fscy108}HOUSE{\r}
+Dialogue: 0,0:00:02.44,0:00:02.54,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}DAY
+Dialogue: 0,0:00:02.54,0:00:02.69,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}DAY{\r}
+Dialogue: 0,0:00:02.70,0:00:02.87,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SHE{\r} {\c&H00FFFFFF&}DIED.
+Dialogue: 0,0:00:02.87,0:00:03.18,Shorts,,0,0,0,,{\c&H00FFFFFF&}SHE {\c&H003BD4FF&\fscx108\fscy108}DIED.{\r}
+Dialogue: 0,0:00:03.32,0:00:03.59,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EXCEPT{\r} {\c&H00FFFFFF&}HE
+Dialogue: 0,0:00:03.59,0:00:03.66,Shorts,,0,0,0,,{\c&H00FFFFFF&}EXCEPT {\c&H003BD4FF&\fscx108\fscy108}HE{\r}
+Dialogue: 0,0:00:03.66,0:00:03.88,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DIED{\r} {\c&H00FFFFFF&}FIRST.
+Dialogue: 0,0:00:03.88,0:00:04.26,Shorts,,0,0,0,,{\c&H00FFFFFF&}DIED {\c&H003BD4FF&\fscx108\fscy108}FIRST.{\r}
+Dialogue: 0,0:00:04.41,0:00:05.62,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}IN{\r} {\c&H00FFFFFF&}1965,
+Dialogue: 0,0:00:05.62,0:00:06.53,Shorts,,0,0,0,,{\c&H00FFFFFF&}IN {\c&H003BD4FF&\fscx108\fscy108}1965,{\r}
+Dialogue: 0,0:00:06.54,0:00:06.80,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}47-YEAR-OLD{\r}
+Dialogue: 0,0:00:06.81,0:00:07.16,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FRENCH{\r} {\c&H00FFFFFF&}LAWYER
+Dialogue: 0,0:00:07.16,0:00:07.52,Shorts,,0,0,0,,{\c&H00FFFFFF&}FRENCH {\c&H003BD4FF&\fscx108\fscy108}LAWYER{\r}
+Dialogue: 0,0:00:07.55,0:00:07.97,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ANDRÉ{\r} {\c&H00FFFFFF&}RAFFRAY
+Dialogue: 0,0:00:07.97,0:00:08.17,Shorts,,0,0,0,,{\c&H00FFFFFF&}ANDRÉ {\c&H003BD4FF&\fscx108\fscy108}RAFFRAY{\r}
+Dialogue: 0,0:00:08.18,0:00:08.29,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THOUGHT{\r} {\c&H00FFFFFF&}HE
+Dialogue: 0,0:00:08.29,0:00:08.57,Shorts,,0,0,0,,{\c&H00FFFFFF&}THOUGHT {\c&H003BD4FF&\fscx108\fscy108}HE{\r}
+Dialogue: 0,0:00:08.58,0:00:08.65,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FOUND{\r} {\c&H00FFFFFF&}THE
+Dialogue: 0,0:00:08.65,0:00:08.88,Shorts,,0,0,0,,{\c&H00FFFFFF&}FOUND {\c&H003BD4FF&\fscx108\fscy108}THE{\r}
+Dialogue: 0,0:00:08.92,0:00:08.99,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DEAL{\r} {\c&H00FFFFFF&}OF
+Dialogue: 0,0:00:08.99,0:00:09.06,Shorts,,0,0,0,,{\c&H00FFFFFF&}DEAL {\c&H003BD4FF&\fscx108\fscy108}OF{\r}
+Dialogue: 0,0:00:09.04,0:00:09.66,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}A{\r} {\c&H00FFFFFF&}LIFETIME.
+Dialogue: 0,0:00:09.66,0:00:09.81,Shorts,,0,0,0,,{\c&H00FFFFFF&}A {\c&H003BD4FF&\fscx108\fscy108}LIFETIME.{\r}
+Dialogue: 0,0:00:09.82,0:00:10.08,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}UNDER{\r} {\c&H00FFFFFF&}FRENCH
+Dialogue: 0,0:00:10.08,0:00:10.32,Shorts,,0,0,0,,{\c&H00FFFFFF&}UNDER {\c&H003BD4FF&\fscx108\fscy108}FRENCH{\r}
+Dialogue: 0,0:00:10.35,0:00:10.49,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}LAW,{\r}
+Dialogue: 0,0:00:10.49,0:00:10.60,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}YOU{\r} {\c&H00FFFFFF&}CAN
+Dialogue: 0,0:00:10.60,0:00:10.76,Shorts,,0,0,0,,{\c&H00FFFFFF&}YOU {\c&H003BD4FF&\fscx108\fscy108}CAN{\r}
+Dialogue: 0,0:00:10.77,0:00:10.92,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PAY{\r} {\c&H00FFFFFF&}AN
+Dialogue: 0,0:00:10.92,0:00:11.23,Shorts,,0,0,0,,{\c&H00FFFFFF&}PAY {\c&H003BD4FF&\fscx108\fscy108}AN{\r}
+Dialogue: 0,0:00:11.24,0:00:11.63,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ELDERLY{\r} {\c&H00FFFFFF&}HOMEOWNER
+Dialogue: 0,0:00:11.63,0:00:11.95,Shorts,,0,0,0,,{\c&H00FFFFFF&}ELDERLY {\c&H003BD4FF&\fscx108\fscy108}HOMEOWNER{\r}
+Dialogue: 0,0:00:11.96,0:00:12.31,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MONTHLY{\r} {\c&H00FFFFFF&}CASH
+Dialogue: 0,0:00:12.31,0:00:12.41,Shorts,,0,0,0,,{\c&H00FFFFFF&}MONTHLY {\c&H003BD4FF&\fscx108\fscy108}CASH{\r}
+Dialogue: 0,0:00:12.42,0:00:12.89,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}IN{\r} {\c&H00FFFFFF&}EXCHANGE
+Dialogue: 0,0:00:12.89,0:00:13.02,Shorts,,0,0,0,,{\c&H00FFFFFF&}IN {\c&H003BD4FF&\fscx108\fscy108}EXCHANGE{\r}
+Dialogue: 0,0:00:13.03,0:00:13.50,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FOR{\r} {\c&H00FFFFFF&}INHERITING
+Dialogue: 0,0:00:13.50,0:00:13.62,Shorts,,0,0,0,,{\c&H00FFFFFF&}FOR {\c&H003BD4FF&\fscx108\fscy108}INHERITING{\r}
+Dialogue: 0,0:00:13.63,0:00:14.08,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THEIR{\r} {\c&H00FFFFFF&}APARTMENT
+Dialogue: 0,0:00:14.08,0:00:14.19,Shorts,,0,0,0,,{\c&H00FFFFFF&}THEIR {\c&H003BD4FF&\fscx108\fscy108}APARTMENT{\r}
+Dialogue: 0,0:00:14.20,0:00:14.28,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WHEN{\r} {\c&H00FFFFFF&}THEY
+Dialogue: 0,0:00:14.28,0:00:14.55,Shorts,,0,0,0,,{\c&H00FFFFFF&}WHEN {\c&H003BD4FF&\fscx108\fscy108}THEY{\r}
+Dialogue: 0,0:00:14.56,0:00:14.97,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PASS{\r} {\c&H00FFFFFF&}AWAY.
+Dialogue: 0,0:00:14.97,0:00:15.31,Shorts,,0,0,0,,{\c&H00FFFFFF&}PASS {\c&H003BD4FF&\fscx108\fscy108}AWAY.{\r}
+Dialogue: 0,0:00:15.32,0:00:15.67,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}RAFFRAY{\r} {\c&H00FFFFFF&}CHOSE
+Dialogue: 0,0:00:15.67,0:00:15.92,Shorts,,0,0,0,,{\c&H00FFFFFF&}RAFFRAY {\c&H003BD4FF&\fscx108\fscy108}CHOSE{\r}
+Dialogue: 0,0:00:15.93,0:00:16.57,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}JEANNE{\r} {\c&H00FFFFFF&}CALMENT,
+Dialogue: 0,0:00:16.57,0:00:16.64,Shorts,,0,0,0,,{\c&H00FFFFFF&}JEANNE {\c&H003BD4FF&\fscx108\fscy108}CALMENT,{\r}
+Dialogue: 0,0:00:16.59,0:00:17.34,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}A{\r} {\c&H00FFFFFF&}90-YEAR-OLD
+Dialogue: 0,0:00:17.34,0:00:17.60,Shorts,,0,0,0,,{\c&H00FFFFFF&}A {\c&H003BD4FF&\fscx108\fscy108}90-YEAR-OLD{\r}
+Dialogue: 0,0:00:17.61,0:00:17.76,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WIDOW{\r} {\c&H00FFFFFF&}WITH
+Dialogue: 0,0:00:17.76,0:00:17.93,Shorts,,0,0,0,,{\c&H00FFFFFF&}WIDOW {\c&H003BD4FF&\fscx108\fscy108}WITH{\r}
+Dialogue: 0,0:00:17.94,0:00:18.26,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}NO{\r} {\c&H00FFFFFF&}HEIRS,
+Dialogue: 0,0:00:18.26,0:00:18.43,Shorts,,0,0,0,,{\c&H00FFFFFF&}NO {\c&H003BD4FF&\fscx108\fscy108}HEIRS,{\r}
+Dialogue: 0,0:00:18.44,0:00:18.68,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}OFFERED
+Dialogue: 0,0:00:18.68,0:00:18.78,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}OFFERED{\r}
+Dialogue: 0,0:00:18.79,0:00:19.95,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HER{\r} {\c&H00FFFFFF&}2,500
+Dialogue: 0,0:00:19.95,0:00:20.26,Shorts,,0,0,0,,{\c&H00FFFFFF&}HER {\c&H003BD4FF&\fscx108\fscy108}2,500{\r}
+Dialogue: 0,0:00:20.27,0:00:20.32,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FRANCS{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:20.32,0:00:20.60,Shorts,,0,0,0,,{\c&H00FFFFFF&}FRANCS {\c&H003BD4FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:00:20.69,0:00:20.90,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MONTH,{\r}
+Dialogue: 0,0:00:20.91,0:00:21.16,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ABOUT{\r} {\c&H00FFFFFF&}FIVE
+Dialogue: 0,0:00:21.16,0:00:21.42,Shorts,,0,0,0,,{\c&H00FFFFFF&}ABOUT {\c&H003BD4FF&\fscx108\fscy108}FIVE{\r}
+Dialogue: 0,0:00:21.43,0:00:21.98,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HUNDRED{\r} {\c&H00FFFFFF&}DOLLARS.
+Dialogue: 0,0:00:21.98,0:00:22.05,Shorts,,0,0,0,,{\c&H00FFFFFF&}HUNDRED {\c&H003BD4FF&\fscx108\fscy108}DOLLARS.{\r}
+Dialogue: 0,0:00:22.06,0:00:22.34,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HE{\r} {\c&H00FFFFFF&}FIGURED
+Dialogue: 0,0:00:22.34,0:00:22.51,Shorts,,0,0,0,,{\c&H00FFFFFF&}HE {\c&H003BD4FF&\fscx108\fscy108}FIGURED{\r}
+Dialogue: 0,0:00:22.52,0:00:22.68,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SHE{\r} {\c&H00FFFFFF&}HAD
+Dialogue: 0,0:00:22.68,0:00:22.91,Shorts,,0,0,0,,{\c&H00FFFFFF&}SHE {\c&H003BD4FF&\fscx108\fscy108}HAD{\r}
+Dialogue: 0,0:00:22.92,0:00:23.08,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MAYBE{\r} {\c&H00FFFFFF&}THREE
+Dialogue: 0,0:00:23.08,0:00:23.32,Shorts,,0,0,0,,{\c&H00FFFFFF&}MAYBE {\c&H003BD4FF&\fscx108\fscy108}THREE{\r}
+Dialogue: 0,0:00:23.33,0:00:23.68,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}YEARS{\r} {\c&H00FFFFFF&}LEFT,
+Dialogue: 0,0:00:23.68,0:00:23.76,Shorts,,0,0,0,,{\c&H00FFFFFF&}YEARS {\c&H003BD4FF&\fscx108\fscy108}LEFT,{\r}
+Dialogue: 0,0:00:23.77,0:00:23.88,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}HE
+Dialogue: 0,0:00:23.88,0:00:24.03,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}HE{\r}
+Dialogue: 0,0:00:24.04,0:00:24.19,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WOULD{\r} {\c&H00FFFFFF&}OWN
+Dialogue: 0,0:00:24.19,0:00:24.26,Shorts,,0,0,0,,{\c&H00FFFFFF&}WOULD {\c&H003BD4FF&\fscx108\fscy108}OWN{\r}
+Dialogue: 0,0:00:24.25,0:00:24.66,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}A{\r} {\c&H00FFFFFF&}LUXURY
+Dialogue: 0,0:00:24.66,0:00:25.06,Shorts,,0,0,0,,{\c&H00FFFFFF&}A {\c&H003BD4FF&\fscx108\fscy108}LUXURY{\r}
+Dialogue: 0,0:00:25.07,0:00:25.19,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}APARTMENT{\r} {\c&H00FFFFFF&}FOR
+Dialogue: 0,0:00:25.19,0:00:25.57,Shorts,,0,0,0,,{\c&H00FFFFFF&}APARTMENT {\c&H003BD4FF&\fscx108\fscy108}FOR{\r}
+Dialogue: 0,0:00:25.72,0:00:25.96,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PENNIES.{\r}
+Dialogue: 0,0:00:25.97,0:00:26.09,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EXCEPT{\r} {\c&H00FFFFFF&}SHE
+Dialogue: 0,0:00:26.09,0:00:26.28,Shorts,,0,0,0,,{\c&H00FFFFFF&}EXCEPT {\c&H003BD4FF&\fscx108\fscy108}SHE{\r}
+Dialogue: 0,0:00:26.29,0:00:26.48,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DIDN'T{\r} {\c&H00FFFFFF&}DIE
+Dialogue: 0,0:00:26.48,0:00:26.57,Shorts,,0,0,0,,{\c&H00FFFFFF&}DIDN'T {\c&H003BD4FF&\fscx108\fscy108}DIE{\r}
+Dialogue: 0,0:00:26.58,0:00:27.28,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AT{\r} {\c&H00FFFFFF&}95.
+Dialogue: 0,0:00:27.28,0:00:27.41,Shorts,,0,0,0,,{\c&H00FFFFFF&}AT {\c&H003BD4FF&\fscx108\fscy108}95.{\r}
+Dialogue: 0,0:00:27.42,0:00:27.62,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SHE{\r} {\c&H00FFFFFF&}DIDN'T
+Dialogue: 0,0:00:27.62,0:00:27.79,Shorts,,0,0,0,,{\c&H00FFFFFF&}SHE {\c&H003BD4FF&\fscx108\fscy108}DIDN'T{\r}
+Dialogue: 0,0:00:27.80,0:00:27.89,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DIE{\r} {\c&H00FFFFFF&}AT
+Dialogue: 0,0:00:27.89,0:00:28.37,Shorts,,0,0,0,,{\c&H00FFFFFF&}DIE {\c&H003BD4FF&\fscx108\fscy108}AT{\r}
+Dialogue: 0,0:00:28.52,0:00:28.67,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}100.{\r}
+Dialogue: 0,0:00:28.68,0:00:28.88,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SHE{\r} {\c&H00FFFFFF&}DIDN'T
+Dialogue: 0,0:00:28.88,0:00:29.04,Shorts,,0,0,0,,{\c&H00FFFFFF&}SHE {\c&H003BD4FF&\fscx108\fscy108}DIDN'T{\r}
+Dialogue: 0,0:00:29.05,0:00:29.26,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVEN{\r} {\c&H00FFFFFF&}DIE
+Dialogue: 0,0:00:29.26,0:00:29.36,Shorts,,0,0,0,,{\c&H00FFFFFF&}EVEN {\c&H003BD4FF&\fscx108\fscy108}DIE{\r}
+Dialogue: 0,0:00:29.37,0:00:30.28,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AT{\r} {\c&H00FFFFFF&}110.
+Dialogue: 0,0:00:30.28,0:00:30.35,Shorts,,0,0,0,,{\c&H00FFFFFF&}AT {\c&H003BD4FF&\fscx108\fscy108}110.{\r}
+Dialogue: 0,0:00:30.36,0:00:30.61,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FOR{\r} {\c&H00FFFFFF&}THIRTY
+Dialogue: 0,0:00:30.61,0:00:30.88,Shorts,,0,0,0,,{\c&H00FFFFFF&}FOR {\c&H003BD4FF&\fscx108\fscy108}THIRTY{\r}
+Dialogue: 0,0:00:30.89,0:00:31.24,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}STRAIGHT{\r} {\c&H00FFFFFF&}YEARS,
+Dialogue: 0,0:00:31.24,0:00:31.60,Shorts,,0,0,0,,{\c&H00FFFFFF&}STRAIGHT {\c&H003BD4FF&\fscx108\fscy108}YEARS,{\r}
+Dialogue: 0,0:00:31.61,0:00:31.84,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}RAFFRAY{\r} {\c&H00FFFFFF&}KEPT
+Dialogue: 0,0:00:31.84,0:00:32.15,Shorts,,0,0,0,,{\c&H00FFFFFF&}RAFFRAY {\c&H003BD4FF&\fscx108\fscy108}KEPT{\r}
+Dialogue: 0,0:00:32.16,0:00:32.47,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MAILING{\r} {\c&H00FFFFFF&}CHECKS
+Dialogue: 0,0:00:32.47,0:00:32.66,Shorts,,0,0,0,,{\c&H00FFFFFF&}MAILING {\c&H003BD4FF&\fscx108\fscy108}CHECKS{\r}
+Dialogue: 0,0:00:32.67,0:00:32.98,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WHILE{\r} {\c&H00FFFFFF&}JEANNE
+Dialogue: 0,0:00:32.98,0:00:33.11,Shorts,,0,0,0,,{\c&H00FFFFFF&}WHILE {\c&H003BD4FF&\fscx108\fscy108}JEANNE{\r}
+Dialogue: 0,0:00:33.12,0:00:33.53,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ATE{\r} {\c&H00FFFFFF&}CHOCOLATE
+Dialogue: 0,0:00:33.53,0:00:33.63,Shorts,,0,0,0,,{\c&H00FFFFFF&}ATE {\c&H003BD4FF&\fscx108\fscy108}CHOCOLATE{\r}
+Dialogue: 0,0:00:33.64,0:00:33.97,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}JOKED
+Dialogue: 0,0:00:33.97,0:00:34.15,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}JOKED{\r}
+Dialogue: 0,0:00:34.16,0:00:34.28,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ABOUT{\r} {\c&H00FFFFFF&}HIS
+Dialogue: 0,0:00:34.28,0:00:34.62,Shorts,,0,0,0,,{\c&H00FFFFFF&}ABOUT {\c&H003BD4FF&\fscx108\fscy108}HIS{\r}
+Dialogue: 0,0:00:34.63,0:00:35.13,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TERRIBLE{\r} {\c&H00FFFFFF&}BARGAIN.
+Dialogue: 0,0:00:35.13,0:00:36.11,Shorts,,0,0,0,,{\c&H00FFFFFF&}TERRIBLE {\c&H003BD4FF&\fscx108\fscy108}BARGAIN.{\r}
+Dialogue: 0,0:00:36.14,0:00:36.24,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}BY{\r} {\c&H00FFFFFF&}1995,
+Dialogue: 0,0:00:36.24,0:00:36.35,Shorts,,0,0,0,,{\c&H00FFFFFF&}BY {\c&H003BD4FF&\fscx108\fscy108}1995,{\r}
+Dialogue: 0,0:00:36.36,0:00:36.55,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HE{\r} {\c&H00FFFFFF&}HAD
+Dialogue: 0,0:00:36.55,0:00:36.73,Shorts,,0,0,0,,{\c&H00FFFFFF&}HE {\c&H003BD4FF&\fscx108\fscy108}HAD{\r}
+Dialogue: 0,0:00:36.74,0:00:36.86,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PAID{\r} {\c&H00FFFFFF&}MORE
+Dialogue: 0,0:00:36.86,0:00:37.08,Shorts,,0,0,0,,{\c&H00FFFFFF&}PAID {\c&H003BD4FF&\fscx108\fscy108}MORE{\r}
+Dialogue: 0,0:00:37.09,0:00:37.16,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THAN{\r} {\c&H00FFFFFF&}DOUBLE
+Dialogue: 0,0:00:37.16,0:00:37.63,Shorts,,0,0,0,,{\c&H00FFFFFF&}THAN {\c&H003BD4FF&\fscx108\fscy108}DOUBLE{\r}
+Dialogue: 0,0:00:37.66,0:00:37.99,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}APARTMENT'S
+Dialogue: 0,0:00:37.99,0:00:38.34,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}APARTMENT'S{\r}
+Dialogue: 0,0:00:38.49,0:00:38.65,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ACTUAL{\r} {\c&H00FFFFFF&}VALUE.
+Dialogue: 0,0:00:38.65,0:00:38.77,Shorts,,0,0,0,,{\c&H00FFFFFF&}ACTUAL {\c&H003BD4FF&\fscx108\fscy108}VALUE.{\r}
+Dialogue: 0,0:00:38.78,0:00:38.89,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SO{\r} {\c&H00FFFFFF&}HOW
+Dialogue: 0,0:00:38.89,0:00:38.99,Shorts,,0,0,0,,{\c&H00FFFFFF&}SO {\c&H003BD4FF&\fscx108\fscy108}HOW{\r}
+Dialogue: 0,0:00:39.00,0:00:39.23,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DID{\r} {\c&H00FFFFFF&}HIS
+Dialogue: 0,0:00:39.23,0:00:39.36,Shorts,,0,0,0,,{\c&H00FFFFFF&}DID {\c&H003BD4FF&\fscx108\fscy108}HIS{\r}
+Dialogue: 0,0:00:39.37,0:00:39.55,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MATH{\r} {\c&H00FFFFFF&}GO
+Dialogue: 0,0:00:39.55,0:00:39.94,Shorts,,0,0,0,,{\c&H00FFFFFF&}MATH {\c&H003BD4FF&\fscx108\fscy108}GO{\r}
+Dialogue: 0,0:00:39.95,0:00:40.39,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SO{\r} {\c&H00FFFFFF&}HORRIBLY
+Dialogue: 0,0:00:40.39,0:00:40.46,Shorts,,0,0,0,,{\c&H00FFFFFF&}SO {\c&H003BD4FF&\fscx108\fscy108}HORRIBLY{\r}
+Dialogue: 0,0:00:40.47,0:00:40.72,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WRONG?{\r}
+Dialogue: 0,0:00:40.76,0:00:41.09,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}YOU{\r} {\c&H00FFFFFF&}SEE,
+Dialogue: 0,0:00:41.09,0:00:41.23,Shorts,,0,0,0,,{\c&H00FFFFFF&}YOU {\c&H003BD4FF&\fscx108\fscy108}SEE,{\r}
+Dialogue: 0,0:00:41.24,0:00:41.82,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}RAFFRAY{\r} {\c&H00FFFFFF&}HAD
+Dialogue: 0,0:00:41.82,0:00:41.98,Shorts,,0,0,0,,{\c&H00FFFFFF&}RAFFRAY {\c&H003BD4FF&\fscx108\fscy108}HAD{\r}
+Dialogue: 0,0:00:41.99,0:00:42.29,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ACCIDENTALLY{\r}
+Dialogue: 0,0:00:42.30,0:00:42.40,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}BET{\r} {\c&H00FFFFFF&}AGAINST
+Dialogue: 0,0:00:42.40,0:00:42.71,Shorts,,0,0,0,,{\c&H00FFFFFF&}BET {\c&H003BD4FF&\fscx108\fscy108}AGAINST{\r}
+Dialogue: 0,0:00:42.72,0:00:43.24,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}OLDEST
+Dialogue: 0,0:00:43.24,0:00:43.58,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}OLDEST{\r}
+Dialogue: 0,0:00:43.59,0:00:43.81,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}VERIFIED{\r} {\c&H00FFFFFF&}HUMAN
+Dialogue: 0,0:00:43.81,0:00:43.88,Shorts,,0,0,0,,{\c&H00FFFFFF&}VERIFIED {\c&H003BD4FF&\fscx108\fscy108}HUMAN{\r}
+Dialogue: 0,0:00:43.89,0:00:44.44,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}BEING{\r} {\c&H00FFFFFF&}IN
+Dialogue: 0,0:00:44.44,0:00:44.55,Shorts,,0,0,0,,{\c&H00FFFFFF&}BEING {\c&H003BD4FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:44.56,0:00:44.76,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HISTORY.{\r}
+Dialogue: 0,0:00:44.77,0:00:45.07,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THAT{\r} {\c&H00FFFFFF&}SAME
+Dialogue: 0,0:00:45.07,0:00:45.15,Shorts,,0,0,0,,{\c&H00FFFFFF&}THAT {\c&H003BD4FF&\fscx108\fscy108}SAME{\r}
+Dialogue: 0,0:00:45.17,0:00:45.34,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}YEAR,{\r}
+Dialogue: 0,0:00:45.35,0:00:46.01,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AT{\r} {\c&H00FFFFFF&}AGE
+Dialogue: 0,0:00:46.01,0:00:46.34,Shorts,,0,0,0,,{\c&H00FFFFFF&}AT {\c&H003BD4FF&\fscx108\fscy108}AGE{\r}
+Dialogue: 0,0:00:46.35,0:00:46.64,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}77,{\r}
+Dialogue: 0,0:00:46.65,0:00:47.01,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}RAFFRAY{\r} {\c&H00FFFFFF&}DIED
+Dialogue: 0,0:00:47.01,0:00:47.18,Shorts,,0,0,0,,{\c&H00FFFFFF&}RAFFRAY {\c&H003BD4FF&\fscx108\fscy108}DIED{\r}
+Dialogue: 0,0:00:47.19,0:00:47.55,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WITHOUT{\r} {\c&H00FFFFFF&}EVER
+Dialogue: 0,0:00:47.55,0:00:47.73,Shorts,,0,0,0,,{\c&H00FFFFFF&}WITHOUT {\c&H003BD4FF&\fscx108\fscy108}EVER{\r}
+Dialogue: 0,0:00:47.74,0:00:47.97,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SLEEPING{\r} {\c&H00FFFFFF&}ONE
+Dialogue: 0,0:00:47.97,0:00:48.07,Shorts,,0,0,0,,{\c&H00FFFFFF&}SLEEPING {\c&H003BD4FF&\fscx108\fscy108}ONE{\r}
+Dialogue: 0,0:00:48.08,0:00:48.14,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}NIGHT{\r} {\c&H00FFFFFF&}IN
+Dialogue: 0,0:00:48.14,0:00:48.55,Shorts,,0,0,0,,{\c&H00FFFFFF&}NIGHT {\c&H003BD4FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:48.68,0:00:48.80,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}APARTMENT.
+Dialogue: 0,0:00:48.80,0:00:48.98,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}APARTMENT.{\r}
+Dialogue: 0,0:00:48.99,0:00:49.27,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}UNDER
+Dialogue: 0,0:00:49.27,0:00:49.53,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}UNDER{\r}
+Dialogue: 0,0:00:49.56,0:00:49.70,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FRENCH{\r} {\c&H00FFFFFF&}LAW,
+Dialogue: 0,0:00:49.70,0:00:49.91,Shorts,,0,0,0,,{\c&H00FFFFFF&}FRENCH {\c&H003BD4FF&\fscx108\fscy108}LAW,{\r}
+Dialogue: 0,0:00:49.92,0:00:50.20,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HIS{\r} {\c&H00FFFFFF&}WIDOW
+Dialogue: 0,0:00:50.20,0:00:50.38,Shorts,,0,0,0,,{\c&H00FFFFFF&}HIS {\c&H003BD4FF&\fscx108\fscy108}WIDOW{\r}
+Dialogue: 0,0:00:50.39,0:00:50.45,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}STILL{\r} {\c&H00FFFFFF&}HAD
+Dialogue: 0,0:00:50.45,0:00:50.60,Shorts,,0,0,0,,{\c&H00FFFFFF&}STILL {\c&H003BD4FF&\fscx108\fscy108}HAD{\r}
+Dialogue: 0,0:00:50.61,0:00:50.93,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TO{\r} {\c&H00FFFFFF&}KEEP
+Dialogue: 0,0:00:50.93,0:00:51.26,Shorts,,0,0,0,,{\c&H00FFFFFF&}TO {\c&H003BD4FF&\fscx108\fscy108}KEEP{\r}
+Dialogue: 0,0:00:51.27,0:00:51.47,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PAYING{\r} {\c&H00FFFFFF&}JEANNE
+Dialogue: 0,0:00:51.47,0:00:51.72,Shorts,,0,0,0,,{\c&H00FFFFFF&}PAYING {\c&H003BD4FF&\fscx108\fscy108}JEANNE{\r}
+Dialogue: 0,0:00:51.75,0:00:51.98,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVERY{\r} {\c&H00FFFFFF&}MONTH
+Dialogue: 0,0:00:51.98,0:00:52.10,Shorts,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H003BD4FF&\fscx108\fscy108}MONTH{\r}
+Dialogue: 0,0:00:52.11,0:00:52.53,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}UNTIL{\r} {\c&H00FFFFFF&}SHE
+Dialogue: 0,0:00:52.53,0:00:52.85,Shorts,,0,0,0,,{\c&H00FFFFFF&}UNTIL {\c&H003BD4FF&\fscx108\fscy108}SHE{\r}
+Dialogue: 0,0:00:52.87,0:00:53.08,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FINALLY{\r} {\c&H00FFFFFF&}PASSED
+Dialogue: 0,0:00:53.08,0:00:53.27,Shorts,,0,0,0,,{\c&H00FFFFFF&}FINALLY {\c&H003BD4FF&\fscx108\fscy108}PASSED{\r}
+Dialogue: 0,0:00:53.28,0:00:53.57,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AWAY{\r} {\c&H00FFFFFF&}TWO
+Dialogue: 0,0:00:53.57,0:00:53.87,Shorts,,0,0,0,,{\c&H00FFFFFF&}AWAY {\c&H003BD4FF&\fscx108\fscy108}TWO{\r}
+Dialogue: 0,0:00:53.99,0:00:54.09,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}YEARS{\r} {\c&H00FFFFFF&}LATER,
+Dialogue: 0,0:00:54.09,0:00:55.11,Shorts,,0,0,0,,{\c&H00FFFFFF&}YEARS {\c&H003BD4FF&\fscx108\fscy108}LATER,{\r}
+Dialogue: 0,0:00:55.11,0:00:55.25,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AT{\r} {\c&H00FFFFFF&}122.
+Dialogue: 0,0:00:55.25,0:00:55.39,Shorts,,0,0,0,,{\c&H00FFFFFF&}AT {\c&H003BD4FF&\fscx108\fscy108}122.{\r}
