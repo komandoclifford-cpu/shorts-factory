@@ -30,18 +30,28 @@ function parseArgs() {
   let target = null;
   let skipUpload = false;
   let reuseVoice = false;
+  let audioOnly = false;
+  let onlyChunks = null;
+  let finalize = true;
   for (const a of args) {
     if (a === "--skip-upload") skipUpload = true;
     else if (a === "--reuse-voice") reuseVoice = true;
+    else if (a === "--audio-only") audioOnly = true;
+    else if (a === "--no-finalize") finalize = false;
+    else if (a.startsWith("--only-chunks=")) {
+      const parts = a.split("=")[1].split("-").map(Number);
+      onlyChunks = [parts[0], parts.length > 1 && !Number.isNaN(parts[1]) ? parts[1] : parts[0]];
+      finalize = false;
+    } else if (a === "--finalize") finalize = true;
     else if (!a.startsWith("--")) target = a;
   }
   if (!target) {
-    console.error("Usage: node scripts/run_json_episode.mjs EP### [--skip-upload] [--reuse-voice]");
+    console.error("Usage: node scripts/run_json_episode.mjs EP### [--skip-upload] [--reuse-voice] [--audio-only] [--only-chunks=0-3] [--finalize]");
     process.exit(1);
   }
   const epId = path.basename(target);
   const epDir = target.includes("/") ? path.resolve(REPO_ROOT, target) : path.join(REPO_ROOT, "episodes", epId);
-  return { epId, epDir, skipUpload, reuseVoice };
+  return { epId, epDir, skipUpload, reuseVoice, audioOnly, onlyChunks, finalize };
 }
 
 function findChrome() {
@@ -68,13 +78,27 @@ function normalizeSfxList(sfx) {
   if (!sfx) return [];
   const items = Array.isArray(sfx) ? sfx : [sfx];
   const allowed = new Set(["whoosh", "pop", "cash", "chime", "paper", "stamp", "impact", "riser"]);
-  return items
-    .map((s) => String(s).trim().toLowerCase())
-    .filter((s) => allowed.has(s));
+  const out = [];
+  for (const rawItem of items) {
+    const s = String(rawItem).trim().toLowerCase();
+    if (allowed.has(s)) {
+      out.push(s);
+      continue;
+    }
+    if (s.includes("impact") || s.includes("drop") || s.includes("thud") || s.includes("gavel")) out.push("impact");
+    if (s.includes("gavel") || s.includes("stamp")) out.push("stamp");
+    if (s.includes("whoosh")) out.push("whoosh");
+    if (s.includes("paper") || s.includes("rustle")) out.push("paper");
+    if (s.includes("cash") || s.includes("coin")) out.push("cash");
+    if (s.includes("chime")) out.push("chime");
+    if (s.includes("pop") || s.includes("tick")) out.push("pop");
+    if (s.includes("riser") || s.includes("tension")) out.push("riser");
+  }
+  return [...new Set(out)];
 }
 
 function main() {
-  const { epId, epDir, skipUpload, reuseVoice } = parseArgs();
+  const { epId, epDir, skipUpload, reuseVoice, audioOnly, onlyChunks, finalize } = parseArgs();
   const epJsonPath = path.join(epDir, "episode.json");
   if (!fs.existsSync(epJsonPath)) {
     throw new Error(`Missing ${epJsonPath}`);
@@ -191,49 +215,104 @@ function main() {
   ].join("\n");
   fs.writeFileSync(postTxtPath, postBody, "utf8");
 
-  // Render final 1080x1920 30fps MP4 via JsonEpisode composition
-  const bundleDir = path.join("/tmp", `remotion-json-bundle-${Date.now()}`);
-  const rawVideoPath = path.join(epDir, "_json_video_only.mp4");
+  if (audioOnly) {
+    console.log(`[JSON-RUNNER] Audio + metadata ready -> ${epJsonPath}`);
+    return;
+  }
+
+  // Render final 1080x1920 30fps MP4 via JsonEpisode composition (fast scale=0.5 chunks + Lanczos mastering)
+  const scale = 0.5;
+  const chunkSize = 225;
+  const chunksDir = path.join(epDir, "chunks");
+  fs.mkdirSync(chunksDir, { recursive: true });
   const finalMp4Path = path.join(epDir, `${epId}_FINAL.mp4`);
   const mixPath = path.join(epDir, "mix.wav");
   const chrome = findChrome();
+  const renderStartMs = Date.now();
 
-  try {
-    execFileSync("npx", ["remotion", "bundle", "src/index.ts", "--out-dir", bundleDir, "--log=error"], {
-      cwd: REPO_ROOT,
-      stdio: "inherit",
+  const chunks = [];
+  for (let start = 0; start < totalFrames; start += chunkSize) {
+    const end = Math.min(totalFrames - 1, start + chunkSize - 1);
+    chunks.push({
+      idx: chunks.length,
+      start,
+      end,
+      file: path.join(chunksDir, `chunk_${String(chunks.length).padStart(3, "0")}.mp4`),
     });
-
-    const renderArgs = [
-      "remotion",
-      "render",
-      bundleDir,
-      "JsonEpisode",
-      rawVideoPath,
-      `--props=${epJsonPath}`,
-      "--codec=h264",
-      "--pixel-format=yuv420p",
-      "--crf=18",
-      "--gl=swangle",
-      "--concurrency=2",
-      "--timeout=90000",
-      "--muted",
-    ];
-    if (chrome) renderArgs.push(`--browser-executable=${chrome}`);
-    execFileSync("npx", renderArgs, { cwd: REPO_ROOT, stdio: "inherit" });
-  } finally {
-    fs.rmSync(bundleDir, { recursive: true, force: true });
   }
+
+  const targetChunks = onlyChunks
+    ? chunks.filter((c) => c.idx >= onlyChunks[0] && c.idx <= onlyChunks[1])
+    : chunks;
+
+  const pending = targetChunks.filter((c) => !fs.existsSync(c.file) || fs.statSync(c.file).size < 10000);
+  if (pending.length > 0) {
+    const bundleDir = path.join("/tmp", `remotion-json-bundle-${Date.now()}`);
+    try {
+      execFileSync("npx", ["remotion", "bundle", "src/index.ts", "--out-dir", bundleDir, "--log=error"], {
+        cwd: REPO_ROOT,
+        stdio: "inherit",
+      });
+
+      for (const c of pending) {
+        const tmpOut = c.file + ".tmp.mp4";
+        console.log(`[JSON-RUNNER] Chunk ${c.idx + 1}/${chunks.length} (frames ${c.start}-${c.end}/${totalFrames}, scale=${scale})...`);
+        const renderArgs = [
+          "remotion",
+          "render",
+          bundleDir,
+          "JsonEpisode",
+          tmpOut,
+          `--props=${epJsonPath}`,
+          `--frames=${c.start}-${c.end}`,
+          `--scale=${scale}`,
+          "--codec=h264",
+          "--pixel-format=yuv420p",
+          "--crf=16",
+          "--gl=swangle",
+          "--concurrency=2",
+          "--timeout=90000",
+          "--muted",
+        ];
+        if (chrome) renderArgs.push(`--browser-executable=${chrome}`);
+        execFileSync("npx", renderArgs, { cwd: REPO_ROOT, stdio: "inherit" });
+        fs.renameSync(tmpOut, c.file);
+      }
+    } finally {
+      fs.rmSync(bundleDir, { recursive: true, force: true });
+    }
+  }
+
+  if (!finalize) {
+    const elapsedSec = ((Date.now() - renderStartMs) / 1000).toFixed(1);
+    console.log(`[JSON-RUNNER] Chunk batch finished in ${elapsedSec}s`);
+    cleanupTmp();
+    return;
+  }
+
+  const concatListPath = path.join(chunksDir, "concat.txt");
+  fs.writeFileSync(
+    concatListPath,
+    chunks.map((c) => `file '${c.file.replace(/'/g, "'\\''")}'`).join("\n") + "\n",
+    "utf8"
+  );
 
   execFileSync(
     "ffmpeg",
     [
       "-y",
-      "-i", rawVideoPath,
+      "-f", "concat",
+      "-safe", "0",
+      "-i", concatListPath,
       "-i", mixPath,
       "-map", "0:v:0",
       "-map", "1:a:0",
-      "-c:v", "copy",
+      "-vf", "scale=1080:1920:flags=lanczos,unsharp=3:3:0.45:3:3:0.0",
+      "-c:v", "libx264",
+      "-preset", "medium",
+      "-crf", "18",
+      "-pix_fmt", "yuv420p",
+      "-r", "30",
       "-c:a", "aac",
       "-b:a", "192k",
       "-ar", "48000",
@@ -243,8 +322,10 @@ function main() {
     ],
     { cwd: REPO_ROOT, stdio: "inherit" }
   );
-  fs.rmSync(rawVideoPath, { force: true });
+  fs.rmSync(chunksDir, { recursive: true, force: true });
   cleanupTmp();
+  const renderElapsedSec = ((Date.now() - renderStartMs) / 1000).toFixed(1);
+  console.log(`[JSON-RUNNER] Rendered & mastered in ${renderElapsedSec}s -> ${finalMp4Path}`);
 
   if (!skipUpload) {
     execFileSync("bash", ["scripts/upload_gdrive.sh", finalMp4Path, postTxtPath, DRIVE_FOLDER_ID], {

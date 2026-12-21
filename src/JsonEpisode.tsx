@@ -61,6 +61,7 @@ export interface JsonEpisodeConfig {
   words: WordTiming[];
   mouthEnvelope?: number[];
   beats: JsonBeat[];
+  dpr?: number;
 }
 
 export const DEFAULT_JSON_EPISODE: JsonEpisodeConfig = {
@@ -359,7 +360,11 @@ const JsonRoomWorld: React.FC<{
 
       {/* Optional secondary character */}
       {extraCharacter && (
-        <ExtraCharacterCard kind={extraCharacter} position={[0.88, 1.08, -0.55]} frame={frame} />
+        <ExtraCharacterCard
+          kind={extraCharacter}
+          position={preset === "cafe" ? [0.85, 1.08, -1.75] : [0.88, 1.08, -0.55]}
+          frame={frame}
+        />
       )}
     </group>
   );
@@ -503,7 +508,7 @@ export const JsonEpisode: React.FC<JsonEpisodeConfig> = (config) => {
         <ThreeCanvas
           width={width}
           height={height}
-          dpr={1}
+          dpr={config.dpr ?? 0.5}
           camera={{ fov: 46, near: 0.1, far: 200, position: [0, 1.88, 6.45] }}
           gl={{
             antialias: false,

@@ -1,0 +1,109 @@
+{
+  "episodeId": "EP002",
+  "title": "He Made a Deal to Take a 90-Year-Old's House When She Died",
+  "text": "A lawyer signed a deal to take a 90-year-old woman's house the day she died. Except he died first. In 1965, 47-year-old French lawyer André Raffray thought he found the deal of a lifetime. Under French law, you can pay an elderly homeowner monthly cash in exchange for inheriting their apartment when they pass away. Raffray chose Jeanne Calment, a 90-year-old widow with no heirs, and offered her 2,500 francs a month, about five hundred dollars. He figured she had maybe three years left, and he would own a luxury apartment for pennies. Except she didn't die at 95. She didn't die at 100. She didn't even die at 110. For thirty straight years, Raffray kept mailing checks while Jeanne ate chocolate and joked about his terrible bargain. By 1995, he had paid more than double the apartment's actual value. So how did his math go so horribly wrong? You see, Raffray had accidentally bet against the oldest verified human being in history. That same year, at age 77, Raffray died without ever sleeping one night in the apartment. And under French law, his widow still had to keep paying Jeanne every month until she finally passed away two years later, at 122.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "ttsRate": "+18%",
+  "ttsPitch": "+3Hz",
+  "voiceTempo": 1.05,
+  "maxPauseSeconds": 0.12,
+  "tailSeconds": 0.25,
+  "musicPivotTime": 42.86666666666667,
+  "sfxCues": [
+    {
+      "time": 0.05,
+      "type": "impact",
+      "gainDb": -7
+    },
+    {
+      "time": 0.05,
+      "type": "whoosh",
+      "gainDb": -7
+    },
+    {
+      "time": 4.487,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 4.617,
+      "type": "paper",
+      "gainDb": -7
+    },
+    {
+      "time": 16.12,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 16.25,
+      "type": "cash",
+      "gainDb": -7
+    },
+    {
+      "time": 16.25,
+      "type": "chime",
+      "gainDb": -7
+    },
+    {
+      "time": 27.387,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 27.517,
+      "type": "pop",
+      "gainDb": -7
+    },
+    {
+      "time": 31.653,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 31.783,
+      "type": "whoosh",
+      "gainDb": -7
+    },
+    {
+      "time": 31.783,
+      "type": "pop",
+      "gainDb": -7
+    },
+    {
+      "time": 37.687,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 37.817,
+      "type": "riser",
+      "gainDb": -7
+    },
+    {
+      "time": 42.787,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 42.917,
+      "type": "impact",
+      "gainDb": -7
+    },
+    {
+      "time": 47.387,
+      "type": "whoosh",
+      "gainDb": -8.5
+    },
+    {
+      "time": 47.517,
+      "type": "impact",
+      "gainDb": -7
+    },
+    {
+      "time": 47.517,
+      "type": "stamp",
+      "gainDb": -7
+    }
+  ]
+}
