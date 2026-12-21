@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
@@ -7,7 +7,9 @@ import { evaluateCamera } from "./camera";
 import { CaptionsOverlay } from "./captions/CaptionsOverlay";
 import { PipRig } from "./character/PipRig";
 import type { EpisodeConfig } from "./types";
+import { Ep001AirlineWorld } from "./world/Ep001AirlineWorld";
 import { InkedWorld } from "./world/InkedWorld";
+import { evaluateMood, getBlendedPalette, syncLiveToneUniforms } from "./world/lighting";
 
 const CameraRig: React.FC<{
   frame: number;
@@ -16,7 +18,6 @@ const CameraRig: React.FC<{
   const { camera } = useThree();
   const camState = evaluateCamera(frame, config.cameraKeys, config.impactKicks ?? []);
 
-  // Apply camera pose synchronously so every Remotion still/frame is exact
   camera.position.set(camState.pos[0], camState.pos[1], camState.pos[2]);
   camera.up.set(0, 1, 0);
   camera.lookAt(camState.look[0], camState.look[1], camState.look[2]);
@@ -41,58 +42,102 @@ const CameraRig: React.FC<{
   return null;
 };
 
+/**
+ * Main Remotion Short Composition (Upgrades #1-#6):
+ * - ZERO muddy grey vignette/spotlight washout (clean, bright, high-contrast)
+ * - Smooth per-beat story mood transitions (warm sunlit setup -> deep night-blue reveal)
+ * - Crisp Pip 2D cutout rig (zero rectangular artifact)
+ * - Procedural painted canvas textures on every 3D surface
+ * - Smooth 23-frame easeInOutCubic camera glides & intentional whip-pan transitions
+ * - YouTube Shorts safe-zone captions (28% from bottom, mustard-yellow active highlight)
+ */
 export const ShortScene: React.FC<EpisodeConfig> = (config) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
 
-  const dofBlurPx = Math.max(0, (config.dofStrength ?? 1.0) * 2.4);
+  const { mood, prevMood, blend } = evaluateMood(frame, config.mood, config.moodBeats);
+  const palette = useMemo(
+    () => getBlendedPalette(prevMood, mood, blend),
+    [prevMood, mood, blend]
+  );
+  syncLiveToneUniforms(palette);
+
+  const camState = evaluateCamera(frame, config.cameraKeys, config.impactKicks ?? []);
+
+  // Determine active scene beat for multi-set story episodes (e.g. EP001)
+  const activeScene = useMemo(() => {
+    const scenes = config.sceneBeats ?? [];
+    if (scenes.length === 0) return "default";
+    let curr = scenes[0].scene;
+    for (const s of scenes) {
+      if (s.frame <= frame) curr = s.scene;
+      else break;
+    }
+    return curr;
+  }, [config.sceneBeats, frame]);
+
+  const activeSceneStart = useMemo(() => {
+    const scenes = config.sceneBeats ?? [];
+    let start = 0;
+    for (const s of scenes) {
+      if (s.frame <= frame) start = s.frame;
+      else break;
+    }
+    return start;
+  }, [config.sceneBeats, frame]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#7AAEE8" }}>
-      {/* Main 3D inked world + Pip 2D rig */}
-      <ThreeCanvas
-        width={width}
-        height={height}
-        dpr={1}
-        shadows
-        camera={{ fov: 40, near: 0.1, far: 200, position: [0, 1.5, 5.4] }}
-        gl={{
-          antialias: true,
-          powerPreference: "high-performance",
-          toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.04,
-        }}
-      >
-        <CameraRig frame={frame} config={config} />
-        <InkedWorld preset={config.world} mood={config.mood} frame={frame} />
-        <PipRig
-          frame={frame}
-          fps={fps}
-          mood={config.mood}
-          beats={config.expressionBeats}
-          words={config.words}
-          mouthEnvelope={config.mouthEnvelope}
-        />
-      </ThreeCanvas>
-
-      {/* Lightweight atmospheric radial depth separation + cool cinema vignette */}
+    <AbsoluteFill style={{ backgroundColor: palette.skyMid }}>
       <div
         style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          background:
-            dofBlurPx > 0.1
-              ? "radial-gradient(ellipse 46% 48% at 50% 54%, rgba(255,255,255,0) 48%, rgba(184, 208, 236, 0.14) 76%, rgba(28, 30, 58, 0.24) 100%)"
-              : "radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255,255,255,0) 62%, rgba(28, 30, 58, 0.22) 100%)",
-          zIndex: 10,
+          width: "100%",
+          height: "100%",
+          filter:
+            camState.transitionBlurPx > 0
+              ? `blur(${camState.transitionBlurPx}px)`
+              : undefined,
+          transform: camState.transitionBlurPx > 0 ? "scale(1.03)" : undefined,
         }}
-      />
+      >
+        <ThreeCanvas
+          width={width}
+          height={height}
+          dpr={1}
+          camera={{ fov: 40, near: 0.1, far: 200, position: [0, 1.5, 5.4] }}
+          gl={{
+            antialias: false,
+            powerPreference: "high-performance",
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.06,
+          }}
+        >
+          <CameraRig frame={frame} config={config} />
+          {config.world === "ep001_airline" ? (
+            <Ep001AirlineWorld
+              scene={activeScene}
+              sceneFrame={Math.max(0, frame - activeSceneStart)}
+              frame={frame}
+              mood={mood}
+              palette={palette}
+            />
+          ) : (
+            <InkedWorld preset={config.world} mood={mood} palette={palette} frame={frame} />
+          )}
+          <PipRig
+            frame={frame}
+            fps={fps}
+            mood={mood}
+            beats={config.expressionBeats}
+            words={config.words}
+            mouthEnvelope={config.mouthEnvelope}
+          />
+        </ThreeCanvas>
+      </div>
 
-      {/* Word-level synced centered 1-to-2-word captions */}
+      {/* Safe-zone 1-2 word mustard-highlight captions */}
       <CaptionsOverlay frame={frame} fps={fps} words={config.words} />
 
-      {/* Mixed voice + SFX + ducked bed audio track */}
+      {/* Mixed voice + SFX + -20 dB ducked storytelling bed */}
       {config.audioSrc ? <Audio src={staticFile(config.audioSrc)} /> : null}
     </AbsoluteFill>
   );

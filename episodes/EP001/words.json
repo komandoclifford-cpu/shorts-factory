@@ -1,0 +1,982 @@
+[
+  {
+    "word": "One",
+    "start": 0.04,
+    "end": 0.171
+  },
+  {
+    "word": "man",
+    "start": 0.171,
+    "end": 0.344
+  },
+  {
+    "word": "bought",
+    "start": 0.344,
+    "end": 0.489
+  },
+  {
+    "word": "a",
+    "start": 0.489,
+    "end": 0.559
+  },
+  {
+    "word": "single",
+    "start": 0.527,
+    "end": 0.816
+  },
+  {
+    "word": "plane",
+    "start": 0.816,
+    "end": 1.038
+  },
+  {
+    "word": "ticket",
+    "start": 1.047,
+    "end": 1.346
+  },
+  {
+    "word": "that",
+    "start": 1.5,
+    "end": 1.575
+  },
+  {
+    "word": "cost",
+    "start": 1.575,
+    "end": 1.855
+  },
+  {
+    "word": "an",
+    "start": 1.855,
+    "end": 1.96
+  },
+  {
+    "word": "airline",
+    "start": 1.97,
+    "end": 2.423
+  },
+  {
+    "word": "twenty-one",
+    "start": 2.529,
+    "end": 2.856
+  },
+  {
+    "word": "million",
+    "start": 2.856,
+    "end": 3.087
+  },
+  {
+    "word": "dollars.",
+    "start": 3.087,
+    "end": 3.559
+  },
+  {
+    "word": "In",
+    "start": 3.7,
+    "end": 4.545
+  },
+  {
+    "word": "1987,",
+    "start": 4.71,
+    "end": 4.78
+  },
+  {
+    "word": "a",
+    "start": 4.761,
+    "end": 5.127
+  },
+  {
+    "word": "banker",
+    "start": 5.137,
+    "end": 5.32
+  },
+  {
+    "word": "named",
+    "start": 5.33,
+    "end": 5.618
+  },
+  {
+    "word": "Steve",
+    "start": 5.619,
+    "end": 6.187
+  },
+  {
+    "word": "Rothstein",
+    "start": 6.283,
+    "end": 6.495
+  },
+  {
+    "word": "paid",
+    "start": 6.495,
+    "end": 6.803
+  },
+  {
+    "word": "American",
+    "start": 6.813,
+    "end": 7.198
+  },
+  {
+    "word": "Airlines",
+    "start": 7.304,
+    "end": 7.448
+  },
+  {
+    "word": "two",
+    "start": 7.448,
+    "end": 7.583
+  },
+  {
+    "word": "hundred",
+    "start": 7.583,
+    "end": 7.824
+  },
+  {
+    "word": "fifty",
+    "start": 7.824,
+    "end": 8.113
+  },
+  {
+    "word": "thousand",
+    "start": 8.113,
+    "end": 8.411
+  },
+  {
+    "word": "dollars",
+    "start": 8.585,
+    "end": 8.655
+  },
+  {
+    "word": "for",
+    "start": 8.65,
+    "end": 8.746
+  },
+  {
+    "word": "an",
+    "start": 8.794,
+    "end": 9.247
+  },
+  {
+    "word": "unlimited",
+    "start": 9.247,
+    "end": 9.738
+  },
+  {
+    "word": "lifetime",
+    "start": 9.738,
+    "end": 10.22
+  },
+  {
+    "word": "first-class",
+    "start": 10.229,
+    "end": 10.634
+  },
+  {
+    "word": "pass.",
+    "start": 10.79,
+    "end": 10.935
+  },
+  {
+    "word": "Two",
+    "start": 10.935,
+    "end": 11.138
+  },
+  {
+    "word": "years",
+    "start": 11.147,
+    "end": 11.436
+  },
+  {
+    "word": "later,",
+    "start": 11.63,
+    "end": 11.7
+  },
+  {
+    "word": "he",
+    "start": 11.666,
+    "end": 11.829
+  },
+  {
+    "word": "paid",
+    "start": 11.829,
+    "end": 12.08
+  },
+  {
+    "word": "another",
+    "start": 12.08,
+    "end": 12.263
+  },
+  {
+    "word": "hundred",
+    "start": 12.263,
+    "end": 12.484
+  },
+  {
+    "word": "fifty",
+    "start": 12.484,
+    "end": 12.85
+  },
+  {
+    "word": "thousand",
+    "start": 12.85,
+    "end": 12.956
+  },
+  {
+    "word": "for",
+    "start": 12.956,
+    "end": 13.026
+  },
+  {
+    "word": "a",
+    "start": 12.995,
+    "end": 13.351
+  },
+  {
+    "word": "companion",
+    "start": 13.36,
+    "end": 13.688
+  },
+  {
+    "word": "pass",
+    "start": 13.89,
+    "end": 14.092
+  },
+  {
+    "word": "so",
+    "start": 14.102,
+    "end": 14.41
+  },
+  {
+    "word": "anyone",
+    "start": 14.41,
+    "end": 14.516
+  },
+  {
+    "word": "could",
+    "start": 14.516,
+    "end": 14.872
+  },
+  {
+    "word": "fly",
+    "start": 14.882,
+    "end": 15.229
+  },
+  {
+    "word": "beside",
+    "start": 15.229,
+    "end": 15.306
+  },
+  {
+    "word": "him",
+    "start": 15.306,
+    "end": 15.402
+  },
+  {
+    "word": "for",
+    "start": 15.412,
+    "end": 15.768
+  },
+  {
+    "word": "free.",
+    "start": 15.886,
+    "end": 15.973
+  },
+  {
+    "word": "And",
+    "start": 15.973,
+    "end": 16.406
+  },
+  {
+    "word": "Steve",
+    "start": 16.57,
+    "end": 16.644
+  },
+  {
+    "word": "did",
+    "start": 16.644,
+    "end": 16.875
+  },
+  {
+    "word": "not",
+    "start": 16.875,
+    "end": 17.078
+  },
+  {
+    "word": "waste",
+    "start": 17.078,
+    "end": 17.148
+  },
+  {
+    "word": "a",
+    "start": 17.116,
+    "end": 17.405
+  },
+  {
+    "word": "penny.",
+    "start": 17.573,
+    "end": 17.643
+  },
+  {
+    "word": "He",
+    "start": 17.612,
+    "end": 17.727
+  },
+  {
+    "word": "took",
+    "start": 17.727,
+    "end": 17.891
+  },
+  {
+    "word": "over",
+    "start": 17.891,
+    "end": 18.093
+  },
+  {
+    "word": "ten",
+    "start": 18.103,
+    "end": 18.44
+  },
+  {
+    "word": "thousand",
+    "start": 18.44,
+    "end": 18.845
+  },
+  {
+    "word": "flights",
+    "start": 19.008,
+    "end": 19.132
+  },
+  {
+    "word": "and",
+    "start": 19.142,
+    "end": 19.604
+  },
+  {
+    "word": "flew",
+    "start": 19.69,
+    "end": 19.922
+  },
+  {
+    "word": "ten",
+    "start": 19.922,
+    "end": 20.211
+  },
+  {
+    "word": "million",
+    "start": 20.22,
+    "end": 20.663
+  },
+  {
+    "word": "miles.",
+    "start": 20.82,
+    "end": 20.89
+  },
+  {
+    "word": "He",
+    "start": 20.878,
+    "end": 21.013
+  },
+  {
+    "word": "flew",
+    "start": 21.013,
+    "end": 21.083
+  },
+  {
+    "word": "to",
+    "start": 21.071,
+    "end": 21.475
+  },
+  {
+    "word": "Paris",
+    "start": 21.552,
+    "end": 21.697
+  },
+  {
+    "word": "just",
+    "start": 21.697,
+    "end": 21.774
+  },
+  {
+    "word": "for",
+    "start": 21.784,
+    "end": 22.13
+  },
+  {
+    "word": "lunch.",
+    "start": 22.31,
+    "end": 22.38
+  },
+  {
+    "word": "He",
+    "start": 22.375,
+    "end": 22.558
+  },
+  {
+    "word": "flew",
+    "start": 22.558,
+    "end": 22.628
+  },
+  {
+    "word": "to",
+    "start": 22.635,
+    "end": 23.059
+  },
+  {
+    "word": "Canada",
+    "start": 23.232,
+    "end": 23.318
+  },
+  {
+    "word": "for",
+    "start": 23.318,
+    "end": 23.388
+  },
+  {
+    "word": "a",
+    "start": 23.366,
+    "end": 23.617
+  },
+  {
+    "word": "single",
+    "start": 23.617,
+    "end": 24.127
+  },
+  {
+    "word": "sandwich.",
+    "start": 24.3,
+    "end": 24.37
+  },
+  {
+    "word": "He",
+    "start": 24.353,
+    "end": 24.507
+  },
+  {
+    "word": "even",
+    "start": 24.507,
+    "end": 24.786
+  },
+  {
+    "word": "handed",
+    "start": 24.796,
+    "end": 25.152
+  },
+  {
+    "word": "free",
+    "start": 25.162,
+    "end": 25.691
+  },
+  {
+    "word": "first-class",
+    "start": 25.691,
+    "end": 26.086
+  },
+  {
+    "word": "seats",
+    "start": 26.28,
+    "end": 26.364
+  },
+  {
+    "word": "to",
+    "start": 26.374,
+    "end": 26.72
+  },
+  {
+    "word": "random",
+    "start": 26.73,
+    "end": 27.192
+  },
+  {
+    "word": "strangers",
+    "start": 27.192,
+    "end": 27.262
+  },
+  {
+    "word": "at",
+    "start": 27.25,
+    "end": 27.32
+  },
+  {
+    "word": "the",
+    "start": 27.308,
+    "end": 27.597
+  },
+  {
+    "word": "gate.",
+    "start": 27.69,
+    "end": 28.597
+  },
+  {
+    "word": "By",
+    "start": 28.73,
+    "end": 28.8
+  },
+  {
+    "word": "2008,",
+    "start": 28.752,
+    "end": 28.838
+  },
+  {
+    "word": "he",
+    "start": 28.848,
+    "end": 29.195
+  },
+  {
+    "word": "was",
+    "start": 29.195,
+    "end": 29.265
+  },
+  {
+    "word": "costing",
+    "start": 29.224,
+    "end": 29.657
+  },
+  {
+    "word": "the",
+    "start": 29.811,
+    "end": 30.042
+  },
+  {
+    "word": "airline",
+    "start": 30.052,
+    "end": 30.322
+  },
+  {
+    "word": "one",
+    "start": 30.322,
+    "end": 30.755
+  },
+  {
+    "word": "million",
+    "start": 30.765,
+    "end": 30.948
+  },
+  {
+    "word": "dollars",
+    "start": 30.957,
+    "end": 31.188
+  },
+  {
+    "word": "every",
+    "start": 31.198,
+    "end": 31.477
+  },
+  {
+    "word": "single",
+    "start": 31.6,
+    "end": 31.67
+  },
+  {
+    "word": "year.",
+    "start": 31.662,
+    "end": 31.759
+  },
+  {
+    "word": "They",
+    "start": 31.768,
+    "end": 32.163
+  },
+  {
+    "word": "were",
+    "start": 32.163,
+    "end": 32.233
+  },
+  {
+    "word": "desperate",
+    "start": 32.211,
+    "end": 32.519
+  },
+  {
+    "word": "to",
+    "start": 32.519,
+    "end": 32.674
+  },
+  {
+    "word": "stop",
+    "start": 32.83,
+    "end": 33.071
+  },
+  {
+    "word": "him,",
+    "start": 33.071,
+    "end": 33.167
+  },
+  {
+    "word": "except",
+    "start": 33.167,
+    "end": 33.658
+  },
+  {
+    "word": "his",
+    "start": 33.668,
+    "end": 33.861
+  },
+  {
+    "word": "contract",
+    "start": 33.861,
+    "end": 34.082
+  },
+  {
+    "word": "had",
+    "start": 34.082,
+    "end": 34.487
+  },
+  {
+    "word": "no",
+    "start": 34.63,
+    "end": 34.712
+  },
+  {
+    "word": "limit.",
+    "start": 34.712,
+    "end": 34.782
+  },
+  {
+    "word": "So",
+    "start": 34.779,
+    "end": 34.849
+  },
+  {
+    "word": "how",
+    "start": 34.837,
+    "end": 34.907
+  },
+  {
+    "word": "did",
+    "start": 34.904,
+    "end": 35.213
+  },
+  {
+    "word": "they",
+    "start": 35.213,
+    "end": 35.357
+  },
+  {
+    "word": "finally",
+    "start": 35.357,
+    "end": 35.427
+  },
+  {
+    "word": "kick",
+    "start": 35.424,
+    "end": 35.704
+  },
+  {
+    "word": "him",
+    "start": 35.832,
+    "end": 35.902
+  },
+  {
+    "word": "off?",
+    "start": 35.899,
+    "end": 36.226
+  },
+  {
+    "word": "You",
+    "start": 36.419,
+    "end": 36.688
+  },
+  {
+    "word": "see,",
+    "start": 36.688,
+    "end": 36.833
+  },
+  {
+    "word": "Steve",
+    "start": 36.842,
+    "end": 37.064
+  },
+  {
+    "word": "had",
+    "start": 37.064,
+    "end": 37.372
+  },
+  {
+    "word": "one",
+    "start": 37.372,
+    "end": 37.709
+  },
+  {
+    "word": "tiny",
+    "start": 37.837,
+    "end": 38.048
+  },
+  {
+    "word": "habit.",
+    "start": 38.058,
+    "end": 38.128
+  },
+  {
+    "word": "Whenever",
+    "start": 38.116,
+    "end": 38.328
+  },
+  {
+    "word": "he",
+    "start": 38.337,
+    "end": 38.549
+  },
+  {
+    "word": "wanted",
+    "start": 38.549,
+    "end": 38.809
+  },
+  {
+    "word": "extra",
+    "start": 39.01,
+    "end": 39.08
+  },
+  {
+    "word": "room,",
+    "start": 39.063,
+    "end": 39.256
+  },
+  {
+    "word": "he",
+    "start": 39.256,
+    "end": 39.333
+  },
+  {
+    "word": "booked",
+    "start": 39.343,
+    "end": 39.574
+  },
+  {
+    "word": "the",
+    "start": 39.574,
+    "end": 39.853
+  },
+  {
+    "word": "empty",
+    "start": 39.853,
+    "end": 40.238
+  },
+  {
+    "word": "seat",
+    "start": 40.248,
+    "end": 40.411
+  },
+  {
+    "word": "beside",
+    "start": 40.498,
+    "end": 40.671
+  },
+  {
+    "word": "him",
+    "start": 40.671,
+    "end": 40.931
+  },
+  {
+    "word": "under",
+    "start": 40.932,
+    "end": 41.317
+  },
+  {
+    "word": "fake",
+    "start": 41.5,
+    "end": 41.605
+  },
+  {
+    "word": "names,",
+    "start": 41.605,
+    "end": 41.816
+  },
+  {
+    "word": "like",
+    "start": 41.816,
+    "end": 42.317
+  },
+  {
+    "word": "Bag",
+    "start": 42.465,
+    "end": 42.535
+  },
+  {
+    "word": "Rothstein.",
+    "start": 42.504,
+    "end": 42.831
+  },
+  {
+    "word": "The",
+    "start": 42.831,
+    "end": 43.053
+  },
+  {
+    "word": "airline",
+    "start": 43.062,
+    "end": 43.804
+  },
+  {
+    "word": "hired",
+    "start": 43.958,
+    "end": 44.275
+  },
+  {
+    "word": "investigators,",
+    "start": 44.275,
+    "end": 44.458
+  },
+  {
+    "word": "combed",
+    "start": 44.468,
+    "end": 44.901
+  },
+  {
+    "word": "through",
+    "start": 44.901,
+    "end": 44.971
+  },
+  {
+    "word": "thousands",
+    "start": 44.959,
+    "end": 45.373
+  },
+  {
+    "word": "of",
+    "start": 45.55,
+    "end": 45.685
+  },
+  {
+    "word": "tickets,",
+    "start": 45.743,
+    "end": 46.109
+  },
+  {
+    "word": "and",
+    "start": 46.118,
+    "end": 46.188
+  },
+  {
+    "word": "ambushed",
+    "start": 46.186,
+    "end": 46.256
+  },
+  {
+    "word": "him",
+    "start": 46.224,
+    "end": 46.294
+  },
+  {
+    "word": "at",
+    "start": 46.282,
+    "end": 46.773
+  },
+  {
+    "word": "the",
+    "start": 46.783,
+    "end": 47.139
+  },
+  {
+    "word": "Chicago",
+    "start": 47.139,
+    "end": 47.361
+  },
+  {
+    "word": "airport",
+    "start": 47.51,
+    "end": 47.58
+  },
+  {
+    "word": "gate",
+    "start": 47.56,
+    "end": 47.945
+  },
+  {
+    "word": "to",
+    "start": 47.945,
+    "end": 48.041
+  },
+  {
+    "word": "cancel",
+    "start": 48.041,
+    "end": 48.388
+  },
+  {
+    "word": "his",
+    "start": 48.398,
+    "end": 48.484
+  },
+  {
+    "word": "pass",
+    "start": 48.484,
+    "end": 48.85
+  },
+  {
+    "word": "for",
+    "start": 49.008,
+    "end": 49.078
+  },
+  {
+    "word": "fraud.",
+    "start": 49.056,
+    "end": 49.288
+  },
+  {
+    "word": "They",
+    "start": 49.288,
+    "end": 49.442
+  },
+  {
+    "word": "sold",
+    "start": 49.548,
+    "end": 49.942
+  },
+  {
+    "word": "him",
+    "start": 49.942,
+    "end": 50.472
+  },
+  {
+    "word": "unlimited",
+    "start": 50.65,
+    "end": 50.72
+  },
+  {
+    "word": "flights,",
+    "start": 50.711,
+    "end": 50.884
+  },
+  {
+    "word": "they",
+    "start": 50.894,
+    "end": 51.135
+  },
+  {
+    "word": "just",
+    "start": 51.135,
+    "end": 51.491
+  },
+  {
+    "word": "never",
+    "start": 51.501,
+    "end": 51.587
+  },
+  {
+    "word": "expected",
+    "start": 51.597,
+    "end": 51.667
+  },
+  {
+    "word": "him",
+    "start": 51.636,
+    "end": 51.896
+  },
+  {
+    "word": "to",
+    "start": 51.905,
+    "end": 52.107
+  },
+  {
+    "word": "actually",
+    "start": 52.117,
+    "end": 52.29
+  },
+  {
+    "word": "use",
+    "start": 52.29,
+    "end": 52.43
+  },
+  {
+    "word": "them.",
+    "start": 52.43,
+    "end": 52.57
+  }
+]

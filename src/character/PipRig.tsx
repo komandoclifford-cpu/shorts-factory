@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import type { ExpressionBeat, LightMood, WordTiming } from "../types";
 import { MOOD_PALETTES } from "../world/lighting";
+import { getContactShadowTexture } from "../world/textures";
 import { drawPipToCanvas, PIP_CANVAS_H, PIP_CANVAS_W } from "./pipCanvas";
 
 interface PipRigProps {
@@ -14,21 +15,18 @@ interface PipRigProps {
   mouthEnvelope?: number[];
 }
 
-/** Deterministic 4-frame blink curve (half -> shut -> shut -> half) every ~1.4-2.0s + on expression swaps */
 function computeBlink(frame: number, swapFrames: number[]): number {
   for (const sf of swapFrames) {
     const dt = frame - sf;
     if (dt === 0 || dt === 3) return 0.5;
     if (dt === 1 || dt === 2) return 1.0;
   }
-  // Natural irregular blink cadence (period 48-64 frames)
   const cycle = frame % 54;
   if (cycle === 32 || cycle === 35) return 0.5;
   if (cycle === 33 || cycle === 34) return 1.0;
   return 0;
 }
 
-/** Computes mouth openness (0..1) from per-frame RMS envelope or word timings */
 function computeMouthOpen(
   frame: number,
   fps: number,
@@ -43,7 +41,6 @@ function computeMouthOpen(
     if (t >= w.start && t <= w.end) {
       const dur = Math.max(0.08, w.end - w.start);
       const phase = (t - w.start) / dur;
-      // Expressive syllable modulation inside each word
       const syllables = Math.max(1, Math.min(4, Math.ceil(w.word.length / 3.2)));
       const wave = 0.55 + 0.45 * Math.sin(phase * Math.PI * syllables * 2 - Math.PI * 0.5);
       const env = Math.sin(Math.min(1, phase) * Math.PI);
@@ -53,6 +50,12 @@ function computeMouthOpen(
   return 0;
 }
 
+/**
+ * Pip 2D-in-3D Billboard Rig (Bug #2 Fixed):
+ * - Crisp cutout transparency (transparent: true, alphaTest: 0.12, depthWrite: true, fog: false)
+ * - ZERO offset shadow rectangle behind Pip's torso/shoulder
+ * - Grounded soft feathered directional floor contact shadow only
+ */
 export const PipRig: React.FC<PipRigProps> = ({
   frame,
   fps,
@@ -62,10 +65,8 @@ export const PipRig: React.FC<PipRigProps> = ({
   mouthEnvelope,
 }) => {
   const { camera } = useThree();
-  const groupRef = useRef<THREE.Group>(null);
 
-  // Offscreen HTML5 Canvas + Three.js CanvasTexture (re-drawn synchronously per frame)
-  const { canvas, ctx, texture } = useMemo(() => {
+  const { ctx, texture } = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = PIP_CANVAS_W;
     c.height = PIP_CANVAS_H;
@@ -75,16 +76,13 @@ export const PipRig: React.FC<PipRigProps> = ({
     tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
     tex.generateMipmaps = false;
-    return { canvas: c, ctx: context, texture: tex };
+    return { ctx: context, texture: tex };
   }, []);
 
-  useEffect(() => {
-    return () => {
-      texture.dispose();
-    };
-  }, [texture]);
+  useEffect(() => () => texture.dispose(), [texture]);
 
-  // Evaluate active expression beat (with 0-2 frame lead)
+  const shadowTex = useMemo(() => getContactShadowTexture(), []);
+
   const sortedBeats = useMemo(
     () => [...beats].sort((a, b) => a.frame - b.frame),
     [beats]
@@ -100,6 +98,7 @@ export const PipRig: React.FC<PipRigProps> = ({
     expression: "neutral",
     gesture: "idle",
     x: 0,
+    y: 0,
     z: 0,
     lean: 0,
   };
@@ -114,19 +113,25 @@ export const PipRig: React.FC<PipRigProps> = ({
     }
   }
 
-  // Smooth X/Z position interpolation across beats
-  const moveT = Math.min(1, Math.max(0, (frame - activeBeat.frame) / 18));
+  // Snap position cleanly if beat requests snap (e.g., on scene whip-pan), else smooth ease
+  const moveT = activeBeat.snap
+    ? 1
+    : Math.min(1, Math.max(0, (frame - activeBeat.frame) / 16));
   const smoothT = moveT * moveT * (3 - 2 * moveT);
+
   const posX = (prevBeat.x ?? 0) + ((activeBeat.x ?? 0) - (prevBeat.x ?? 0)) * smoothT;
+  const posY = (prevBeat.y ?? 0) + ((activeBeat.y ?? 0) - (prevBeat.y ?? 0)) * smoothT;
   const posZ = (prevBeat.z ?? 0) + ((activeBeat.z ?? 0) - (prevBeat.z ?? 0)) * smoothT;
+  const scale = activeBeat.scale ?? 1.0;
 
   const blink = computeBlink(frame, swapFrames);
   const mouthOpen = computeMouthOpen(frame, fps, words, mouthEnvelope);
 
-  // Redraw Pip synchronously for deterministic frame-exact Remotion rendering
   drawPipToCanvas(ctx, {
     expression: activeBeat.expression,
     gesture: activeBeat.gesture ?? "idle",
+    prop: activeBeat.prop ?? "none",
+    seated: activeBeat.seated ?? false,
     blink,
     mouthOpen,
     frame,
@@ -134,38 +139,43 @@ export const PipRig: React.FC<PipRigProps> = ({
   });
   texture.needsUpdate = true;
 
-  // Keep billboard facing camera horizontally (Y-axis only so Pip stays upright on the ground)
   const yaw = Math.atan2(camera.position.x - posX, camera.position.z - posZ);
-
   const palette = MOOD_PALETTES[mood];
 
-  // World dimensions: Pip stands ~1.72m tall (soles at y = 0)
-  const cardHeight = 2.05;
+  const cardHeight = 2.08 * scale;
   const cardWidth = cardHeight * (PIP_CANVAS_W / PIP_CANVAS_H);
-  // Canvas soles sit at y = 984/1040 -> offset card slightly so sneakers touch y = 0
   const cardCenterY = cardHeight * 0.5 - cardHeight * (56 / PIP_CANVAS_H);
 
   return (
-    <group ref={groupRef} position={[posX, 0, posZ]}>
-      {/* Grounded contact shadow blob directly beneath Pip's feet */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
-        <circleGeometry args={[0.42, 24]} />
-        <meshBasicMaterial
-          color={palette.contactShadow}
-          transparent
-          opacity={0.44}
-          depthWrite={false}
-        />
-      </mesh>
+    <group position={[posX, posY, posZ]}>
+      {/* Soft feathered directional floor contact shadow ONLY (never behind body) */}
+      {!activeBeat.seated && (
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[-0.08, 0.014, -0.04]}
+          scale={[1.15 * scale, 0.82 * scale, 1]}
+        >
+          <planeGeometry args={[1.05, 1.05]} />
+          <meshBasicMaterial
+            map={shadowTex}
+            transparent
+            opacity={0.78}
+            depthWrite={false}
+            fog={false}
+          />
+        </mesh>
+      )}
 
-      {/* Pip 2D inked canvas billboard in 3D space (never receives world-ink rectangle) */}
-      <mesh position={[0, cardCenterY, 0]} rotation={[0, yaw, 0]} renderOrder={5}>
+      {/* Pip 2D crisp alpha-cutout billboard (zero rectangular artifact, zero fog washout) */}
+      <mesh position={[0, cardCenterY, 0]} rotation={[0, yaw, 0]}>
         <planeGeometry args={[cardWidth, cardHeight]} />
         <meshBasicMaterial
           map={texture}
           color={palette.charTint}
           transparent
-          alphaTest={0.04}
+          alphaTest={0.14}
+          depthWrite={true}
+          fog={false}
           side={THREE.DoubleSide}
         />
       </mesh>

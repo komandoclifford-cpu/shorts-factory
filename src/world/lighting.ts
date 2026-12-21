@@ -1,98 +1,177 @@
 import * as THREE from "three";
-import type { LightMood } from "../types";
+import type { LightMood, MoodBeat } from "../types";
+import { getSurfaceTexture, type SurfaceTextureKind } from "./textures";
 
 export interface MoodPalette {
-  /** Sky zenith color */
   skyTop: string;
-  /** Sky mid color */
   skyMid: string;
-  /** Sky horizon color (matched to atmospheric fog) */
   skyHorizon: string;
   fogNear: number;
   fogFar: number;
-  /** Warm directional key light color */
   sunColor: string;
   sunIntensity: number;
   sunPos: [number, number, number];
-  /** Cool blue/purple shadow & hemisphere fill (never muddy brown or pure black) */
   hemiSky: string;
   hemiGround: string;
   hemiIntensity: number;
-  /** Linear RGB multiplier for lit surfaces in two-tone shader */
   litMul: [number, number, number];
-  /** Linear RGB multiplier for shadowed surfaces (cool violet-blue tint) */
   shadeMul: [number, number, number];
-  /** Minimum cool shadow lift so shadows NEVER crush to pure black */
   shadeLift: [number, number, number];
-  /** Subtle tint applied to Pip's 2D character rig */
   charTint: string;
-  /** Ground contact shadow tint under Pip */
   contactShadow: string;
-  /** World ink outline color (crisp near-black) */
   inkColor: string;
 }
 
 export const MOOD_PALETTES: Record<LightMood, MoodPalette> = {
   day: {
-    skyTop: "#3E7FD2",
-    skyMid: "#7AAEE8",
-    skyHorizon: "#C4DCF5",
-    fogNear: 18,
-    fogFar: 92,
-    sunColor: "#FFF3DC",
-    sunIntensity: 2.35,
+    // Warm sunlit directional key + vibrant sky + cool blue-purple cast shadows (no pure black)
+    skyTop: "#3680DA",
+    skyMid: "#78B2F0",
+    skyHorizon: "#CDE4FA",
+    fogNear: 20,
+    fogFar: 95,
+    sunColor: "#FFF1D4",
+    sunIntensity: 2.55,
     sunPos: [14, 18, 12],
-    hemiSky: "#D4E8FF",
-    hemiGround: "#6E74A6",
-    hemiIntensity: 0.95,
-    litMul: [1.18, 1.13, 1.03],
-    shadeMul: [0.46, 0.47, 0.64],
-    shadeLift: [0.06, 0.07, 0.14],
-    charTint: "#FFFDF8",
-    contactShadow: "#2E3056",
+    hemiSky: "#E0F0FF",
+    hemiGround: "#6A72B0",
+    hemiIntensity: 1.0,
+    litMul: [1.22, 1.15, 1.02],
+    shadeMul: [0.46, 0.48, 0.69],
+    shadeLift: [0.06, 0.08, 0.16],
+    charTint: "#FFFFFF",
+    contactShadow: "#2E3360",
     inkColor: "#0B0A0C",
   },
   golden: {
-    skyTop: "#6A4F8C",
-    skyMid: "#D8897E",
-    skyHorizon: "#FFD08A",
+    skyTop: "#5F4A92",
+    skyMid: "#DF8A7A",
+    skyHorizon: "#FFD28E",
     fogNear: 18,
     fogFar: 88,
-    sunColor: "#FFB86C",
-    sunIntensity: 2.6,
-    sunPos: [-12, 8, -14],
-    hemiSky: "#F2C1B8",
-    hemiGround: "#4A4882",
-    hemiIntensity: 0.9,
-    litMul: [1.26, 0.96, 0.72],
-    shadeMul: [0.36, 0.35, 0.62],
-    shadeLift: [0.07, 0.06, 0.16],
-    charTint: "#FFE8CF",
-    contactShadow: "#2D2954",
+    sunColor: "#FFBC6E",
+    sunIntensity: 2.7,
+    sunPos: [-12, 10, 14],
+    hemiSky: "#F7C9BC",
+    hemiGround: "#4B488C",
+    hemiIntensity: 0.95,
+    litMul: [1.26, 0.98, 0.74],
+    shadeMul: [0.38, 0.37, 0.66],
+    shadeLift: [0.07, 0.07, 0.18],
+    charTint: "#FFF0DC",
+    contactShadow: "#2E2A5C",
     inkColor: "#0B0A0C",
   },
   night: {
-    skyTop: "#1C244D",
-    skyMid: "#2F3D73",
-    skyHorizon: "#4C5E96",
-    fogNear: 16,
-    fogFar: 82,
-    sunColor: "#FFE2A8",
-    sunIntensity: 1.6,
-    sunPos: [8, 14, 10],
-    hemiSky: "#7088C8",
-    hemiGround: "#313666",
-    hemiIntensity: 0.85,
-    litMul: [1.02, 0.98, 0.92],
-    shadeMul: [0.34, 0.38, 0.62],
-    shadeLift: [0.06, 0.08, 0.17],
-    charTint: "#DCE6FF",
-    contactShadow: "#1D2042",
+    // Dramatic deep night-blue detective atmosphere with warm spotlight accent (never crushed black)
+    skyTop: "#131F48",
+    skyMid: "#1F3168",
+    skyHorizon: "#31498A",
+    fogNear: 14,
+    fogFar: 62,
+    sunColor: "#FFCC70",
+    sunIntensity: 2.15,
+    sunPos: [6, 12, 10],
+    hemiSky: "#5E7CC4",
+    hemiGround: "#263064",
+    hemiIntensity: 0.92,
+    litMul: [1.08, 0.96, 0.84],
+    shadeMul: [0.28, 0.35, 0.64],
+    shadeLift: [0.06, 0.10, 0.22],
+    charTint: "#EAF0FF",
+    contactShadow: "#182048",
     inkColor: "#0B0A0C",
   },
 };
 
-const stylizedMaterialCache = new Map<string, THREE.MeshStandardMaterial>();
+/** Evaluates active mood (and smooth blend factor) from optional moodBeats timeline */
+export function evaluateMood(
+  frame: number,
+  defaultMood: LightMood,
+  moodBeats: MoodBeat[] = []
+): { mood: LightMood; prevMood: LightMood; blend: number } {
+  if (!moodBeats || moodBeats.length === 0) {
+    return { mood: defaultMood, prevMood: defaultMood, blend: 1 };
+  }
+  const sorted = [...moodBeats].sort((a, b) => a.frame - b.frame);
+  let idx = -1;
+  for (let i = 0; i < sorted.length; i++) {
+    if (sorted[i].frame <= frame) idx = i;
+    else break;
+  }
+  if (idx < 0) {
+    return { mood: defaultMood, prevMood: defaultMood, blend: 1 };
+  }
+  const curr = sorted[idx];
+  const prevMood = idx > 0 ? sorted[idx - 1].mood : defaultMood;
+  const dur = curr.transitionFrames ?? 24;
+  if (dur <= 0 || curr.mood === prevMood) {
+    return { mood: curr.mood, prevMood: curr.mood, blend: 1 };
+  }
+  const t = Math.max(0, Math.min(1, (frame - curr.frame) / dur));
+  const smooth = t * t * (3 - 2 * t);
+  return { mood: curr.mood, prevMood, blend: smooth };
+}
+
+function lerpHex(a: string, b: string, t: number): string {
+  const ca = new THREE.Color(a);
+  const cb = new THREE.Color(b);
+  ca.lerp(cb, t);
+  return "#" + ca.getHexString();
+}
+
+export function getBlendedPalette(
+  prevMood: LightMood,
+  mood: LightMood,
+  blend: number
+): MoodPalette {
+  if (prevMood === mood || blend >= 0.999) return MOOD_PALETTES[mood];
+  if (blend <= 0.001) return MOOD_PALETTES[prevMood];
+  const a = MOOD_PALETTES[prevMood];
+  const b = MOOD_PALETTES[mood];
+  const L = (x: number, y: number) => x + (y - x) * blend;
+  const LV = (u: [number, number, number], v: [number, number, number]): [number, number, number] => [
+    L(u[0], v[0]),
+    L(u[1], v[1]),
+    L(u[2], v[2]),
+  ];
+  return {
+    skyTop: lerpHex(a.skyTop, b.skyTop, blend),
+    skyMid: lerpHex(a.skyMid, b.skyMid, blend),
+    skyHorizon: lerpHex(a.skyHorizon, b.skyHorizon, blend),
+    fogNear: L(a.fogNear, b.fogNear),
+    fogFar: L(a.fogFar, b.fogFar),
+    sunColor: lerpHex(a.sunColor, b.sunColor, blend),
+    sunIntensity: L(a.sunIntensity, b.sunIntensity),
+    sunPos: LV(a.sunPos, b.sunPos),
+    hemiSky: lerpHex(a.hemiSky, b.hemiSky, blend),
+    hemiGround: lerpHex(a.hemiGround, b.hemiGround, blend),
+    hemiIntensity: L(a.hemiIntensity, b.hemiIntensity),
+    litMul: LV(a.litMul, b.litMul),
+    shadeMul: LV(a.shadeMul, b.shadeMul),
+    shadeLift: LV(a.shadeLift, b.shadeLift),
+    charTint: lerpHex(a.charTint, b.charTint, blend),
+    contactShadow: lerpHex(a.contactShadow, b.contactShadow, blend),
+    inkColor: b.inkColor,
+  };
+}
+
+/** Shared live uniforms updated once per frame so every stylized material transitions lighting together */
+export const LIVE_TONE_UNIFORMS = {
+  uSunDir: { value: new THREE.Vector3(14, 18, 12).normalize() },
+  uLitMul: { value: new THREE.Vector3(1.22, 1.15, 1.02) },
+  uShadeMul: { value: new THREE.Vector3(0.46, 0.48, 0.69) },
+  uShadeLift: { value: new THREE.Vector3(0.06, 0.08, 0.16) },
+};
+
+export function syncLiveToneUniforms(palette: MoodPalette): void {
+  LIVE_TONE_UNIFORMS.uSunDir.value.set(...palette.sunPos).normalize();
+  LIVE_TONE_UNIFORMS.uLitMul.value.set(...palette.litMul);
+  LIVE_TONE_UNIFORMS.uShadeMul.value.set(...palette.shadeMul);
+  LIVE_TONE_UNIFORMS.uShadeLift.value.set(...palette.shadeLift);
+}
+
+const stylizedMaterialCache = new Map<string, THREE.MeshLambertMaterial>();
 const inkMaterialCache = new Map<string, THREE.MeshBasicMaterial>();
 const lineMaterialCache = new Map<string, THREE.LineBasicMaterial>();
 
@@ -115,44 +194,48 @@ export function getLineMaterial(colorHex: string): THREE.LineBasicMaterial {
 }
 
 /**
- * Creates (or returns cached) stylized two-tone inked world material with warm
- * directional key light and cool blue/purple shadows (never pure black or muddy brown).
+ * Creates (or returns cached) stylized two-tone inked world material using fast
+ * MeshLambertMaterial + live warm-key / cool-shadow toon shader and procedural
+ * hand-painted canvas textures (identical look, ~3x faster in CPU SwiftShader).
  */
 export function createStylizedMaterial(
   colorHex: string,
-  mood: LightMood,
-  options?: { flatShading?: boolean; roughness?: number; emissive?: string; emissiveIntensity?: number }
-): THREE.MeshStandardMaterial {
+  _mood: LightMood,
+  options?: {
+    flatShading?: boolean;
+    roughness?: number;
+    emissive?: string;
+    emissiveIntensity?: number;
+    texture?: SurfaceTextureKind;
+    texRepeat?: [number, number];
+  }
+): THREE.MeshLambertMaterial {
   const flat = options?.flatShading ?? false;
-  const rough = options?.roughness ?? 0.88;
   const em = options?.emissive ?? "";
   const emI = options?.emissiveIntensity ?? 0;
-  const cacheKey = `${mood}|${colorHex}|${flat}|${rough}|${em}|${emI}`;
+  const texKind = options?.texture ?? "";
+  const repX = options?.texRepeat?.[0] ?? 2;
+  const repY = options?.texRepeat?.[1] ?? 2;
+
+  const cacheKey = `${colorHex}|${flat}|${em}|${emI}|${texKind}|${repX}x${repY}`;
   const cached = stylizedMaterialCache.get(cacheKey);
   if (cached) return cached;
 
-  const palette = MOOD_PALETTES[mood];
-  const mat = new THREE.MeshStandardMaterial({
+  const map = texKind ? getSurfaceTexture(texKind, colorHex, repX, repY) : undefined;
+
+  const mat = new THREE.MeshLambertMaterial({
     color: new THREE.Color(colorHex),
-    roughness: rough,
-    metalness: 0.02,
+    map,
     flatShading: flat,
     emissive: em ? new THREE.Color(em) : new THREE.Color("#000000"),
     emissiveIntensity: emI,
   });
 
-  // Inject stylized warm-key / cool-purple-shadow two-tone shader patch
-  // Compatible with Three.js 0.169 and SwiftShader WebGL2
-  const sunDir = new THREE.Vector3(...palette.sunPos).normalize();
-  const litVec = new THREE.Vector3(...palette.litMul);
-  const shadeVec = new THREE.Vector3(...palette.shadeMul);
-  const liftVec = new THREE.Vector3(...palette.shadeLift);
-
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uSunDir = { value: sunDir };
-    shader.uniforms.uLitMul = { value: litVec };
-    shader.uniforms.uShadeMul = { value: shadeVec };
-    shader.uniforms.uShadeLift = { value: liftVec };
+    shader.uniforms.uSunDir = LIVE_TONE_UNIFORMS.uSunDir;
+    shader.uniforms.uLitMul = LIVE_TONE_UNIFORMS.uLitMul;
+    shader.uniforms.uShadeMul = LIVE_TONE_UNIFORMS.uShadeMul;
+    shader.uniforms.uShadeLift = LIVE_TONE_UNIFORMS.uShadeLift;
 
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -183,14 +266,14 @@ vec3 nSty = normalize(vWorldNormalSty);
 float ndlSty = dot(nSty, normalize(uSunDir));
 float bandSty = smoothstep(-0.08, 0.24, ndlSty);
 float upSty = 0.5 + 0.5 * nSty.y;
-vec3 styTone = mix(uShadeMul, uLitMul, bandSty) * mix(0.88, 1.04, upSty);
+vec3 styTone = mix(uShadeMul, uLitMul, bandSty) * mix(0.88, 1.06, upSty);
 vec3 styFinal = diffuseColor.rgb * styTone + uShadeLift * (1.0 - bandSty) + totalEmissiveRadiance;
-outgoingLight = mix(outgoingLight, styFinal, 0.78);
+outgoingLight = mix(outgoingLight, styFinal, 0.84);
 #include <opaque_fragment>`
       );
   };
 
-  mat.customProgramCacheKey = () => `sty_toon_${mood}`;
+  mat.customProgramCacheKey = () => `sty_lambert_toon_${texKind ? "tex" : "solid"}`;
   stylizedMaterialCache.set(cacheKey, mat);
   return mat;
 }

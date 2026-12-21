@@ -6,7 +6,9 @@ __pycache__/
 tmp/
 out/
 episodes/*/tmp/
+episodes/*/chunks/
 episodes/*/qa_frames/
+episodes/*/raw_words_cached.json
 episodes/*/*.mp4
 episodes/*/*.wav
 episodes/*/*.mp3

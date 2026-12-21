@@ -6,12 +6,20 @@ Before creating any episode, follow the visual, lighting, ink, camera, and pacin
 
 ---
 
-## 1. Non-Negotiable Guardrails
+## 1. Non-Negotiable Production Standards (Inherited by Every Episode)
 
-- **Originality (Anti-Demonetization):** Always star **Pip** (oversized round glasses, bright mustard-yellow hoodie, 3.5-head proportions, 8 switchable expressions: `neutral`, `curious`, `smug`, `shocked`, `panicked`, `laughing`, `confused`, `deadpan`). Never copy third-party characters, scripts, or reference frames.
-- **Lightweight `public/` (< 50 MB):** Never place large reference dumps, raw videos, or image corpora in `public/`. Only the active episode's lightweight `mix.wav` belongs in `public/episodes/EP###/`.
-- **Visual QA Gate:** NEVER run a full MP4 render before generating and inspecting `episodes/EP###/qa_contact_sheet.png` (6 key frames in a `2×3` grid). Verify no blank frames, no camera wall clipping, visible `#0B0A0C` ink outlines, cool blue/purple shadows (never crushed black), and readable centered captions.
-- **Zero Dead Air & -14 LUFS:** Always build audio through `scripts/build_audio.py` so silence is trimmed (`~3.7–4.0 words/sec`), word timings + lip-sync envelopes are generated, SFX + ducked bed are mixed, and final loudness hits `-14 LUFS`.
+- **Originality (Anti-Demonetization):** Always star **Pip** (oversized round glasses, bright mustard-yellow hoodie, 3.5-head proportions, 8 switchable expressions: `neutral`, `curious`, `smug`, `shocked`, `panicked`, `laughing`, `confused`, `deadpan`, plus seated pose & hand-held inked props). Never copy third-party characters, scripts, or reference frames.
+- **Zero Muddy Vignette / Clean High-Contrast Lighting:** Never apply heavy grey radial spotlight/vignette overlays over 3D scenes. Use warm directional key light + cool blue/purple cast shadows (`#3F467A` / `#202B58`, never pure `#000000` or muddy brown) and shift smoothly to deep night-blue detective lighting with warm spotlight accents at story pivots ("You see...").
+- **Crisp Pip 2D Billboard Cutout:** Pip renders with `transparent: true`, `alphaTest: 0.14`, `depthWrite: true`, `fog: false` (ZERO faint grey rectangular artifact behind torso/shoulder), grounded ONLY by a soft feathered floor contact shadow.
+- **Procedural Hand-Painted 3D Textures:** Every 3D surface uses lightweight cached Canvas2D textures (`src/world/textures.ts`: `plaster`, `brick`, `airport_tile`, `brushed_metal`, `wood`, `cobblestone`, `corkboard`, `leather`, `carpet`, `globe_map`). Keep `public/` **under 50 MB** (only the active episode's `mix.wav`).
+- **Smooth Camera Grammar (Zero Teleport Flips):** Use `23`-frame `easeInOutCubic` glides with subtle slow push-in + gentle drift during holds; for location jumps, use fast intentional `whip_left` / `whip_right` / `zoom_in` transitions synced to a `whoosh` SFX — never a broken 180° snap.
+- **YouTube Shorts Safe-Zone Captions:** Positioned strictly at **`28%` from bottom**, horizontally clear of the right `15%` Shorts UI buttons. Display `1–2` bold uppercase words with thick `#0B0A0C` outline, highlighting the currently spoken word in bright mustard-yellow (`#FFD43B`) with a `1.08×` spring pop.
+- **Zero Dead Air + Pro Audio Mix (`-14 LUFS`):**
+  - Total duration MUST equal exact trimmed voiceover duration + **`0.25s`** tail (zero silent endings).
+  - Target `~3.7–4.0 words/sec`, aggressively clamping pauses longer than `0.12s`.
+  - Background bed: warm sneaky storytelling pluck/marimba rhythm ducked strictly to **`-20 dB`** under speech (with optional `musicPivotTime` shift at the story reveal).
+  - Procedural SFX synced to word timestamps (`whoosh`, `pop`, `cash`, `paper`, `stamp`, `impact`, `riser`).
+- **Mandatory Visual QA Gate:** NEVER run a full MP4 render before generating and visually inspecting `episodes/EP###/qa_contact_sheet.png` (`2×4` beat grid for full Shorts, `2×3` for tests). Verify zero grey vignette, zero billboard artifact, visible ink outlines + painted textures, lighting story shift, and safe-zone captions.
 
 ---
 
@@ -22,20 +30,16 @@ Every episode lives under `episodes/EP###/` (zero-padded 3-digit ID, e.g. `episo
 ```text
 episodes/
 └── EP###/
-    ├── script.json             # Authoring input: narration text, world/mood, cameraKeys, expressionBeats, sfxCues
-    ├── words.json              # Auto-generated word-level timestamps synced to trimmed voice
-    ├── voice_trimmed.wav       # Auto-generated silence-trimmed voice stem
-    ├── mix.wav                 # Auto-generated -14 LUFS stereo mix (voice + procedural SFX + ducked bed)
+    ├── script.json             # Narration text, world/mood, sceneBeats, moodBeats, cameraKeys, expressionBeats, sfxCues, qaFrames
+    ├── words.json              # Auto-generated word-level timestamps locked to trimmed voice
+    ├── voice_trimmed.wav       # Auto-generated pause-trimmed voice stem (<=0.12s pauses)
+    ├── mix.wav                 # Auto-generated -14 LUFS stereo mix (voice + SFX + -20 dB ducked storytelling bed)
     ├── episode.json            # Auto-generated Remotion --props payload (includes 30fps mouthEnvelope)
-    ├── qa_frames/              # 6 key still PNGs rendered at 0.5x scale
-    ├── qa_contact_sheet.png    # 2x3 visual QA contact sheet (MUST inspect before full render)
+    ├── qa_frames/              # Key still PNGs rendered at 0.5x scale
+    ├── qa_contact_sheet.png    # 2x4 (or 2x3) visual QA contact sheet (MUST inspect before full render)
     ├── EP###_FINAL.mp4         # Final 1080x1920 30fps H.264 + AAC 48kHz MP4
-    └── EP###_POST_THIS.txt     # Ready-to-copy YouTube Shorts Title, Description, Hashtags, and Pinned Comment
+    └── EP###_POST_THIS.txt     # YouTube Shorts Title, Description, Pinned Comment, and Best Thumbnail Timestamp
 ```
-
-### World & Mood Presets
-- `world`: `"street"` (colorful inked European townhouses, trees, lampposts) | `"room"` (cozy studio desk & shelves) | `"plaza"`
-- `mood`: `"day"` (warm sunlit key + cool blue/violet shadows) | `"golden"` (sunset peach key + violet shadows) | `"night"` (moonlit navy + warm glowing windows)
 
 ---
 
@@ -43,27 +47,25 @@ episodes/
 
 Replace `EP###` with the episode ID (for example `EP001`).
 
-### Step A — Generate Voice, Word Timestamps, Lip-Sync Envelope & Procedural SFX
+### Step A — Generate Voice, Word Timestamps, Lip-Sync Envelope & Pro SFX Mix
 ```bash
 python3 scripts/build_audio.py --episode episodes/EP###
+# Pass --reuse-voice after locking narration to re-mix SFX/timing edits cleanly:
+python3 scripts/build_audio.py --episode episodes/EP### --reuse-voice
 ```
-- Tries local Kokoro ONNX TTS first (if weights are cached in `.cache/kokoro/`); otherwise uses Edge-TTS lively neural voice (`+10%` rate, `+3Hz` pitch).
-- Trims dead air with `ffmpeg silenceremove`, aligns word timestamps (`words.json`), extracts 30 fps `mouthEnvelope`, synthesizes royalty-free SFX (`whoosh`, `pop`, `impact`, `riser`) + ducked background bed, normalizes to `-14 LUFS`, and writes `episode.json`.
 
-### Step B — Run Automated 2×3 Visual QA Contact Sheet Check
+### Step B — Run Automated `2×4` Visual QA Contact Sheet Check
 ```bash
 node scripts/qa_check.mjs --episode episodes/EP###
 ```
-- Checks `public/` is `< 50 MB`, renders 6 evenly spaced key frames (`--gl=swangle`), stitches `episodes/EP###/qa_contact_sheet.png`, runs automated brightness/ink/blank-frame telemetry, and cleans temporary Remotion bundles.
+- Checks `public/` is `< 50 MB`, pre-bundles once, renders all 8 beat frames (`qaFrames` in `script.json`) into `episodes/EP###/qa_contact_sheet.png`, runs pixel telemetry, and cleans `/tmp`.
 - **Inspect `episodes/EP###/qa_contact_sheet.png` visually** before running Step C!
 
 ### Step C — Render Final 1080×1920 30fps MP4 (`--gl=swangle` + Temp Cleanup)
 ```bash
 node scripts/render_episode.mjs --episode episodes/EP###
 ```
-- Runs `npx remotion render src/index.ts ShortEpisode ... --codec=h264 --pixel-format=yuv420p --crf=18 --gl=swangle --concurrency=1 --timeout=90000` (or pass `--out CustomName.mp4` to override the output filename).
-- Muxes `episodes/EP###/mix.wav` cleanly via `ffmpeg -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart`.
-- Verifies final video + audio streams via `ffprobe` and purges `/tmp/remotion-webpack-bundle-*` and `/tmp/puppeteer_dev_chrome_profile-*`.
+- Renders `ShortEpisode` at `1080×1920` 30fps (`--codec=h264 --pixel-format=yuv420p --crf=18 --gl=swangle`), muxes `mix.wav` cleanly (`-map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart`), verifies streams via `ffprobe`, and cleans `/tmp` caches.
 
 ### Step D — Upload Deliverables to Google Drive (`YT_SHORTS_READY`)
 ```bash
@@ -72,16 +74,10 @@ bash scripts/upload_gdrive.sh \
   episodes/EP###/EP###_POST_THIS.txt \
   1a95WhkprmqwmkeLHxjgrM1b13kM1VQSw
 ```
-Or call the connected `gdrive` plugin CLI directly:
-```bash
-gdrive mutate upload episodes/EP###/EP###_FINAL.mp4 --parent 1a95WhkprmqwmkeLHxjgrM1b13kM1VQSw --mime-type "video/mp4"
-gdrive mutate upload episodes/EP###/EP###_POST_THIS.txt --parent 1a95WhkprmqwmkeLHxjgrM1b13kM1VQSw --mime-type "text/plain"
-gdrive readonly ls 1a95WhkprmqwmkeLHxjgrM1b13kM1VQSw
-```
 
 ---
 
 ## 4. Fast Future Episode Prompt Template
 
 To ship a brand-new episode in one prompt, simply ask:
-> "Create `EP001` about [topic]. Write `episodes/EP001/script.json` and `episodes/EP001/EP001_POST_THIS.txt`, run `build_audio.py`, run `qa_check.mjs` and inspect the contact sheet, render `EP001_FINAL.mp4`, and upload both files to `YT_SHORTS_READY`."
+> "Create `EP002` about [topic]. Write `episodes/EP002/script.json` and `episodes/EP002/EP002_POST_THIS.txt`, build the beat sets, run `build_audio.py`, run `qa_check.mjs` and inspect the 2×4 contact sheet, render `EP002_FINAL.mp4`, and upload both files to `YT_SHORTS_READY`."

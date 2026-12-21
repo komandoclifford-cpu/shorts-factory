@@ -16,9 +16,19 @@ export type PipGesture =
   | "excited"
   | "walk";
 
+export type PipProp =
+  | "none"
+  | "golden_ticket"
+  | "companion_pass"
+  | "cash_stack"
+  | "croissant"
+  | "sandwich";
+
 export type LightMood = "day" | "golden" | "night";
 
-export type WorldPreset = "street" | "room" | "plaza";
+export type WorldPreset = "street" | "room" | "plaza" | "ep001_airline";
+
+export type CameraTransition = "glide" | "whip_left" | "whip_right" | "zoom_in" | "cut";
 
 export interface WordTiming {
   word: string;
@@ -28,16 +38,18 @@ export interface WordTiming {
 
 export interface CameraKey {
   frame: number;
-  /** Transition duration in frames (default: 23-frame eased glide) */
+  /** Transition duration in frames (default: 23-frame easeInOutCubic glide) */
   duration?: number;
-  /** Hard cut instead of glide (use sparingly) */
+  /** Transition style: smooth glide (default), intentional whip-pan, zoom-through, or cut */
+  transition?: CameraTransition;
+  /** Legacy alias for transition: "cut" */
   cut?: boolean;
   pos: [number, number, number];
   look: [number, number, number];
   fov?: number;
-  /** Camera roll in degrees (subtle 3-5 deg accents) */
+  /** Camera roll in degrees (subtle 1.5-4 deg accents) */
   roll?: number;
-  /** Continuous push-in speed multiplier during hold (default: 0.0022/frame) */
+  /** Continuous push-in speed during holds (default: 0.0018/frame) */
   pushRate?: number;
 }
 
@@ -45,25 +57,39 @@ export interface ExpressionBeat {
   frame: number;
   expression: PipExpression;
   gesture?: PipGesture;
-  /** Character X position in 3D world units */
+  prop?: PipProp;
+  seated?: boolean;
+  /** Snap immediately to x/y/z on scene changes instead of sliding across sets */
+  snap?: boolean;
   x?: number;
-  /** Character Z position in 3D world units */
+  y?: number;
   z?: number;
-  /** Body lean in degrees */
+  scale?: number;
   lean?: number;
+}
+
+export interface MoodBeat {
+  frame: number;
+  mood: LightMood;
+  /** Frames over which lighting smoothly transitions (default: 24) */
+  transitionFrames?: number;
+}
+
+export interface SceneBeat {
+  frame: number;
+  scene: string;
+  label?: string;
 }
 
 export interface ImpactKick {
   frame: number;
-  /** Peak offset in world units (default 0.08) */
   strength?: number;
-  /** Duration in frames (default 7) */
   duration?: number;
 }
 
 export interface SfxCue {
-  time: number; // seconds
-  type: "whoosh" | "pop" | "impact" | "riser";
+  time: number;
+  type: "whoosh" | "pop" | "cash" | "chime" | "paper" | "stamp" | "impact" | "riser";
   gainDb?: number;
 }
 
@@ -74,14 +100,13 @@ export interface EpisodeConfig {
   durationInFrames: number;
   world: WorldPreset;
   mood: LightMood;
-  /** Path relative to public/ for final mixed audio (e.g. "episodes/EP000_TEST/mix.wav") */
   audioSrc?: string;
-  /** Subtle background depth-of-field blur strength (0 = off, 1 = subtle, 1.5 = strong CU) */
-  dofStrength?: number;
   words: WordTiming[];
-  /** Per-frame normalized speech loudness 0..1 (length = durationInFrames) */
   mouthEnvelope?: number[];
   cameraKeys: CameraKey[];
   expressionBeats: ExpressionBeat[];
+  moodBeats?: MoodBeat[];
+  sceneBeats?: SceneBeat[];
   impactKicks?: ImpactKick[];
+  qaFrames?: number[];
 }

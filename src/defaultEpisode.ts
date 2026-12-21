@@ -7,7 +7,6 @@ export const DEFAULT_EPISODE: EpisodeConfig = {
   durationInFrames: 150,
   world: "street",
   mood: "day",
-  dofStrength: 1.0,
   words: [
     { word: "Wait", start: 0.08, end: 0.36 },
     { word: "until", start: 0.36, end: 0.68 },

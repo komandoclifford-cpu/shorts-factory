@@ -1,0 +1,121 @@
+{
+  "episodeId": "EP001",
+  "title": "The Man Who Cost an Airline $21 Million With ONE Ticket",
+  "text": "One man bought a single plane ticket that cost an airline twenty-one million dollars. In 1987, a banker named Steve Rothstein paid American Airlines two hundred fifty thousand dollars for an unlimited lifetime first-class pass. Two years later, he paid another hundred fifty thousand for a companion pass so anyone could fly beside him for free. And Steve did not waste a penny. He took over ten thousand flights and flew ten million miles. He flew to Paris just for lunch. He flew to Canada for a single sandwich. He even handed free first-class seats to random strangers at the gate. By 2008, he was costing the airline one million dollars every single year. They were desperate to stop him, except his contract had no limit. So how did they finally kick him off? You see, Steve had one tiny habit. Whenever he wanted extra room, he booked the empty seat beside him under fake names, like Bag Rothstein. The airline hired investigators, combed through thousands of tickets, and ambushed him at the Chicago airport gate to cancel his pass for fraud. They sold him unlimited flights, they just never expected him to actually use them.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "ttsRate": "+18%",
+  "ttsPitch": "+3Hz",
+  "voiceTempo": 1.10,
+  "maxPauseSeconds": 0.12,
+  "tailSeconds": 0.25,
+  "musicPivotTime": 36.35,
+  "world": "ep001_airline",
+  "mood": "day",
+  "sceneBeats": [
+    { "frame": 0,    "scene": "beat1_terminal",  "label": "Beat 1: Hook ($21M Terminal)" },
+    { "frame": 126,  "scene": "beat2_counter",   "label": "Beat 2: 1987 Counter ($250K)" },
+    { "frame": 326,  "scene": "beat3_cabin",     "label": "Beat 3: First Class (+1 FREE)" },
+    { "frame": 478,  "scene": "beat4_globe",     "label": "Beat 4: Globe (10,000 Flights)" },
+    { "frame": 624,  "scene": "beat5a_paris",    "label": "Beat 5a: Paris Lunch" },
+    { "frame": 670,  "scene": "beat5b_canada",   "label": "Beat 5b: Canada Sandwich" },
+    { "frame": 730,  "scene": "beat5c_gate",     "label": "Beat 5c: Gate Stranger" },
+    { "frame": 860,  "scene": "beat6_boardroom", "label": "Beat 6: Boardroom (-$1M/yr)" },
+    { "frame": 1090, "scene": "beat7_bag",       "label": "Beat 7: Night-Blue Bag Rothstein" },
+    { "frame": 1284, "scene": "beat8_corkboard", "label": "Beat 8a: Detective Corkboard" },
+    { "frame": 1406, "scene": "beat8_revoked",   "label": "Beat 8b: Chicago Gate REVOKED" }
+  ],
+  "moodBeats": [
+    { "frame": 0,    "mood": "day",    "transitionFrames": 1 },
+    { "frame": 624,  "mood": "golden", "transitionFrames": 20 },
+    { "frame": 730,  "mood": "day",    "transitionFrames": 18 },
+    { "frame": 1045, "mood": "night",  "transitionFrames": 45 }
+  ],
+  "cameraKeys": [
+    { "frame": 0,    "transition": "cut",        "pos": [0.1,  1.85, 6.2],  "look": [0.0,  1.65, -1.2], "fov": 46, "roll": 0,    "pushRate": 0.0018 },
+    { "frame": 68,   "transition": "glide",      "duration": 23, "pos": [-0.05, 1.85, 5.45],"look": [0.0,  1.78, -1.2], "fov": 45, "roll": -1.2, "pushRate": 0.0018 },
+
+    { "frame": 126,  "transition": "whip_left",  "duration": 7,  "pos": [0.1,  1.95, 6.8],  "look": [0.0,  1.8,  -1.6], "fov": 46, "roll": 0,    "pushRate": 0.0016 },
+    { "frame": 215,  "transition": "glide",      "duration": 23, "pos": [-0.05, 1.92, 6.0], "look": [0.05, 1.85, -1.5], "fov": 45, "roll": 1.0,  "pushRate": 0.0016 },
+
+    { "frame": 326,  "transition": "whip_right", "duration": 7,  "pos": [0.05, 1.75, 6.5],  "look": [0.05, 1.55, -1.0], "fov": 46, "roll": 0,    "pushRate": 0.0016 },
+    { "frame": 395,  "transition": "glide",      "duration": 23, "pos": [0.12, 1.72, 5.85], "look": [0.08, 1.55, -0.9], "fov": 45, "roll": -1.2, "pushRate": 0.0018 },
+
+    { "frame": 478,  "transition": "zoom_in",    "duration": 7,  "pos": [0.0,  2.15, 7.2],  "look": [0.0,  2.05, -1.8], "fov": 46, "roll": 0,    "pushRate": 0.0018 },
+    { "frame": 540,  "transition": "glide",      "duration": 23, "pos": [0.05, 2.15, 6.45], "look": [0.05, 2.08, -1.9], "fov": 45, "roll": 1.0,  "pushRate": 0.0018 },
+
+    { "frame": 624,  "transition": "whip_left",  "duration": 6,  "pos": [0.0,  1.95, 6.4],  "look": [0.1,  1.85, -2.0], "fov": 46, "roll": 0,    "pushRate": 0.0020 },
+    { "frame": 670,  "transition": "whip_left",  "duration": 6,  "pos": [0.05, 1.85, 6.2],  "look": [0.1,  1.75, -1.8], "fov": 46, "roll": 0,    "pushRate": 0.0020 },
+    { "frame": 730,  "transition": "whip_right", "duration": 7,  "pos": [0.0,  1.82, 6.4],  "look": [0.05, 1.65, -1.5], "fov": 46, "roll": 0,    "pushRate": 0.0016 },
+
+    { "frame": 860,  "transition": "whip_left",  "duration": 7,  "pos": [0.05, 2.15, 6.9],  "look": [0.05, 2.0,  -2.4], "fov": 46, "roll": 0,    "pushRate": 0.0015 },
+    { "frame": 995,  "transition": "glide",      "duration": 23, "pos": [-0.35, 1.72, 4.4], "look": [-0.38, 1.52, -0.3],"fov": 40, "roll": -1.6, "pushRate": 0.0020 },
+
+    { "frame": 1090, "transition": "zoom_in",    "duration": 8,  "pos": [0.05, 1.8,  6.5],  "look": [0.05, 1.65, -0.9], "fov": 46, "roll": 0,    "pushRate": 0.0016 },
+    { "frame": 1220, "transition": "glide",      "duration": 23, "pos": [0.12, 1.82, 5.85], "look": [0.08, 1.68, -0.8], "fov": 45, "roll": 1.2,  "pushRate": 0.0018 },
+
+    { "frame": 1284, "transition": "whip_right", "duration": 7,  "pos": [-0.15, 2.25, 6.5], "look": [0.05, 2.35, -3.5], "fov": 46, "roll": 0,    "pushRate": 0.0016 },
+    { "frame": 1345, "transition": "glide",      "duration": 23, "pos": [0.22, 2.28, 5.8],  "look": [0.12, 2.42, -3.6], "fov": 44, "roll": -1.0, "pushRate": 0.0016 },
+
+    { "frame": 1406, "transition": "whip_left",  "duration": 7,  "pos": [0.0,  2.05, 6.7],  "look": [0.05, 1.95, -2.0], "fov": 46, "roll": 0,    "pushRate": 0.0015 },
+    { "frame": 1480, "transition": "glide",      "duration": 23, "pos": [-0.38, 1.65, 3.85],"look": [-0.42, 1.48, -0.1],"fov": 38, "roll": 1.0,  "pushRate": 0.0022 }
+  ],
+  "expressionBeats": [
+    { "frame": 0,    "expression": "shocked",  "gesture": "idle",    "prop": "golden_ticket",  "snap": true,  "x": -0.35, "y": 0,    "z": 0.35,  "scale": 0.96, "lean": -2 },
+    { "frame": 74,   "expression": "shocked",  "gesture": "excited", "prop": "golden_ticket",  "snap": false, "x": -0.35, "y": 0,    "z": 0.35,  "scale": 0.96, "lean": -3 },
+
+    { "frame": 126,  "expression": "smug",     "gesture": "idle",    "prop": "cash_stack",     "snap": true,  "x": -0.52, "y": 0,    "z": 0.45,  "scale": 0.96, "lean": 2 },
+    { "frame": 274,  "expression": "smug",     "gesture": "idle",    "prop": "golden_ticket",  "snap": false, "x": -0.52, "y": 0,    "z": 0.45,  "scale": 0.96, "lean": -2 },
+
+    { "frame": 326,  "expression": "laughing", "gesture": "idle",    "prop": "companion_pass", "seated": true, "snap": true, "x": -0.82, "y": 0.42, "z": -0.82, "scale": 0.88, "lean": 2 },
+
+    { "frame": 478,  "expression": "curious",  "gesture": "point",   "prop": "none",           "seated": false,"snap": true, "x": -0.78, "y": 0,    "z": 0.45,  "scale": 0.94, "lean": -3 },
+    { "frame": 543,  "expression": "shocked",  "gesture": "excited", "prop": "none",           "seated": false,"snap": false,"x": -0.78, "y": 0,    "z": 0.45,  "scale": 0.94, "lean": -2 },
+
+    { "frame": 624,  "expression": "laughing", "gesture": "idle",    "prop": "croissant",      "snap": true,  "x": -0.48, "y": 0,    "z": 0.25,  "scale": 0.96, "lean": 2 },
+    { "frame": 670,  "expression": "smug",     "gesture": "idle",    "prop": "sandwich",       "snap": true,  "x": -0.52, "y": 0,    "z": 0.25,  "scale": 0.96, "lean": -2 },
+    { "frame": 730,  "expression": "laughing", "gesture": "idle",    "prop": "golden_ticket",  "snap": true,  "x": -0.58, "y": 0,    "z": 0.2,   "scale": 0.96, "lean": 3 },
+
+    { "frame": 860,  "expression": "curious",  "gesture": "point",   "prop": "none",           "snap": true,  "x": -0.68, "y": 0,    "z": 0.4,   "scale": 0.95, "lean": -2 },
+    { "frame": 995,  "expression": "confused", "gesture": "shrug",   "prop": "none",           "snap": false, "x": -0.45, "y": 0,    "z": 0.55,  "scale": 0.98, "lean": 3 },
+
+    { "frame": 1090, "expression": "smug",     "gesture": "point",   "prop": "none",           "seated": true, "snap": true, "x": -0.82, "y": 0.42, "z": -0.82, "scale": 0.88, "lean": 4 },
+
+    { "frame": 1284, "expression": "curious",  "gesture": "idle",    "prop": "none",           "seated": false,"snap": true, "x": -0.82, "y": 0,    "z": 0.35,  "scale": 0.90, "lean": -2 },
+
+    { "frame": 1406, "expression": "shocked",  "gesture": "idle",    "prop": "none",           "snap": true,  "x": -0.55, "y": 0,    "z": 0.35,  "scale": 0.94, "lean": -2 },
+    { "frame": 1480, "expression": "deadpan",  "gesture": "shrug",   "prop": "none",           "snap": false, "x": -0.45, "y": 0,    "z": 0.45,  "scale": 0.98, "lean": 1 },
+    { "frame": 1532, "expression": "smug",     "gesture": "idle",    "prop": "none",           "snap": false, "x": -0.45, "y": 0,    "z": 0.45,  "scale": 0.98, "lean": -2 }
+  ],
+  "impactKicks": [
+    { "frame": 76,   "strength": 0.08, "duration": 7 },
+    { "frame": 910,  "strength": 0.06, "duration": 6 },
+    { "frame": 1441, "strength": 0.11, "duration": 8 }
+  ],
+  "sfxCues": [
+    { "time": 2.48,  "type": "cash",   "gainDb": -7.0 },
+    { "time": 2.52,  "type": "impact", "gainDb": -8.0 },
+    { "time": 4.16,  "type": "whoosh", "gainDb": -8.5 },
+    { "time": 7.40,  "type": "cash",   "gainDb": -7.5 },
+    { "time": 9.20,  "type": "paper",  "gainDb": -7.5 },
+    { "time": 10.82, "type": "whoosh", "gainDb": -8.5 },
+    { "time": 12.22, "type": "cash",   "gainDb": -8.0 },
+    { "time": 13.32, "type": "pop",    "gainDb": -7.0 },
+    { "time": 15.88, "type": "whoosh", "gainDb": -8.5 },
+    { "time": 18.08, "type": "pop",    "gainDb": -7.5 },
+    { "time": 20.76, "type": "whoosh", "gainDb": -9.0 },
+    { "time": 22.30, "type": "whoosh", "gainDb": -9.0 },
+    { "time": 24.28, "type": "whoosh", "gainDb": -9.0 },
+    { "time": 26.80, "type": "paper",  "gainDb": -7.5 },
+    { "time": 28.62, "type": "whoosh", "gainDb": -8.5 },
+    { "time": 30.28, "type": "cash",   "gainDb": -8.0 },
+    { "time": 35.60, "type": "riser",  "gainDb": -10.5 },
+    { "time": 36.28, "type": "whoosh", "gainDb": -8.5 },
+    { "time": 42.40, "type": "pop",    "gainDb": -7.0 },
+    { "time": 42.76, "type": "whoosh", "gainDb": -8.5 },
+    { "time": 45.25, "type": "paper",  "gainDb": -7.0 },
+    { "time": 46.82, "type": "whoosh", "gainDb": -8.5 },
+    { "time": 48.00, "type": "stamp",  "gainDb": -4.5 },
+    { "time": 51.05, "type": "pop",    "gainDb": -8.0 }
+  ],
+  "qaFrames": [90, 250, 420, 568, 650, 920, 1255, 1455]
+}

@@ -1,28 +1,32 @@
 #!/usr/bin/env python3
 """
-Cloud Shorts Factory — Audio, Word-Timestamp & Procedural SFX Engine.
+Cloud Shorts Factory — Pro Audio, Word-Timestamp & Procedural SFX Engine.
 
 Pipeline:
-1. Synthesizes narration via Kokoro ONNX (if local model weights exist) or
-   falls back cleanly to Edge-TTS neural voices (lively +10% rate, +3Hz pitch)
-   with native word-level timestamps.
-2. Trims dead air with ffmpeg `silenceremove` targeting ~3.7-4.0 words/sec.
-3. Aligns word timestamps to the trimmed audio and extracts a 30 fps RMS
-   mouth-sync envelope for Pip's talking rig.
-4. Synthesizes royalty-free SFX cues (whoosh, pop, impact, riser) + a warm
-   subtle background bed sidechain-ducked under active speech.
-5. Normalizes final mix to -14 LUFS (48 kHz stereo WAV) and writes:
-   - <episode_dir>/mix.wav
-   - <episode_dir>/words.json
-   - <episode_dir>/episode.json
-   - public/episodes/<episode_id>/mix.wav (lightweight copy for Remotion)
+1. Synthesizes narration via Kokoro ONNX (if local weights exist in .cache/kokoro/)
+   or falls back cleanly to lively Edge-TTS neural voices (+12% rate, +3Hz pitch)
+   with native WordBoundary timings.
+2. Aggressively trims dead air (pauses > 0.12s) via ffmpeg `silenceremove` targeting
+   ~3.8 words/sec with ZERO trailing silence (exact trimmed voice + 0.25s tail).
+3. Aligns word timestamps tightly to the trimmed speech waveform using energy-based
+   pause mapping and extracts a 30 fps normalized mouth-sync envelope for Pip.
+4. Synthesizes a warm, sneaky storytelling pluck/marimba background rhythm ducked
+   strictly to -20 dB underneath active speech (with optional mood shift at pivotTime).
+5. Layers procedural royalty-free SFX:
+   - whoosh  : fast whip-pan / scene transition air sweep
+   - pop     : crisp expression / badge pop
+   - cash    : bright cash-register / coin chime for dollar figures
+   - paper   : crisp paper rustle / ticket flick
+   - stamp   : heavy rubber stamp thud + sub impact ("REVOKED")
+   - impact  : punchy low hit
+   - riser   : subtle tension build
+6. Two-pass ffmpeg `loudnorm` to -14.0 LUFS (48 kHz stereo WAV).
 """
 
 import argparse
 import asyncio
 import json
 import math
-import os
 import re
 import shutil
 import subprocess
@@ -56,7 +60,7 @@ def try_kokoro_tts(text: str, out_wav: Path) -> bool:
         from kokoro_onnx import Kokoro
 
         kokoro = Kokoro(str(model_path), str(voices_path))
-        samples, sample_rate = kokoro.create(text, voice="af_heart", speed=1.12, lang="en-us")
+        samples, sample_rate = kokoro.create(text, voice="af_heart", speed=1.15, lang="en-us")
         sf.write(str(out_wav), samples, sample_rate)
         print("[TTS] Generated narration with Kokoro ONNX (af_heart)")
         return True
@@ -68,7 +72,9 @@ def try_kokoro_tts(text: str, out_wav: Path) -> bool:
 async def run_edge_tts(text: str, out_mp3: Path, voice: str, rate: str, pitch: str) -> list[dict]:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
+    communicate = edge_tts.Communicate(
+        text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary"
+    )
     raw_words: list[dict] = []
     with open(out_mp3, "wb") as f:
         async for chunk in communicate.stream():
@@ -85,28 +91,33 @@ async def run_edge_tts(text: str, out_mp3: Path, voice: str, rate: str, pitch: s
     return raw_words
 
 
-def try_edge_tts(text: str, out_wav: Path, voice: str) -> tuple[bool, list[dict]]:
+def try_edge_tts(text: str, out_wav: Path, voice: str, rate: str = "+18%", pitch: str = "+3Hz") -> tuple[bool, list[dict]]:
     tmp_mp3 = out_wav.with_suffix(".raw.mp3")
-    try:
-        words = asyncio.run(run_edge_tts(text, tmp_mp3, voice=voice, rate="+10%", pitch="+3Hz"))
-        if not tmp_mp3.exists() or tmp_mp3.stat().st_size < 1000:
-            return False, []
-        run_cmd([
-            "ffmpeg", "-y", "-i", str(tmp_mp3),
-            "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
-        ])
-        tmp_mp3.unlink(missing_ok=True)
-        print(f"[TTS] Generated narration with Edge-TTS neural voice ({voice}, rate=+10%, pitch=+3Hz)")
-        return True, words
-    except Exception as exc:
-        tmp_mp3.unlink(missing_ok=True)
-        print(f"[TTS] Edge-TTS failed ({exc}); trying espeak-ng emergency fallback.", file=sys.stderr)
-        return False, []
+    candidates = [voice, "en-US-BrianNeural", "en-US-GuyNeural", "en-US-ChristopherNeural"]
+    seen = set()
+    voice_list = [v for v in candidates if not (v in seen or seen.add(v))]
+
+    for v in voice_list:
+        for attempt in range(2):
+            try:
+                words = asyncio.run(run_edge_tts(text, tmp_mp3, voice=v, rate=rate, pitch=pitch))
+                if tmp_mp3.exists() and tmp_mp3.stat().st_size > 2000:
+                    run_cmd([
+                        "ffmpeg", "-y", "-i", str(tmp_mp3),
+                        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+                    ])
+                    tmp_mp3.unlink(missing_ok=True)
+                    print(f"[TTS] Generated narration with Edge-TTS ({v}, rate={rate}, pitch={pitch}, words={len(words)})")
+                    return True, words
+            except Exception as exc:
+                tmp_mp3.unlink(missing_ok=True)
+                print(f"[TTS] Edge-TTS ({v}, try {attempt + 1}) error: {exc}", file=sys.stderr)
+    return False, []
 
 
 def fallback_espeak_tts(text: str, out_wav: Path) -> None:
     tmp_raw = out_wav.with_suffix(".espeak.wav")
-    run_cmd(["espeak-ng", "-v", "en-us+m3", "-s", "178", "-p", "54", "-w", str(tmp_raw), text])
+    run_cmd(["espeak-ng", "-v", "en-us+m3", "-s", "185", "-p", "54", "-w", str(tmp_raw), text])
     run_cmd([
         "ffmpeg", "-y", "-i", str(tmp_raw),
         "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
@@ -115,75 +126,190 @@ def fallback_espeak_tts(text: str, out_wav: Path) -> None:
     print("[TTS] Generated narration with espeak-ng emergency offline fallback")
 
 
-def trim_silence_and_pace(raw_wav: Path, trimmed_wav: Path, target_min_wps: float = 3.5) -> float:
+def trim_pauses_with_mapping(
+    raw_wav: Path,
+    trimmed_wav: Path,
+    raw_words: list[dict],
+    max_pause_s: float = 0.12,
+    lead_in_s: float = 0.04,
+    voice_tempo: float = 1.0,
+) -> tuple[np.ndarray, float, list[dict]]:
     """
-    Uses ffmpeg silenceremove to eliminate dead air at start/end and tighten
-    internal gaps so narration feels crisp (~3.7-4.0 words/sec) and starts on frame 2.
+    Aggressively removes leading/trailing silence and clamps any internal pause
+    longer than `max_pause_s` (0.12s) directly in sample space while applying the
+    EXACT same time mapping to `raw_words` so captions stay 100% locked to every
+    word across a 50-second narration with ZERO drift!
     """
-    af = (
-        "highpass=f=85,"
-        "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-38dB:"
-        "stop_periods=-1:stop_duration=0.14:stop_threshold=-38dB,"
-        "adelay=65|65,"
-        "apad=pad_dur=0.22"
-    )
+    # Light vocal clarity EQ + gentle compression + optional pitch-preserving atempo
+    clean_wav = raw_wav.with_suffix(".clean.wav")
+    tempo_filter = f",atempo={voice_tempo:.4f}" if abs(voice_tempo - 1.0) > 0.005 else ""
     run_cmd([
         "ffmpeg", "-y", "-i", str(raw_wav),
-        "-af", af,
-        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le",
-        str(trimmed_wav),
+        "-af", f"highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.0,acompressor=threshold=-18dB:ratio=2.8:attack=5:release=60{tempo_filter}",
+        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(clean_wav),
     ])
-    data, sr = sf.read(str(trimmed_wav))
-    return len(data) / float(sr)
+    if abs(voice_tempo - 1.0) > 0.005 and raw_words:
+        raw_words = [
+            {
+                "word": w["word"],
+                "start": float(w["start"]) / voice_tempo,
+                "end": float(w["end"]) / voice_tempo,
+            }
+            for w in raw_words
+        ]
+    samples, sr = sf.read(str(clean_wav))
+    clean_wav.unlink(missing_ok=True)
+    if samples.ndim > 1:
+        samples = samples.mean(axis=1)
+
+    # Compute 10ms RMS energy envelope to detect true pauses
+    frame_len = int(sr * 0.01)
+    n_blocks = len(samples) // frame_len
+    blocks = samples[: n_blocks * frame_len].reshape(n_blocks, frame_len)
+    rms = np.sqrt(np.mean(blocks * blocks, axis=1))
+    peak_rms = float(np.percentile(rms, 98)) if len(rms) else 1.0
+    thresh = max(1e-4, peak_rms * 0.045)
+    is_speech = rms > thresh
+
+    # Dilate speech mask by 20ms (2 blocks) to preserve soft consonants/tails
+    dilated = is_speech.copy()
+    for offset in (-2, -1, 1, 2):
+        shifted = np.roll(is_speech, offset)
+        if offset < 0:
+            shifted[offset:] = False
+        else:
+            shifted[:offset] = False
+        dilated |= shifted
+
+    active = np.where(dilated)[0]
+    if len(active) == 0:
+        sf.write(str(trimmed_wav), samples, sr, subtype="PCM_16")
+        return samples, len(samples) / float(sr), raw_words
+
+    first_blk = int(active[0])
+    last_blk = int(active[-1]) + 1
+
+    # Build kept sample spans (clamping internal silent runs to <= max_pause_s)
+    max_pause_blks = max(1, int(round(max_pause_s / 0.01)))
+    keep_spans: list[tuple[int, int]] = []  # (start_sample, end_sample) in original audio
+    i = first_blk
+    while i < last_blk:
+        if dilated[i]:
+            j = i
+            while j < last_blk and dilated[j]:
+                j += 1
+            keep_spans.append((i * frame_len, min(len(samples), j * frame_len)))
+            i = j
+        else:
+            j = i
+            while j < last_blk and not dilated[j]:
+                j += 1
+            pause_len = j - i
+            keep_blks = min(pause_len, max_pause_blks)
+            if keep_blks > 0:
+                keep_spans.append((i * frame_len, min(len(samples), (i + keep_blks) * frame_len)))
+            i = j
+
+    # Merge contiguous spans & assemble trimmed waveform with 4ms crossfade at cuts
+    merged: list[tuple[int, int]] = []
+    for s0, s1 in keep_spans:
+        if merged and s0 <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], s1))
+        else:
+            merged.append((s0, s1))
+
+    lead_samples = int(lead_in_s * sr)
+    fade_n = int(0.004 * sr)
+    out_chunks = [np.zeros(lead_samples, dtype=np.float64)]
+    span_map: list[tuple[float, float, float]] = []  # (orig_start_s, orig_end_s, new_start_s)
+    cursor_samples = lead_samples
+
+    for idx_sp, (s0, s1) in enumerate(merged):
+        seg = samples[s0:s1].astype(np.float64).copy()
+        if len(seg) > fade_n * 2:
+            if idx_sp > 0:
+                seg[:fade_n] *= np.linspace(0, 1, fade_n)
+            if idx_sp < len(merged) - 1:
+                seg[-fade_n:] *= np.linspace(1, 0, fade_n)
+        span_map.append((s0 / float(sr), s1 / float(sr), cursor_samples / float(sr)))
+        out_chunks.append(seg)
+        cursor_samples += len(seg)
+
+    trimmed = np.concatenate(out_chunks)
+    sf.write(str(trimmed_wav), trimmed, sr, subtype="PCM_16")
+
+    def map_time(orig_t: float) -> float:
+        for os0, os1, ns0 in span_map:
+            if orig_t <= os0:
+                return ns0
+            if os0 <= orig_t <= os1:
+                return ns0 + (orig_t - os0)
+        if span_map:
+            os0, os1, ns0 = span_map[-1]
+            return ns0 + (os1 - os0)
+        return orig_t
+
+    mapped_words = []
+    for w in raw_words:
+        ms = map_time(float(w["start"]))
+        me = map_time(float(w["end"]))
+        mapped_words.append({
+            "word": w["word"],
+            "start": round(max(0.0, ms), 3),
+            "end": round(max(ms + 0.06, me), 3),
+        })
+
+    return trimmed, len(trimmed) / float(sr), mapped_words
 
 
-def align_word_timings(text: str, raw_words: list[dict], voice_samples: np.ndarray, sr: int) -> list[dict]:
+def finalize_word_timings(text: str, mapped_words: list[dict], voice_samples: np.ndarray, sr: int) -> list[dict]:
     """
-    Maps word timings onto the trimmed speech region using speech energy bounds
-    so captions and lip-sync lock tightly onto the trimmed waveform.
+    Preserves punctuation from the canonical script text while locking onto
+    exact mapped Edge-TTS timestamps (or syllable-weighted fallback).
     """
     tokens = [w for w in re.findall(r"[^\s]+", text) if w]
     if not tokens:
         return []
 
-    # Detect active speech start and end in trimmed waveform
-    abs_sig = np.abs(voice_samples)
-    win = max(1, int(sr * 0.015))
-    env = np.convolve(abs_sig, np.ones(win) / win, mode="same")
-    peak = float(np.max(env)) if len(env) else 1.0
-    active_idx = np.where(env > peak * 0.06)[0]
-    if len(active_idx) > 0:
-        speech_start = active_idx[0] / float(sr)
-        speech_end = active_idx[-1] / float(sr)
-    else:
-        speech_start = 0.06
-        speech_end = max(0.5, len(voice_samples) / float(sr) - 0.15)
+    if mapped_words:
+        # Match tokens greedily (Edge-TTS sometimes splits hyphenated words like "first-class" or "$21")
+        def norm_tok(s: str) -> str:
+            return re.sub(r"[^a-z0-9]", "", s.lower())
 
-    speech_span = max(0.35, speech_end - speech_start)
-
-    if raw_words and len(raw_words) == len(tokens):
-        raw_start = raw_words[0]["start"]
-        raw_end = max(raw_words[-1]["end"], raw_start + 0.25)
-        raw_span = raw_end - raw_start
-        aligned = []
-        for tok, rw in zip(tokens, raw_words):
-            s = speech_start + ((rw["start"] - raw_start) / raw_span) * speech_span
-            e = speech_start + ((rw["end"] - raw_start) / raw_span) * speech_span
+        aligned: list[dict] = []
+        mw_idx = 0
+        for tok in tokens:
+            if mw_idx >= len(mapped_words):
+                prev_e = aligned[-1]["end"] if aligned else 0.05
+                aligned.append({"word": tok, "start": round(prev_e, 3), "end": round(prev_e + 0.14, 3)})
+                continue
+            target_n = norm_tok(tok)
+            w_start = mapped_words[mw_idx]["start"]
+            w_end = mapped_words[mw_idx]["end"]
+            acc = norm_tok(mapped_words[mw_idx]["word"])
+            mw_idx += 1
+            # Consume split sub-tokens (e.g., "twenty" + "one" for "twenty-one")
+            while mw_idx < len(mapped_words) and len(acc) < len(target_n) and target_n.startswith(acc + norm_tok(mapped_words[mw_idx]["word"])):
+                acc += norm_tok(mapped_words[mw_idx]["word"])
+                w_end = mapped_words[mw_idx]["end"]
+                mw_idx += 1
             aligned.append({
                 "word": tok,
-                "start": round(max(0.0, s), 3),
-                "end": round(max(s + 0.08, e), 3),
+                "start": round(w_start, 3),
+                "end": round(max(w_start + 0.07, w_end), 3),
             })
         return aligned
 
-    # Syllable-weighted proportional alignment fallback (for Kokoro or offline fallback)
+    # Fallback syllable-weighted alignment
+    dur_total = len(voice_samples) / float(sr)
+    speech_start = 0.04
+    speech_span = max(0.35, dur_total - 0.06)
     weights = []
     for tok in tokens:
         clean = re.sub(r"[^A-Za-z0-9]", "", tok)
         syl = max(1, len(re.findall(r"[aeiouyAEIOUY]+", clean)))
-        pause_bonus = 0.45 if re.search(r"[.,!?]$", tok) else 0.0
-        weights.append(syl * 0.7 + max(1, len(clean)) * 0.14 + pause_bonus)
-
+        pause_bonus = 0.35 if re.search(r"[.,!?]$", tok) else 0.0
+        weights.append(syl * 0.72 + max(1, len(clean)) * 0.12 + pause_bonus)
     total_w = sum(weights)
     cursor = speech_start
     aligned = []
@@ -192,7 +318,7 @@ def align_word_timings(text: str, raw_words: list[dict], voice_samples: np.ndarr
         aligned.append({
             "word": tok,
             "start": round(cursor, 3),
-            "end": round(cursor + max(0.08, dur), 3),
+            "end": round(cursor + max(0.07, dur), 3),
         })
         cursor += dur
     return aligned
@@ -214,143 +340,205 @@ def compute_mouth_envelope(voice_samples: np.ndarray, sr: int, total_frames: int
     arr = np.array(rms_vals, dtype=np.float64)
     p95 = float(np.percentile(arr[arr > 1e-4], 95)) if np.any(arr > 1e-4) else 0.1
     norm = np.clip(arr / max(p95, 1e-4), 0.0, 1.0)
-    # Light 3-frame smoothing for natural mouth movement without jitter
-    smooth = np.convolve(norm, np.array([0.22, 0.56, 0.22]), mode="same")
-    smooth[smooth < 0.09] = 0.0
+    smooth = np.convolve(norm, np.array([0.2, 0.6, 0.2]), mode="same")
+    smooth[smooth < 0.08] = 0.0
     return [round(float(v), 3) for v in smooth]
 
 
 def synth_sfx(kind: str, sr: int = SR) -> np.ndarray:
-    """Procedural royalty-free stereo SFX synthesis."""
-    rng = np.random.default_rng(42)
+    """Procedural royalty-free stereo SFX suite."""
+    rng = np.random.default_rng(101)
 
     if kind == "whoosh":
-        dur = 0.42
+        dur = 0.34
         n = int(sr * dur)
         t = np.linspace(0, dur, n, endpoint=False)
         noise = rng.standard_normal(n)
-        # Split into 3 swept frequency bands for rich cinematic air whoosh
-        env = np.sin(np.pi * (t / dur)) ** 1.6
-        b_lo, a_lo = signal.butter(2, [220 / (sr / 2), 950 / (sr / 2)], btype="band")
-        b_hi, a_hi = signal.butter(2, [900 / (sr / 2), 3400 / (sr / 2)], btype="band")
+        env = np.sin(np.pi * (t / dur)) ** 1.4
+        b_lo, a_lo = signal.butter(2, [240 / (sr / 2), 1100 / (sr / 2)], btype="band")
+        b_hi, a_hi = signal.butter(2, [1000 / (sr / 2), 3800 / (sr / 2)], btype="band")
         lo = signal.lfilter(b_lo, a_lo, noise)
         hi = signal.lfilter(b_hi, a_hi, noise)
-        sweep = np.sin(np.pi * np.clip((t - 0.05) / (dur * 0.75), 0, 1))
-        tone = np.sin(2 * np.pi * (160 + 260 * sweep) * t) * 0.18
-        mono = (lo * (1.0 - 0.5 * sweep) + hi * sweep * 0.85 + tone) * env
+        sweep = np.sin(np.pi * np.clip((t - 0.03) / (dur * 0.78), 0, 1))
+        tone = np.sin(2 * np.pi * (180 + 300 * sweep) * t) * 0.14
+        mono = (lo * (1.0 - 0.45 * sweep) + hi * sweep * 0.85 + tone) * env
         mono /= max(np.max(np.abs(mono)), 1e-5)
-        # Subtle stereo pan sweep left -> right
-        pan = np.linspace(0.35, 0.65, n)
-        return np.stack([mono * (1 - pan) * 1.4, mono * pan * 1.4], axis=1)
+        pan = np.linspace(0.32, 0.68, n)
+        return np.stack([mono * (1 - pan) * 1.35, mono * pan * 1.35], axis=1)
 
     if kind == "pop":
-        dur = 0.12
+        dur = 0.11
         n = int(sr * dur)
         t = np.linspace(0, dur, n, endpoint=False)
-        freq = 560 * np.exp(-t * 28.0) + 150
+        freq = 590 * np.exp(-t * 30.0) + 160
         phase = 2 * np.pi * np.cumsum(freq) / sr
-        env = np.exp(-t * 36.0) * (1 - np.exp(-t * 400.0))
+        env = np.exp(-t * 38.0) * (1 - np.exp(-t * 450.0))
         mono = np.sin(phase) * env
         mono /= max(np.max(np.abs(mono)), 1e-5)
         return np.stack([mono, mono], axis=1)
 
-    if kind == "impact":
-        dur = 0.32
+    if kind in ("cash", "chime"):
+        # Bright metallic cash-register / double coin chime
+        dur = 0.48
         n = int(sr * dur)
         t = np.linspace(0, dur, n, endpoint=False)
-        freq = 150 * np.exp(-t * 16.0) + 44
+        # Mechanical latch click + two crisp bell chimes (E6 -> B6)
+        click = rng.standard_normal(n) * np.exp(-t * 95.0) * 0.35
+        b_c, a_c = signal.butter(2, [1400 / (sr / 2), 6000 / (sr / 2)], btype="band")
+        click = signal.lfilter(b_c, a_c, click)
+        bell1 = (np.sin(2 * np.pi * 1318.5 * t) + 0.45 * np.sin(2 * np.pi * 2637.0 * t)) * np.exp(-t * 11.0)
+        t2 = np.maximum(0.0, t - 0.065)
+        mask2 = (t >= 0.065).astype(np.float64)
+        bell2 = mask2 * (np.sin(2 * np.pi * 1975.5 * t2) + 0.35 * np.sin(2 * np.pi * 3951.0 * t2)) * np.exp(-t2 * 9.5)
+        mono = click + 0.65 * bell1 + 0.85 * bell2
+        mono /= max(np.max(np.abs(mono)), 1e-5)
+        return np.stack([mono * 0.95, mono * 1.05], axis=1)
+
+    if kind == "paper":
+        # Crisp paper flick / ticket rustle
+        dur = 0.24
+        n = int(sr * dur)
+        t = np.linspace(0, dur, n, endpoint=False)
+        noise = rng.standard_normal(n)
+        b, a = signal.butter(2, [1800 / (sr / 2), 6800 / (sr / 2)], btype="band")
+        crisp = signal.lfilter(b, a, noise)
+        env = (
+            np.exp(-((t - 0.045) / 0.022) ** 2)
+            + 0.72 * np.exp(-((t - 0.115) / 0.032) ** 2)
+            + 0.35 * np.exp(-((t - 0.18) / 0.026) ** 2)
+        )
+        mono = crisp * env
+        mono /= max(np.max(np.abs(mono)), 1e-5)
+        return np.stack([mono * 1.05, mono * 0.92], axis=1)
+
+    if kind == "stamp":
+        # Heavy rubber stamp thud + desk slam + brief rattle
+        dur = 0.38
+        n = int(sr * dur)
+        t = np.linspace(0, dur, n, endpoint=False)
+        freq = 165 * np.exp(-t * 22.0) + 46
         phase = 2 * np.pi * np.cumsum(freq) / sr
-        sub = np.sin(phase) * np.exp(-t * 11.0)
-        click = rng.standard_normal(n) * np.exp(-t * 55.0) * 0.45
+        thud = np.sin(phase) * np.exp(-t * 10.5)
+        slap_noise = rng.standard_normal(n) * np.exp(-t * 65.0)
+        b_s, a_s = signal.butter(2, [350 / (sr / 2), 2600 / (sr / 2)], btype="band")
+        slap = signal.lfilter(b_s, a_s, slap_noise) * 0.85
+        # Tiny secondary settle bounce at 65ms
+        t_b = np.maximum(0.0, t - 0.065)
+        bounce = (t >= 0.065) * np.sin(2 * np.pi * 88 * t_b) * np.exp(-t_b * 32.0) * 0.25
+        mono = thud + slap + bounce
+        mono /= max(np.max(np.abs(mono)), 1e-5)
+        return np.stack([mono, mono], axis=1)
+
+    if kind == "impact":
+        dur = 0.28
+        n = int(sr * dur)
+        t = np.linspace(0, dur, n, endpoint=False)
+        freq = 145 * np.exp(-t * 18.0) + 42
+        phase = 2 * np.pi * np.cumsum(freq) / sr
+        sub = np.sin(phase) * np.exp(-t * 12.0)
+        click = rng.standard_normal(n) * np.exp(-t * 58.0) * 0.42
         b, a = signal.butter(2, 1600 / (sr / 2), btype="low")
         mono = sub + signal.lfilter(b, a, click)
         mono /= max(np.max(np.abs(mono)), 1e-5)
         return np.stack([mono, mono], axis=1)
 
     # riser
-    dur = 0.85
+    dur = 0.75
     n = int(sr * dur)
     t = np.linspace(0, dur, n, endpoint=False)
     prog = t / dur
-    freq = 180 * (3.2 ** prog)
+    freq = 190 * (3.0 ** prog)
     phase = 2 * np.pi * np.cumsum(freq) / sr
     noise = rng.standard_normal(n)
-    b, a = signal.butter(2, [600 / (sr / 2), 4200 / (sr / 2)], btype="band")
-    air = signal.lfilter(b, a, noise) * (prog ** 2.2) * 0.45
-    mono = (np.sin(phase) * 0.55 + air) * (prog ** 1.5) * np.clip((dur - t) / 0.04, 0, 1)
+    b, a = signal.butter(2, [650 / (sr / 2), 4200 / (sr / 2)], btype="band")
+    air = signal.lfilter(b, a, noise) * (prog ** 2.2) * 0.42
+    mono = (np.sin(phase) * 0.5 + air) * (prog ** 1.5) * np.clip((dur - t) / 0.04, 0, 1)
     mono /= max(np.max(np.abs(mono)), 1e-5)
     return np.stack([mono, mono], axis=1)
 
 
-def synth_background_bed(total_samples: int, sr: int = SR) -> np.ndarray:
+def synth_storytelling_bed(total_samples: int, pivot_time: float = -1.0, sr: int = SR) -> np.ndarray:
     """
-    Synthesizes a warm, upbeat, royalty-free marimba/pad background bed
-    (subtle and clean so it sits smoothly underneath narration).
+    Synthesizes a warm, sneaky storytelling pizzicato/marimba rhythm bed
+    (subtle rhythmic wooden plucks + warm upright bass pulse).
+    Optionally shifts into a deeper detective minor groove past `pivot_time`.
     """
     t = np.linspace(0, total_samples / float(sr), total_samples, endpoint=False)
-    # Warm uplifting progression: Cmaj7 -> Am7 -> Fmaj7 -> G6 (1.25s per chord)
-    chords = [
-        [261.63, 329.63, 392.00, 493.88],
-        [220.00, 261.63, 329.63, 392.00],
-        [174.61, 220.00, 261.63, 329.63],
-        [196.00, 246.94, 293.66, 329.63],
-    ]
+    total_dur = total_samples / float(sr)
+
+    # 108 BPM sneaky storytelling eighth-note groove (~0.2778s per eighth)
+    step_dur = 0.2778
+    # Playful storytelling riff (D minor / F major sneaky walk)
+    setup_bass = [146.83, 0, 164.81, 0, 174.61, 0, 164.81, 130.81]  # D3, E3, F3, E3, C3
+    setup_pluck = [293.66, 349.23, 440.00, 349.23, 329.63, 392.00, 440.00, 392.00]
+    # Deeper sneaky detective riff for the Beat 7-8 reveal
+    reveal_bass = [110.00, 0, 116.54, 0, 130.81, 0, 116.54, 98.00]  # A2, Bb2, C3, Bb2, G2
+    reveal_pluck = [220.00, 261.63, 329.63, 311.13, 293.66, 261.63, 246.94, 220.00]
+
     bed_l = np.zeros(total_samples, dtype=np.float64)
     bed_r = np.zeros(total_samples, dtype=np.float64)
 
-    chord_dur = 1.25
-    beat_dur = 0.3125  # 96 BPM gentle pulse
-    total_dur = total_samples / float(sr)
-
-    # Soft warm pad layer
-    idx = 0
+    step = 0
     cur = 0.0
     while cur < total_dur:
-        notes = chords[idx % len(chords)]
-        i0 = int(cur * sr)
-        i1 = min(total_samples, int((cur + chord_dur) * sr))
-        seg_t = t[i0:i1] - cur
-        env = np.minimum(seg_t / 0.08, 1.0) * np.minimum((chord_dur - seg_t) / 0.12, 1.0)
-        env = np.clip(env, 0.0, 1.0)
-        pad = sum(np.sin(2 * np.pi * f * 0.5 * seg_t) for f in notes) * 0.14 * env
-        bed_l[i0:i1] += pad
-        bed_r[i0:i1] += pad
-        cur += chord_dur
-        idx += 1
+        in_reveal = pivot_time > 0 and cur >= pivot_time
+        bass_pat = reveal_bass if in_reveal else setup_bass
+        pluck_pat = reveal_pluck if in_reveal else setup_pluck
 
-    # Gentle marimba plucks on 8th/quarter beats
-    b_idx = 0
-    cur = 0.0
-    while cur < total_dur:
-        notes = chords[int(cur / chord_dur) % len(chords)]
-        note = notes[b_idx % len(notes)]
-        i0 = int(cur * sr)
-        i1 = min(total_samples, int((cur + 0.28) * sr))
-        seg_t = t[i0:i1] - cur
-        pluck = (np.sin(2 * np.pi * note * seg_t) + 0.25 * np.sin(2 * np.pi * note * 2 * seg_t))
-        pluck *= np.exp(-seg_t * 14.0) * 0.18
-        pan = 0.38 if (b_idx % 2 == 0) else 0.62
-        bed_l[i0:i1] += pluck * (1 - pan) * 1.4
-        bed_r[i0:i1] += pluck * pan * 1.4
-        cur += beat_dur
-        b_idx += 1
+        # Warm muted upright pizzicato bass on alternating pulses
+        bf = bass_pat[step % len(bass_pat)]
+        if bf > 0:
+            i0 = int(cur * sr)
+            i1 = min(total_samples, int((cur + 0.32) * sr))
+            st = t[i0:i1] - cur
+            bass = (np.sin(2 * np.pi * bf * st) + 0.35 * np.sin(2 * np.pi * bf * 2 * st)) * np.exp(-st * 9.5) * 0.55
+            bed_l[i0:i1] += bass
+            bed_r[i0:i1] += bass
 
-    # Gentle low-pass to keep vocal midrange crystal clear
-    b, a = signal.butter(2, 2200 / (sr / 2), btype="low")
+        # Warm wooden marimba / pizzicato storytelling pluck (skip beat 3 occasionally for groove)
+        if step % 4 != 3 or (step % 8 == 7):
+            pf = pluck_pat[step % len(pluck_pat)]
+            i0 = int(cur * sr)
+            i1 = min(total_samples, int((cur + 0.22) * sr))
+            st = t[i0:i1] - cur
+            # Wooden marimba overtone (fundamental + 4th partial decay fast)
+            pluck = (
+                np.sin(2 * np.pi * pf * st) * np.exp(-st * 16.0)
+                + 0.22 * np.sin(2 * np.pi * pf * 3.98 * st) * np.exp(-st * 42.0)
+            ) * 0.42
+            pan = 0.42 if (step % 2 == 0) else 0.58
+            bed_l[i0:i1] += pluck * (1 - pan) * 1.4
+            bed_r[i0:i1] += pluck * pan * 1.4
+
+        # Subtle soft brushed-shaker tick on off-beats
+        if step % 2 == 1:
+            i0 = int(cur * sr)
+            i1 = min(total_samples, int((cur + 0.045) * sr))
+            st = t[i0:i1] - cur
+            rng_s = np.random.default_rng(step + 7)
+            tick = rng_s.standard_normal(i1 - i0) * np.exp(-st * 75.0) * 0.045
+            bed_l[i0:i1] += tick
+            bed_r[i0:i1] += tick
+
+        cur += step_dur
+        step += 1
+
+    # Warm gentle low-pass so narration midrange stays 100% crisp and uncluttered
+    b, a = signal.butter(2, 1850 / (sr / 2), btype="low")
     bed_l = signal.lfilter(b, a, bed_l)
     bed_r = signal.lfilter(b, a, bed_r)
 
-    # Fade in/out cleanly
-    fade_in = min(int(0.08 * sr), total_samples)
-    fade_out = min(int(0.25 * sr), total_samples)
+    fade_in = min(int(0.06 * sr), total_samples)
+    fade_out = min(int(0.22 * sr), total_samples)
     bed_l[:fade_in] *= np.linspace(0, 1, fade_in)
     bed_r[:fade_in] *= np.linspace(0, 1, fade_in)
     bed_l[-fade_out:] *= np.linspace(1, 0, fade_out)
     bed_r[-fade_out:] *= np.linspace(1, 0, fade_out)
 
     bed = np.stack([bed_l, bed_r], axis=1)
-    peak = max(np.max(np.abs(bed)), 1e-5)
-    return bed / peak
+    # Normalize bed RMS so ducking gain in dB is exact
+    rms_bed = max(float(np.sqrt(np.mean(bed * bed))), 1e-5)
+    return bed / rms_bed
 
 
 def normalize_lufs(in_wav: Path, out_wav: Path) -> None:
@@ -389,7 +577,8 @@ def normalize_lufs(in_wav: Path, out_wav: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build TTS voice, word timestamps, SFX, and -14 LUFS mix.")
-    parser.add_argument("--episode", required=True, help="Path to episode directory (e.g. episodes/EP000_TEST)")
+    parser.add_argument("--episode", required=True, help="Path to episode directory (e.g. episodes/EP001)")
+    parser.add_argument("--reuse-voice", action="store_true", help="Reuse cached raw neural voice if present")
     args = parser.parse_args()
 
     ep_dir = Path(args.episode).resolve()
@@ -401,85 +590,94 @@ def main() -> None:
     ep_id = script["episodeId"]
     text = script["text"].strip()
     voice = script.get("voice", "en-US-AndrewMultilingualNeural")
+    rate = script.get("ttsRate", "+18%")
+    pitch = script.get("ttsPitch", "+3Hz")
+    max_pause_s = float(script.get("maxPauseSeconds", 0.12))
 
-    raw_wav = ep_dir / "voice_raw.wav"
+    raw_wav = ep_dir / "voice_cached.wav"
+    raw_words_path = ep_dir / "raw_words_cached.json"
     trimmed_wav = ep_dir / "voice_trimmed.wav"
     premix_wav = ep_dir / "premix.wav"
     mix_wav = ep_dir / "mix.wav"
 
-    # 1. TTS synthesis (Kokoro first -> Edge-TTS neural -> espeak fallback)
+    # 1. TTS synthesis (or reuse cached neural voice)
     raw_words: list[dict] = []
-    if not try_kokoro_tts(text, raw_wav):
-        ok, raw_words = try_edge_tts(text, raw_wav, voice=voice)
-        if not ok:
-            fallback_espeak_tts(text, raw_wav)
+    if args.reuse_voice and raw_wav.exists() and raw_words_path.exists():
+        raw_words = json.loads(raw_words_path.read_text(encoding="utf-8"))
+        print(f"[TTS] Reusing cached neural voice ({raw_wav.name}, {len(raw_words)} word boundaries)")
+    else:
+        if not try_kokoro_tts(text, raw_wav):
+            ok, raw_words = try_edge_tts(text, raw_wav, voice=voice, rate=rate, pitch=pitch)
+            if not ok:
+                fallback_espeak_tts(text, raw_wav)
+        raw_words_path.write_text(json.dumps(raw_words), encoding="utf-8")
 
-    # 2. Trim dead air via ffmpeg
-    trimmed_dur = trim_silence_and_pace(raw_wav, trimmed_wav)
-    voice_mono, sr = sf.read(str(trimmed_wav))
-    if voice_mono.ndim > 1:
-        voice_mono = voice_mono.mean(axis=1)
+    # 2. Aggressively trim dead air (>0.12s pauses) while preserving exact word mapping
+    voice_tempo = float(script.get("voiceTempo", 1.0))
+    voice_mono, trimmed_dur, mapped_words = trim_pauses_with_mapping(
+        raw_wav, trimmed_wav, raw_words, max_pause_s=max_pause_s, voice_tempo=voice_tempo
+    )
 
-    # Determine final episode duration
-    requested_dur = float(script.get("durationSeconds", 0))
-    final_dur = max(requested_dur, trimmed_dur + 0.15)
+    # 3. ZERO DEAD AIR RULE: exact trimmed voiceover duration + 0.25s tail
+    tail_s = float(script.get("tailSeconds", 0.25))
+    final_dur = trimmed_dur + tail_s
     total_frames = int(math.ceil(final_dur * FPS))
     total_samples = int(math.ceil((total_frames / float(FPS)) * SR))
 
-    # Pad voice to full episode length
     voice_padded = np.zeros(total_samples, dtype=np.float64)
     n_copy = min(len(voice_mono), total_samples)
     voice_padded[:n_copy] = voice_mono[:n_copy]
-    voice_peak = max(float(np.max(np.abs(voice_padded))), 1e-5)
-    voice_norm = (voice_padded / voice_peak) * 0.85
 
-    # 3. Align word timestamps & extract 30fps lip-sync envelope
-    words = align_word_timings(text, raw_words, voice_mono, sr)
+    # RMS-normalize voice to consistent reference level (0.22 RMS) so -20 dB ducking is exact
+    active_v = voice_padded[np.abs(voice_padded) > 0.005]
+    voice_rms = max(float(np.sqrt(np.mean(active_v * active_v))) if len(active_v) else 0.1, 1e-4)
+    voice_norm = voice_padded * (0.22 / voice_rms)
+    # Soft limit peaks cleanly
+    voice_norm = np.tanh(voice_norm * 1.15) / 1.15
+
+    # 4. Finalize word timings & 30fps lip-sync envelope
+    words = finalize_word_timings(text, mapped_words, voice_mono, SR)
     mouth_env = compute_mouth_envelope(voice_padded, SR, total_frames)
 
-    # Compute measured words/sec over active speech span
     speech_span = max(0.2, (words[-1]["end"] - words[0]["start"]) if words else trimmed_dur)
     wps = len(words) / speech_span
-    print(f"[AUDIO] Trimmed voice: {trimmed_dur:.2f}s | Words: {len(words)} | Pacing: {wps:.2f} words/sec")
+    print(f"[AUDIO] Trimmed voice: {trimmed_dur:.2f}s (+{tail_s:.2f}s tail = {final_dur:.2f}s, {total_frames} frames) | Words: {len(words)} | Pacing: {wps:.2f} words/sec")
 
-    # 4. Synthesize background bed & sidechain-duck underneath active voice
-    bed = synth_background_bed(total_samples, SR)
+    # 5. Synthesize sneaky storytelling pluck/marimba bed strictly ducked to -20 dB under voice
+    pivot_time = float(script.get("musicPivotTime", -1.0))
+    bed = synth_storytelling_bed(total_samples, pivot_time=pivot_time, sr=SR)
     abs_v = np.abs(voice_norm)
-    duck_win = int(SR * 0.12)
+    duck_win = int(SR * 0.10)
     voice_activity = np.convolve(abs_v, np.ones(duck_win) / duck_win, mode="same")
-    duck_mask = np.clip(voice_activity * 10.0, 0.0, 1.0)
-    # Bed sits gently at -17 dB in gaps and ducks down to -23 dB during speech
-    bed_gain = (0.14 * (1.0 - duck_mask) + 0.068 * duck_mask)[:, None]
+    duck_mask = np.clip(voice_activity / 0.04, 0.0, 1.0)
+    # Strictly -20 dB below voice RMS (0.22 * 0.10 = 0.022) under speech, -16 dB (0.035) in tiny pauses
+    bed_gain = (0.035 * (1.0 - duck_mask) + 0.022 * duck_mask)[:, None]
     mix = np.stack([voice_norm, voice_norm], axis=1) + bed * bed_gain
 
-    # 5. Layer procedural SFX cues
+    # 6. Layer procedural SFX cues (relative to voice RMS)
     for cue in script.get("sfxCues", []):
         sfx = synth_sfx(cue["type"], SR)
-        gain_db = float(cue.get("gainDb", -7.5))
-        gain = 10.0 ** (gain_db / 20.0)
+        gain_db = float(cue.get("gainDb", -9.0))
+        gain = 0.36 * (10.0 ** (gain_db / 20.0))
         start_idx = int(max(0.0, float(cue["time"])) * SR)
         end_idx = min(total_samples, start_idx + len(sfx))
         if end_idx > start_idx:
             mix[start_idx:end_idx] += sfx[: end_idx - start_idx] * gain
 
-    # Prevent hard digital clipping prior to loudnorm
     peak = max(float(np.max(np.abs(mix))), 1.0)
     mix = (mix / peak) * 0.92
     sf.write(str(premix_wav), mix, SR, subtype="PCM_16")
 
-    # 6. Normalize final mix to -14 LUFS
+    # 7. Two-pass loudnorm to -14.0 LUFS
     normalize_lufs(premix_wav, mix_wav)
 
-    # Clean intermediate raw files
-    raw_wav.unlink(missing_ok=True)
     premix_wav.unlink(missing_ok=True)
 
-    # Copy lightweight mix.wav into public/episodes/<EP>/ so Remotion can play it
+    # Copy lightweight mix.wav into public/episodes/<EP>/
     pub_ep_dir = REPO_ROOT / "public" / "episodes" / ep_id
     pub_ep_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(mix_wav, pub_ep_dir / "mix.wav")
 
-    # Save words.json & complete episode.json for Remotion
     (ep_dir / "words.json").write_text(json.dumps(words, indent=2), encoding="utf-8")
 
     episode_config = {
@@ -489,18 +687,18 @@ def main() -> None:
         "durationInFrames": total_frames,
         "world": script.get("world", "street"),
         "mood": script.get("mood", "day"),
-        "dofStrength": script.get("dofStrength", 1.0),
         "audioSrc": f"episodes/{ep_id}/mix.wav",
         "words": words,
         "mouthEnvelope": mouth_env,
         "cameraKeys": script.get("cameraKeys", []),
         "expressionBeats": script.get("expressionBeats", []),
+        "moodBeats": script.get("moodBeats", []),
+        "sceneBeats": script.get("sceneBeats", []),
         "impactKicks": script.get("impactKicks", []),
+        "qaFrames": script.get("qaFrames", []),
     }
     (ep_dir / "episode.json").write_text(json.dumps(episode_config, indent=2), encoding="utf-8")
-
-    print(f"[AUDIO] Wrote {mix_wav} ({final_dur:.2f}s, {total_frames} frames @ {FPS}fps)")
-    print(f"[AUDIO] Wrote {ep_dir / 'words.json'} and {ep_dir / 'episode.json'}")
+    print(f"[AUDIO] Wrote {mix_wav} and {ep_dir / 'episode.json'}")
 
 
 if __name__ == "__main__":
