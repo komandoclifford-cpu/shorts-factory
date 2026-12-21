@@ -1,0 +1,51 @@
+{
+  "episodeId": "EP000_TEST",
+  "title": "Cloud Factory 5-Second Smoke Test",
+  "text": "Wait until you see how this cloud factory works.",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "durationSeconds": 5.0,
+  "world": "street",
+  "mood": "day",
+  "dofStrength": 1.0,
+  "cameraKeys": [
+    {
+      "frame": 0,
+      "pos": [0.75, 1.85, 6.4],
+      "look": [0, 1.12, 0],
+      "fov": 42,
+      "roll": 0,
+      "pushRate": 0.0024
+    },
+    {
+      "frame": 28,
+      "duration": 23,
+      "pos": [-0.22, 1.48, 4.1],
+      "look": [0, 1.24, 0],
+      "fov": 38,
+      "roll": -2.4,
+      "pushRate": 0.0028
+    },
+    {
+      "frame": 82,
+      "duration": 23,
+      "pos": [0.16, 1.38, 3.15],
+      "look": [0, 1.32, 0],
+      "fov": 36,
+      "roll": 1.8,
+      "pushRate": 0.0032
+    }
+  ],
+  "expressionBeats": [
+    { "frame": 0, "expression": "curious", "gesture": "wave", "x": 0, "z": 0, "lean": -2 },
+    { "frame": 34, "expression": "smug", "gesture": "point", "x": 0, "z": 0, "lean": 2 },
+    { "frame": 76, "expression": "shocked", "gesture": "excited", "x": 0, "z": 0, "lean": -3 },
+    { "frame": 112, "expression": "laughing", "gesture": "idle", "x": 0, "z": 0, "lean": 1 }
+  ],
+  "impactKicks": [
+    { "frame": 82, "strength": 0.055, "duration": 7 }
+  ],
+  "sfxCues": [
+    { "time": 0.92, "type": "whoosh", "gainDb": -6.5 },
+    { "time": 2.68, "type": "pop", "gainDb": -8.0 }
+  ]
+}

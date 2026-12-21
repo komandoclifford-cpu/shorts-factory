@@ -1,0 +1,27 @@
+{
+  "name": "shorts-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud-only 9:16 3D-inked YouTube Shorts animation factory built with Remotion and Three.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "qa": "node scripts/qa_check.mjs",
+    "render:ep": "node scripts/render_episode.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.250",
+    "@remotion/three": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.169.0",
+    "typescript": "5.6.3"
+  }
+}

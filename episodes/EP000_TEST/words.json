@@ -1,0 +1,47 @@
+[
+  {
+    "word": "Wait",
+    "start": 0.061,
+    "end": 0.264
+  },
+  {
+    "word": "until",
+    "start": 0.264,
+    "end": 0.603
+  },
+  {
+    "word": "you",
+    "start": 0.603,
+    "end": 0.783
+  },
+  {
+    "word": "see",
+    "start": 0.783,
+    "end": 0.964
+  },
+  {
+    "word": "how",
+    "start": 0.964,
+    "end": 1.145
+  },
+  {
+    "word": "this",
+    "start": 1.145,
+    "end": 1.348
+  },
+  {
+    "word": "cloud",
+    "start": 1.348,
+    "end": 1.574
+  },
+  {
+    "word": "factory",
+    "start": 1.574,
+    "end": 2.071
+  },
+  {
+    "word": "works.",
+    "start": 2.071,
+    "end": 2.369
+  }
+]

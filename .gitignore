@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+out/
+episodes/*/tmp/
+episodes/*/qa_frames/
+episodes/*/*.mp4
+episodes/*/*.wav
+episodes/*/*.mp3
+!episodes/EP000_TEST/script.json
+!episodes/EP000_TEST/EP000_POST_THIS.txt
+public/episodes/

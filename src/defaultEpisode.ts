@@ -1,0 +1,57 @@
+import type { EpisodeConfig } from "./types";
+
+export const DEFAULT_EPISODE: EpisodeConfig = {
+  episodeId: "EP000_TEST",
+  title: "Cloud Factory Smoke Test",
+  fps: 30,
+  durationInFrames: 150,
+  world: "street",
+  mood: "day",
+  dofStrength: 1.0,
+  words: [
+    { word: "Wait", start: 0.08, end: 0.36 },
+    { word: "until", start: 0.36, end: 0.68 },
+    { word: "you", start: 0.68, end: 0.86 },
+    { word: "see", start: 0.86, end: 1.16 },
+    { word: "how", start: 1.16, end: 1.44 },
+    { word: "this", start: 1.44, end: 1.72 },
+    { word: "cloud", start: 1.72, end: 2.15 },
+    { word: "factory", start: 2.15, end: 2.72 },
+    { word: "works.", start: 2.72, end: 3.35 },
+  ],
+  cameraKeys: [
+    {
+      frame: 0,
+      pos: [0.65, 1.75, 6.2],
+      look: [0, 1.15, 0],
+      fov: 42,
+      roll: 0,
+      pushRate: 0.0024,
+    },
+    {
+      frame: 32,
+      duration: 23,
+      pos: [-0.25, 1.48, 4.15],
+      look: [0, 1.24, 0],
+      fov: 38,
+      roll: -2.2,
+      pushRate: 0.0028,
+    },
+    {
+      frame: 84,
+      duration: 23,
+      pos: [0.18, 1.38, 3.25],
+      look: [0, 1.32, 0],
+      fov: 36,
+      roll: 1.8,
+      pushRate: 0.0032,
+    },
+  ],
+  expressionBeats: [
+    { frame: 0, expression: "curious", gesture: "wave", x: 0, z: 0, lean: -2 },
+    { frame: 36, expression: "smug", gesture: "point", x: 0, z: 0, lean: 2 },
+    { frame: 78, expression: "shocked", gesture: "excited", x: 0, z: 0, lean: -3 },
+    { frame: 112, expression: "laughing", gesture: "idle", x: 0, z: 0, lean: 1 },
+  ],
+  impactKicks: [{ frame: 84, strength: 0.055, duration: 7 }],
+};
