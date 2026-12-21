@@ -12,12 +12,12 @@ Before creating any episode, follow the visual, lighting, ink, camera, and pacin
 - **Zero Muddy Vignette / Clean High-Contrast Lighting:** Never apply heavy grey radial spotlight/vignette overlays over 3D scenes. Use warm directional key light + cool blue/purple cast shadows (`#3F467A` / `#202B58`, never pure `#000000` or muddy brown) and shift smoothly to deep night-blue detective lighting with warm spotlight accents at story pivots ("You see...").
 - **Crisp Pip 2D Billboard Cutout:** Pip renders with `transparent: true`, `alphaTest: 0.14`, `depthWrite: true`, `fog: false` (ZERO faint grey rectangular artifact behind torso/shoulder), grounded ONLY by a soft feathered floor contact shadow.
 - **Procedural Hand-Painted 3D Textures:** Every 3D surface uses lightweight cached Canvas2D textures (`src/world/textures.ts`: `plaster`, `brick`, `airport_tile`, `brushed_metal`, `wood`, `cobblestone`, `corkboard`, `leather`, `carpet`, `globe_map`). Keep `public/` **under 50 MB** (only the active episode's `mix.wav`).
-- **Smooth Camera Grammar (Zero Teleport Flips):** Use `23`-frame `easeInOutCubic` glides with subtle slow push-in + gentle drift during holds; for location jumps, use fast intentional `whip_left` / `whip_right` / `zoom_in` transitions synced to a `whoosh` SFX — never a broken 180° snap.
-- **YouTube Shorts Safe-Zone Captions:** Positioned strictly at **`28%` from bottom**, horizontally clear of the right `15%` Shorts UI buttons. Display `1–2` bold uppercase words with thick `#0B0A0C` outline, highlighting the currently spoken word in bright mustard-yellow (`#FFD43B`) with a `1.08×` spring pop.
+- **Smooth Camera Grammar (Zero Teleport Flips):** Use `23`-frame `easeInOutCubic` glides with subtle `~10°` 3D orbital parallax drift during glides and slow push-in + gentle drift during holds; for location jumps, use fast intentional `whip_left` / `whip_right` / `zoom_in` transitions synced to a `whoosh` SFX — never a broken 180° snap.
+- **YouTube Shorts Safe-Zone Captions:** Positioned at **`22%` from bottom** (clear of Pip's mouth and hoodie chest), horizontally clear of the right `15%` Shorts UI buttons. Display `1–2` bold uppercase words with thick `#0B0A0C` outline, highlighting the currently spoken word in bright mustard-yellow (`#FFD43B`) with a `1.08×` spring pop.
 - **Zero Dead Air + Pro Audio Mix (`-14 LUFS`):**
   - Total duration MUST equal exact trimmed voiceover duration + **`0.25s`** tail (zero silent endings).
   - Target `~3.7–4.0 words/sec`, aggressively clamping pauses longer than `0.12s`.
-  - Background bed: warm sneaky storytelling pluck/marimba rhythm ducked strictly to **`-20 dB`** under speech (with optional `musicPivotTime` shift at the story reveal).
+  - Background bed: warm sneaky storytelling pluck/marimba rhythm ducked strictly to **`-20 dB`** under speech, with a **`0.35s` dramatic music duck** right before the `"You see"` pivot beat (`musicPivotTime`).
   - Procedural SFX synced to word timestamps (`whoosh`, `pop`, `cash`, `paper`, `stamp`, `impact`, `riser`).
 - **Mandatory Visual QA Gate:** NEVER run a full MP4 render before generating and visually inspecting `episodes/EP###/qa_contact_sheet.png` (`2×4` beat grid for full Shorts, `2×3` for tests). Verify zero grey vignette, zero billboard artifact, visible ink outlines + painted textures, lighting story shift, and safe-zone captions.
 
@@ -77,7 +77,17 @@ bash scripts/upload_gdrive.sh \
 
 ---
 
-## 4. Fast Future Episode Prompt Template
+## 4. Zero-Code JSON Episode Runner (EP002+)
+
+Drop an `episodes/EP###/episode.json` defining `script`, `title`, `description`, `pinnedComment`, and `beats` (`beatText`, `locationPreset`, `lighting: "warm" | "sunset" | "nightBlue"`, `pipExpression`, `pipProp`, `signTop`, `badgePopup`, `extraCharacter`, `sfx`) using any built-in 3D room (`street`, `office`, `courtroom`, `bank`, `airport`, `cafe`, `stage`, `nightDesk`, `mapGlobe`), then run one line:
+
+```bash
+node scripts/run_json_episode.mjs EP###
+```
+
+---
+
+## 5. Fast Future Episode Prompt Template
 
 To ship a brand-new episode in one prompt, simply ask:
-> "Create `EP002` about [topic]. Write `episodes/EP002/script.json` and `episodes/EP002/EP002_POST_THIS.txt`, build the beat sets, run `build_audio.py`, run `qa_check.mjs` and inspect the 2×4 contact sheet, render `EP002_FINAL.mp4`, and upload both files to `YT_SHORTS_READY`."
+> "Write `episodes/EP002/episode.json` about [topic] using our reusable `locationPreset` rooms and run `node scripts/run_json_episode.mjs EP002`."

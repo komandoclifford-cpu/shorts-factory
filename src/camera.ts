@@ -73,6 +73,19 @@ export function evaluateCamera(
       look = lerpVec3(prev.look, curr.look, t);
       fov = lerp(prev.fov ?? 40, curr.fov ?? 40, t);
       rollDeg = lerp(prev.roll ?? 0, curr.roll ?? 0, t);
+
+      // Subtle 3D parallax arc (~10 deg orbital angle shift) during glides
+      const arcDir = idx % 2 === 0 ? 1 : -1;
+      const arcAngle = Math.sin(Math.PI * t) * (10 * Math.PI / 180) * arcDir;
+      const ox = pos[0] - look[0];
+      const oz = pos[2] - look[2];
+      const cosA = Math.cos(arcAngle);
+      const sinA = Math.sin(arcAngle);
+      pos = [
+        look[0] + ox * cosA - oz * sinA,
+        pos[1] + Math.sin(Math.PI * t) * 0.08,
+        look[2] + ox * sinA + oz * cosA,
+      ];
     }
   } else if (idx > 0 && (trans === "whip_left" || trans === "whip_right" || trans === "zoom_in")) {
     // Intentional fast 7-frame whip-pan / zoom-in settle into the new location

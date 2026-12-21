@@ -77,8 +77,8 @@ function buildCaptionChunks(words: WordTiming[], fps: number): CaptionChunk[] {
 }
 
 /**
- * YouTube Shorts Safe-Zone Captions (Upgrade #6):
- * - Positioned strictly at 28% from bottom (clear of bottom 22% YouTube UI)
+ * YouTube Shorts Safe-Zone Captions:
+ * - Positioned at 22% from bottom so Pip's mouth and hoodie chest stay clear
  * - Constrained horizontally inside the left 85% safe zone (clear of right 15% action buttons)
  * - 1-2 bold uppercase words with thick #0B0A0C outline
  * - Currently spoken word highlighted in bright mustard-yellow (#FFD43B) with 1.08x spring pop
@@ -95,7 +95,7 @@ export const CaptionsOverlay: React.FC<CaptionsOverlayProps> = ({ frame, fps, wo
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: "28%",
+        bottom: "22%",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",

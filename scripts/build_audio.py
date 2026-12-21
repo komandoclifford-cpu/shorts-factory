@@ -651,8 +651,20 @@ def main() -> None:
     voice_activity = np.convolve(abs_v, np.ones(duck_win) / duck_win, mode="same")
     duck_mask = np.clip(voice_activity / 0.04, 0.0, 1.0)
     # Strictly -20 dB below voice RMS (0.22 * 0.10 = 0.022) under speech, -16 dB (0.035) in tiny pauses
-    bed_gain = (0.035 * (1.0 - duck_mask) + 0.022 * duck_mask)[:, None]
-    mix = np.stack([voice_norm, voice_norm], axis=1) + bed * bed_gain
+    bed_gain = 0.035 * (1.0 - duck_mask) + 0.022 * duck_mask
+
+    # 0.35s dramatic background-music duck right before the "You see" pivot beat
+    if pivot_time > 0.35:
+        dip_start = max(0, int((pivot_time - 0.35) * SR))
+        dip_end = min(total_samples, int(pivot_time * SR))
+        fade_len = min(int(0.06 * SR), max(1, (dip_end - dip_start) // 2))
+        if dip_end > dip_start:
+            dip_env = np.full(dip_end - dip_start, 0.08, dtype=np.float64)
+            dip_env[:fade_len] = np.linspace(1.0, 0.08, fade_len)
+            dip_env[-fade_len:] = np.linspace(0.08, 1.0, fade_len)
+            bed_gain[dip_start:dip_end] *= dip_env
+
+    mix = np.stack([voice_norm, voice_norm], axis=1) + bed * bed_gain[:, None]
 
     # 6. Layer procedural SFX cues (relative to voice RMS)
     for cue in script.get("sfxCues", []):
