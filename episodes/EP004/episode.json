@@ -1,0 +1,28 @@
+{
+  "episodeId": "EP004",
+  "title": "4 Weird Rules My Firefighter Uncle Forced Me To Memorize",
+  "description": "Every Sunday, my firefighter uncle drilled 4 backwards survival rules into my head—until one night at 3 AM when Rule #4 saved everything. #shorts #survival #facts #storytime",
+  "pinnedComment": "Be honest — how many of these 4 rules did you actually know before today? 👇",
+  "thumbnailHint": "Shot 1 frame where Pip stands beside the blazing brass cooking pot with bold yellow 'RULE #4 SAVED ME' callout",
+  "audioLines": [
+    {"id": 1,  "voice": "narrator",   "text": "My firefighter uncle made me memorize four weird rules, and rule four saved my life at three A.M.", "callout": "4 WEIRD RULES", "mood": "sunset", "hdri": "qwantani_sunset_puresky", "set": "kitchen_hook"},
+    {"id": 2,  "voice": "narrator",   "text": "Rule one: if a cooking pan catches fire, never throw water on it.", "callout": "RULE #1: NO WATER", "mood": "warm", "hdri": "kloofendal_48d_partly_cloudy_puresky", "set": "kitchen_pan"},
+    {"id": 3,  "voice": "shout_male", "text": "Drop that cup! You are about to blow up the kitchen!", "callout": "BOOM?!", "mood": "warm", "hdri": "kloofendal_48d_partly_cloudy_puresky", "set": "kitchen_uncle_shout"},
+    {"id": 4,  "voice": "narrator",   "text": "Water sinks under burning oil, flashes into steam, and blasts a fireball straight to the ceiling.", "callout": "1,700x EXPLOSION", "mood": "sunset", "hdri": "qwantani_sunset_puresky", "set": "kitchen_fireball"},
+    {"id": 5,  "voice": "narrator",   "text": "Instead, slide a flat metal lid over the pan to starve the flame.", "callout": "SLIDE A LID ✓", "mood": "warm", "hdri": "kloofendal_48d_partly_cloudy_puresky", "set": "kitchen_lid_safe"},
+
+    {"id": 6,  "voice": "narrator",   "text": "Rule two: if a live power line falls near you, never run away.", "callout": "RULE #2: DON'T RUN", "mood": "sunset", "hdri": "qwantani_sunset_puresky", "set": "street_wire"},
+    {"id": 7,  "voice": "shout_male", "text": "Freeze! Glue your ankles together right now!", "callout": "FREEZE!", "mood": "sunset", "hdri": "qwantani_sunset_puresky", "set": "street_feet_close"},
+    {"id": 8,  "voice": "narrator",   "text": "Electricity spreads through the ground in rings, so taking one big step turns your own legs into a wire.", "callout": "STEP VOLTAGE", "mood": "nightBlue", "hdri": "qwantani_night_puresky", "set": "street_rings"},
+    {"id": 9,  "voice": "narrator",   "text": "Keep both feet touching and shuffle tiny baby steps until you are thirty feet clear.", "callout": "SHUFFLE 30 FT ✓", "mood": "warm", "hdri": "kloofendal_48d_partly_cloudy_puresky", "set": "street_shuffle"},
+
+    {"id": 10, "voice": "narrator",   "text": "Rule three: never test suspicious metal with your palm.", "callout": "RULE #3: NO PALM", "mood": "sunset", "hdri": "qwantani_sunset_puresky", "set": "desk_metal"},
+    {"id": 11, "voice": "narrator",   "text": "Electric shock forces your fingers to clamp shut, locking your hand onto the live current.", "callout": "CAN'T LET GO", "mood": "nightBlue", "hdri": "qwantani_night_puresky", "set": "desk_clamp"},
+    {"id": 12, "voice": "shout_male", "text": "Always tap with the back of your hand so the shock jerks you away!", "callout": "BACK OF HAND ✓", "mood": "warm", "hdri": "kloofendal_48d_partly_cloudy_puresky", "set": "desk_backhand"},
+
+    {"id": 13, "voice": "narrator",   "text": "I thought he was paranoid, until the smoke alarm screamed at three A.M.", "callout": "3:00 A.M.", "mood": "nightBlue", "hdri": "qwantani_night_puresky", "set": "bedroom_alarm"},
+    {"id": 14, "voice": "narrator",   "text": "My hand flew to the bedroom doorknob, then his voice hit my brain.", "callout": "RULE #4...", "mood": "nightBlue", "hdri": "qwantani_night_puresky", "set": "bedroom_door_reach"},
+    {"id": 15, "voice": "narrator",   "text": "I tapped the door with the back of my hand—it was scorching hot, so I kept it shut and jammed wet towels under the crack.", "callout": "DON'T OPEN IT!", "mood": "nightBlue", "hdri": "qwantani_night_puresky", "set": "bedroom_hot_door"},
+    {"id": 16, "voice": "narrator",   "text": "Minutes later, firefighters pulled us safely out the window, proving why", "callout": "SAVED BY RULE #4", "mood": "sunset", "hdri": "qwantani_sunset_puresky", "set": "bedroom_rescue_loop"}
+  ]
+}
