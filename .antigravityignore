@@ -9,3 +9,10 @@ dist/
 *.jpg
 episodes/EP000_TEST/
 episodes/EP001/
+assets_cache/
+tools_bin/
+third_party/
+*.glb
+*.gltf
+*.hdr
+*.exr

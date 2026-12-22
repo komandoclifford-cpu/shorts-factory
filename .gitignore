@@ -20,3 +20,15 @@ episodes/*/*.mp3
 !episodes/EP000_TEST/script.json
 !episodes/EP000_TEST/EP000_POST_THIS.txt
 public/episodes/
+assets_cache/
+tools_bin/
+third_party/
+*.glb
+*.gltf
+*.hdr
+*.exr
+*.wav
+*.mp3
+*.mp4
+*.png
+*.jpg
