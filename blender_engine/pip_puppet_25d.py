@@ -23,7 +23,12 @@ def _make_lit_cutout_plane(name: str, image_path: str, width: float, height: flo
     out = nt.nodes.new("ShaderNodeOutputMaterial")
 
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    # Hard alpha clip: alpha > 0.15 -> 1.0 else 0.0 (zero faint rectangular border artifact)
+    clip = nt.nodes.new("ShaderNodeMath")
+    clip.operation = "GREATER_THAN"
+    clip.inputs[1].default_value = 0.15
+    nt.links.new(tex.outputs["Alpha"], clip.inputs[0])
+    nt.links.new(clip.outputs["Value"], bsdf.inputs["Alpha"])
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     obj.data.materials.append(mat)
     return obj

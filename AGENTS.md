@@ -153,3 +153,17 @@ Every future episode MUST follow these 4 locked channel upgrades:
    - EVERY new sentence MUST trigger a brand-new scene or distinct 3D set.
    - NO camera angle may hold longer than **`3.5–4.0s`**. Split longer sentences with an intentional mid-sentence camera angle cut (e.g., wide establishing → tight close-up reaction) synced to the audio beat.
    - Keep foreground 3D props clear of Pip's face at all times.
+
+---
+
+## 8. Studio Toolchain & Modular Puppet Stack (EP003+)
+
+- **Headless Blender 4.2.5 LTS:** `tools_bin/blender/blender` (outside git; e.g. `tools_bin/blender/blender -b --python ...`). Rhubarb Lip Sync 1.14.0: `tools_bin/rhubarb/rhubarb`.
+- **Never scan/commit binaries:** `assets_cache/`, `tools_bin/`, `third_party/`, `out/` and `*.glb/gltf/hdr/exr/wav/mp3/mp4/png/jpg` are in `.gitignore` + `.antigravityignore`.
+- **Asset caches:** HDRIs `assets_cache/hdris/`, CC0 SFX `assets_cache/sfx/` (`python3 scripts/index_sfx.py` -> `sfx_index.json`), puppet parts `assets_cache/pip_parts/` (`python3 scripts/generate_pip_parts.py`).
+- **The 4 core modules (`blender_engine/`):**
+  1. `assets_downloader.py` — Poly Haven HDRI/glTF + ambientCG CC0 fetchers, `import_glb_normalized`.
+  2. `lookdev_studio.py` — Cycles+OIDN+AgX High Contrast, HDRI world, soft AREA key/rim lights.
+  3. `rhubarb_audio.py` — Rhubarb lip-sync, locked voice loader, side voices, caption de-overlap, safe tail pad.
+  4. `pip_puppet_25d.py` — alpha-clipped (`alpha > 0.15`) lit Pip cutout plane, damped-spring move, idle bounce.
+- **Animation craft:** see `.agents/skills/viral-3d-short/ANIMATION_CRAFT.md`.
