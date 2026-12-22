@@ -1,0 +1,11 @@
+{
+  "episodeId": "EP003",
+  "title": "How One 4th-Grade Math Mistake Destroyed a $125M NASA Spaceship",
+  "text": "NASA destroyed a 125-million-dollar spacecraft over a fourth-grade math mistake. In 1998, they launched the Mars Climate Orbiter on a nine-month, 400-million-mile journey to study the Red Planet. Everything worked flawlessly. Every camera, every sensor, every thruster fired right on schedule. Until September 23rd, 1999. The spacecraft swooped behind Mars to lock into orbit, and its radio signal vanished forever. Engineers ran the numbers and discovered it hadn't orbited Mars at all. It had plunged over 100 miles too low and burned up in the atmosphere. So how did the smartest rocket scientists on Earth miss an entire planet? You see, two teams forgot to use the same ruler. The company that built the thrusters programmed them in American pounds. NASA's navigation team assumed the data was in metric newtons. For nine straight months, every tiny adjustment was more than four times off, which is how",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "ttsRate": "+18%",
+  "ttsPitch": "+3Hz",
+  "voiceTempo": 1.05,
+  "maxPauseSeconds": 0.10,
+  "tailSeconds": 0.05
+}

@@ -126,3 +126,30 @@ bash scripts/upload_gdrive.sh \
   1a95WhkprmqwmkeLHxjgrM1b13kM1VQSw
 ```
 
+---
+
+## 7. Permanent Channel Studio Standard (`Pip's Files` — EP003+)
+
+Every future episode MUST follow these 4 locked channel upgrades:
+
+1. **Blender 4.2.5 LTS Cycles + OpenImageDenoise + AgX High Contrast + Soft AREA Lights + Crisp 2.5D Pip:**
+   - Renderer: Official headless Blender 4.2.5 LTS (`CYCLES`, CPU, `OPENIMAGEDENOISE`, `RGB_ALBEDO_NORMAL`, `AgX` / `AgX - High Contrast`, `32` adaptive samples at `0.05` threshold, Fast GI Ambient Occlusion enabled, `720×1280` upscaled sharply to `1080×1920` via `ffmpeg lanczos`).
+   - Lighting: Large soft `AREA` key lights (warm golden key for setups; deep night-blue world + single warm soft-edged overhead spotlight cone for `"You see..."` pivots) + cool blue-purple fill/rim lighting. Never harsh point/sun glare.
+   - Materials: Matte/satin stylized PBR (`roughness 0.55–0.85`, zero plastic glare, clean elongated noise wood grain without harsh wavy stripes, Fresnel `rim_glow_hex` for planetary halos).
+   - Character: Crisp 2×-supersampled 2D inked **Pip** (`blender_engine/pip_2d_card.py`) mounted on an alpha-clipped (`alpha > 0.15`), lit 3D card (`Principled BSDF`, `roughness = 0.90`, `Specular = 0.08`) so real 3D lights illuminate him AND he casts true soft 3D shadows with ZERO rectangular border artifact.
+2. **Locked Channel Narrator Voice (`config/channel_voice.json` — Mandatory Forever):**
+   - Locked from **EP002 v1** (commit `ee86f45f`, JSON/Remotion build prior to Blender rewrite):
+     - Engine: `edge-tts`
+     - Voice ID: **`en-US-AndrewMultilingualNeural`**
+     - Speaking Rate: **`"+18%"`**
+     - Pitch: **`"+3Hz"`**
+     - Tempo (`atempo`): **`1.05`**
+     - Pause clamp: **`maxPauseSeconds: 0.10`**
+     - Seamless loop tail: **`tailSeconds: 0.05`**
+   - Both `scripts/build_audio.py` and `blender_engine/audio_and_captions.py` read `config/channel_voice.json` automatically so every episode shares one unmistakable voice forever.
+3. **Bold Upper-Third 2D Graphic Callout Text (ZERO PowerPoint Boxes):**
+   - Composite crisp bold uppercase ASS callout text directly over the video (`12%–26%` from top edge, clear of Pip's face and clear of the `22%`-from-bottom captions), white / mustard-yellow `#FFD43B` / alert-red `#FF4D4D` / bright green / cyan with thick `#0B0A0C` outline + soft drop shadow, `BorderStyle=1` (NO rectangular PowerPoint boxes!), animating in with a crisp **6-frame spring pop** synced to spoken words.
+4. **Strict Pacing Law (1 Scene Per Sentence + Max 3.5–4.0s Per Angle):**
+   - EVERY new sentence MUST trigger a brand-new scene or distinct 3D set.
+   - NO camera angle may hold longer than **`3.5–4.0s`**. Split longer sentences with an intentional mid-sentence camera angle cut (e.g., wide establishing → tight close-up reaction) synced to the audio beat.
+   - Keep foreground 3D props clear of Pip's face at all times.

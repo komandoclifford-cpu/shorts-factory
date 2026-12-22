@@ -10,8 +10,10 @@ episodes/*/chunks/
 episodes/*/qa_frames/
 episodes/*/qa_frames_3d/
 episodes/*/tmp_3d_frames/
+episodes/*/plates_3d/
 episodes/*/raw_words_cached.json
 episodes/*/raw_words_3d.json
+episodes/*/mapped_words_3d.json
 episodes/*/*.mp4
 episodes/*/*.wav
 episodes/*/*.mp3

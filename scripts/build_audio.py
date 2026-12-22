@@ -457,7 +457,7 @@ def synth_sfx(kind: str, sr: int = SR) -> np.ndarray:
     return np.stack([mono, mono], axis=1)
 
 
-def synth_storytelling_bed(total_samples: int, pivot_time: float = -1.0, sr: int = SR) -> np.ndarray:
+def synth_storytelling_bed(total_samples: int, pivot_time: float = -1.0, sr: int = SR, fade_out_s: float = 0.22) -> np.ndarray:
     """
     Synthesizes a warm, sneaky storytelling pizzicato/marimba rhythm bed
     (subtle rhythmic wooden plucks + warm upright bass pulse).
@@ -529,7 +529,7 @@ def synth_storytelling_bed(total_samples: int, pivot_time: float = -1.0, sr: int
     bed_r = signal.lfilter(b, a, bed_r)
 
     fade_in = min(int(0.06 * sr), total_samples)
-    fade_out = min(int(0.22 * sr), total_samples)
+    fade_out = min(int(fade_out_s * sr), total_samples)
     bed_l[:fade_in] *= np.linspace(0, 1, fade_in)
     bed_r[:fade_in] *= np.linspace(0, 1, fade_in)
     bed_l[-fade_out:] *= np.linspace(1, 0, fade_out)
@@ -586,13 +586,19 @@ def main() -> None:
     if not script_path.exists():
         raise FileNotFoundError(f"Missing {script_path}")
 
+    # Load locked channel voice standard (config/channel_voice.json) as default
+    channel_voice_cfg = {}
+    cv_path = REPO_ROOT / "config" / "channel_voice.json"
+    if cv_path.exists():
+        channel_voice_cfg = json.loads(cv_path.read_text(encoding="utf-8"))
+
     script = json.loads(script_path.read_text(encoding="utf-8"))
     ep_id = script["episodeId"]
     text = script["text"].strip()
-    voice = script.get("voice", "en-US-AndrewMultilingualNeural")
-    rate = script.get("ttsRate", "+18%")
-    pitch = script.get("ttsPitch", "+3Hz")
-    max_pause_s = float(script.get("maxPauseSeconds", 0.12))
+    voice = script.get("voice", channel_voice_cfg.get("voice", "en-US-AndrewMultilingualNeural"))
+    rate = script.get("ttsRate", channel_voice_cfg.get("ttsRate", "+18%"))
+    pitch = script.get("ttsPitch", channel_voice_cfg.get("ttsPitch", "+3Hz"))
+    max_pause_s = float(script.get("maxPauseSeconds", channel_voice_cfg.get("maxPauseSeconds", 0.10)))
 
     raw_wav = ep_dir / "voice_cached.wav"
     raw_words_path = ep_dir / "raw_words_cached.json"
@@ -612,14 +618,14 @@ def main() -> None:
                 fallback_espeak_tts(text, raw_wav)
         raw_words_path.write_text(json.dumps(raw_words), encoding="utf-8")
 
-    # 2. Aggressively trim dead air (>0.12s pauses) while preserving exact word mapping
-    voice_tempo = float(script.get("voiceTempo", 1.0))
+    # 2. Aggressively trim dead air (>max_pause_s pauses) while preserving exact word mapping
+    voice_tempo = float(script.get("voiceTempo", channel_voice_cfg.get("voiceTempo", 1.05)))
     voice_mono, trimmed_dur, mapped_words = trim_pauses_with_mapping(
         raw_wav, trimmed_wav, raw_words, max_pause_s=max_pause_s, voice_tempo=voice_tempo
     )
 
-    # 3. ZERO DEAD AIR RULE: exact trimmed voiceover duration + 0.25s tail
-    tail_s = float(script.get("tailSeconds", 0.25))
+    # 3. ZERO DEAD AIR RULE: exact trimmed voiceover duration + tight tail (0.05s default for seamless loop)
+    tail_s = float(script.get("tailSeconds", channel_voice_cfg.get("tailSeconds", 0.05)))
     final_dur = trimmed_dur + tail_s
     total_frames = int(math.ceil(final_dur * FPS))
     total_samples = int(math.ceil((total_frames / float(FPS)) * SR))

@@ -1,0 +1,177 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Shorts,DejaVu Sans,69,&H00FFFFFF,&H003BD4FF,&H000C0A0B,&H80000000,-1,0,0,0,100,100,2,0,1,8,4,2,70,108,422,1
+Style: Callout,DejaVu Sans,108,&H00FFFFFF,&H003BD4FF,&H000C0A0B,&H90000000,-1,0,0,0,100,100,2,0,1,14,6,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:00.28,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}NASA{\r} {\c&H00FFFFFF&}DESTROYED
+Dialogue: 0,0:00:00.28,0:00:00.72,Shorts,,0,0,0,,{\c&H00FFFFFF&}NASA {\c&H003BD4FF&\fscx108\fscy108}DESTROYED{\r}
+Dialogue: 0,0:00:00.79,0:00:00.86,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}A{\r} {\c&H00FFFFFF&}125-MILLION-DOLLAR
+Dialogue: 0,0:00:00.86,0:00:02.58,Shorts,,0,0,0,,{\c&H00FFFFFF&}A {\c&H003BD4FF&\fscx108\fscy108}125-MILLION-DOLLAR{\r}
+Dialogue: 0,0:00:02.58,0:00:03.19,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SPACECRAFT{\r}
+Dialogue: 0,0:00:03.31,0:00:03.46,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}OVER{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:03.46,0:00:03.53,Shorts,,0,0,0,,{\c&H00FFFFFF&}OVER {\c&H003BD4FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:00:03.51,0:00:04.07,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FOURTH-GRADE{\r}
+Dialogue: 0,0:00:04.08,0:00:04.33,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MATH{\r} {\c&H00FFFFFF&}MISTAKE.
+Dialogue: 0,0:00:04.33,0:00:04.80,Shorts,,0,0,0,,{\c&H00FFFFFF&}MATH {\c&H003BD4FF&\fscx108\fscy108}MISTAKE.{\r}
+Dialogue: 0,0:00:04.92,0:00:05.23,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}IN{\r} {\c&H00FFFFFF&}1998,
+Dialogue: 0,0:00:05.23,0:00:05.85,Shorts,,0,0,0,,{\c&H00FFFFFF&}IN {\c&H003BD4FF&\fscx108\fscy108}1998,{\r}
+Dialogue: 0,0:00:05.97,0:00:06.06,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THEY{\r} {\c&H00FFFFFF&}LAUNCHED
+Dialogue: 0,0:00:06.06,0:00:06.38,Shorts,,0,0,0,,{\c&H00FFFFFF&}THEY {\c&H003BD4FF&\fscx108\fscy108}LAUNCHED{\r}
+Dialogue: 0,0:00:06.39,0:00:06.45,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}MARS
+Dialogue: 0,0:00:06.45,0:00:06.75,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}MARS{\r}
+Dialogue: 0,0:00:06.75,0:00:07.08,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}CLIMATE{\r} {\c&H00FFFFFF&}ORBITER
+Dialogue: 0,0:00:07.08,0:00:07.48,Shorts,,0,0,0,,{\c&H00FFFFFF&}CLIMATE {\c&H003BD4FF&\fscx108\fscy108}ORBITER{\r}
+Dialogue: 0,0:00:07.48,0:00:07.57,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ON{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:07.57,0:00:07.64,Shorts,,0,0,0,,{\c&H00FFFFFF&}ON {\c&H003BD4FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:00:07.59,0:00:08.36,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}NINE-MONTH,{\r}
+Dialogue: 0,0:00:08.39,0:00:09.49,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}400-MILLION-MILE{\r}
+Dialogue: 0,0:00:09.49,0:00:10.00,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}JOURNEY{\r} {\c&H00FFFFFF&}TO
+Dialogue: 0,0:00:10.00,0:00:10.06,Shorts,,0,0,0,,{\c&H00FFFFFF&}JOURNEY {\c&H003BD4FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:10.04,0:00:10.32,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}STUDY{\r} {\c&H00FFFFFF&}THE
+Dialogue: 0,0:00:10.32,0:00:10.40,Shorts,,0,0,0,,{\c&H00FFFFFF&}STUDY {\c&H003BD4FF&\fscx108\fscy108}THE{\r}
+Dialogue: 0,0:00:10.41,0:00:10.59,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}RED{\r} {\c&H00FFFFFF&}PLANET.
+Dialogue: 0,0:00:10.59,0:00:10.97,Shorts,,0,0,0,,{\c&H00FFFFFF&}RED {\c&H003BD4FF&\fscx108\fscy108}PLANET.{\r}
+Dialogue: 0,0:00:11.06,0:00:11.36,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVERYTHING{\r}
+Dialogue: 0,0:00:11.36,0:00:11.55,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WORKED{\r} {\c&H00FFFFFF&}FLAWLESSLY.
+Dialogue: 0,0:00:11.55,0:00:12.21,Shorts,,0,0,0,,{\c&H00FFFFFF&}WORKED {\c&H003BD4FF&\fscx108\fscy108}FLAWLESSLY.{\r}
+Dialogue: 0,0:00:12.35,0:00:12.57,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVERY{\r} {\c&H00FFFFFF&}CAMERA,
+Dialogue: 0,0:00:12.57,0:00:13.07,Shorts,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H003BD4FF&\fscx108\fscy108}CAMERA,{\r}
+Dialogue: 0,0:00:13.24,0:00:13.43,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVERY{\r} {\c&H00FFFFFF&}SENSOR,
+Dialogue: 0,0:00:13.43,0:00:13.91,Shorts,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H003BD4FF&\fscx108\fscy108}SENSOR,{\r}
+Dialogue: 0,0:00:14.09,0:00:14.27,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVERY{\r} {\c&H00FFFFFF&}THRUSTER
+Dialogue: 0,0:00:14.27,0:00:14.61,Shorts,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H003BD4FF&\fscx108\fscy108}THRUSTER{\r}
+Dialogue: 0,0:00:14.61,0:00:14.90,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FIRED{\r} {\c&H00FFFFFF&}RIGHT
+Dialogue: 0,0:00:14.90,0:00:15.03,Shorts,,0,0,0,,{\c&H00FFFFFF&}FIRED {\c&H003BD4FF&\fscx108\fscy108}RIGHT{\r}
+Dialogue: 0,0:00:15.03,0:00:15.11,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ON{\r} {\c&H00FFFFFF&}SCHEDULE.
+Dialogue: 0,0:00:15.11,0:00:15.53,Shorts,,0,0,0,,{\c&H00FFFFFF&}ON {\c&H003BD4FF&\fscx108\fscy108}SCHEDULE.{\r}
+Dialogue: 0,0:00:15.62,0:00:15.85,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}UNTIL{\r} {\c&H00FFFFFF&}SEPTEMBER
+Dialogue: 0,0:00:15.85,0:00:16.97,Shorts,,0,0,0,,{\c&H00FFFFFF&}UNTIL {\c&H003BD4FF&\fscx108\fscy108}SEPTEMBER{\r}
+Dialogue: 0,0:00:16.97,0:00:17.47,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}23RD,{\r}
+Dialogue: 0,0:00:17.47,0:00:17.96,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}1999.{\r}
+Dialogue: 0,0:00:18.12,0:00:18.17,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}SPACECRAFT
+Dialogue: 0,0:00:18.14,0:00:18.67,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}SPACECRAFT{\r}
+Dialogue: 0,0:00:18.67,0:00:19.03,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SWOOPED{\r} {\c&H00FFFFFF&}BEHIND
+Dialogue: 0,0:00:19.03,0:00:19.42,Shorts,,0,0,0,,{\c&H00FFFFFF&}SWOOPED {\c&H003BD4FF&\fscx108\fscy108}BEHIND{\r}
+Dialogue: 0,0:00:19.42,0:00:20.00,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MARS{\r} {\c&H00FFFFFF&}TO
+Dialogue: 0,0:00:20.00,0:00:20.09,Shorts,,0,0,0,,{\c&H00FFFFFF&}MARS {\c&H003BD4FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:20.11,0:00:20.45,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}LOCK{\r} {\c&H00FFFFFF&}INTO
+Dialogue: 0,0:00:20.45,0:00:20.60,Shorts,,0,0,0,,{\c&H00FFFFFF&}LOCK {\c&H003BD4FF&\fscx108\fscy108}INTO{\r}
+Dialogue: 0,0:00:20.61,0:00:20.91,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ORBIT,{\r}
+Dialogue: 0,0:00:21.04,0:00:21.07,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}ITS
+Dialogue: 0,0:00:21.07,0:00:21.18,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}ITS{\r}
+Dialogue: 0,0:00:21.17,0:00:21.83,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}RADIO{\r} {\c&H00FFFFFF&}SIGNAL
+Dialogue: 0,0:00:21.83,0:00:22.30,Shorts,,0,0,0,,{\c&H00FFFFFF&}RADIO {\c&H003BD4FF&\fscx108\fscy108}SIGNAL{\r}
+Dialogue: 0,0:00:22.30,0:00:22.68,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}VANISHED{\r} {\c&H00FFFFFF&}FOREVER.
+Dialogue: 0,0:00:22.68,0:00:23.17,Shorts,,0,0,0,,{\c&H00FFFFFF&}VANISHED {\c&H003BD4FF&\fscx108\fscy108}FOREVER.{\r}
+Dialogue: 0,0:00:23.31,0:00:23.95,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ENGINEERS{\r} {\c&H00FFFFFF&}RAN
+Dialogue: 0,0:00:23.95,0:00:24.14,Shorts,,0,0,0,,{\c&H00FFFFFF&}ENGINEERS {\c&H003BD4FF&\fscx108\fscy108}RAN{\r}
+Dialogue: 0,0:00:24.14,0:00:24.20,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}NUMBERS
+Dialogue: 0,0:00:24.20,0:00:24.69,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}NUMBERS{\r}
+Dialogue: 0,0:00:24.81,0:00:24.88,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}DISCOVERED
+Dialogue: 0,0:00:24.88,0:00:25.36,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}DISCOVERED{\r}
+Dialogue: 0,0:00:25.38,0:00:25.44,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}IT{\r} {\c&H00FFFFFF&}HADN'T
+Dialogue: 0,0:00:25.44,0:00:25.93,Shorts,,0,0,0,,{\c&H00FFFFFF&}IT {\c&H003BD4FF&\fscx108\fscy108}HADN'T{\r}
+Dialogue: 0,0:00:25.93,0:00:26.21,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ORBITED{\r} {\c&H00FFFFFF&}MARS
+Dialogue: 0,0:00:26.21,0:00:26.46,Shorts,,0,0,0,,{\c&H00FFFFFF&}ORBITED {\c&H003BD4FF&\fscx108\fscy108}MARS{\r}
+Dialogue: 0,0:00:26.48,0:00:26.53,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AT{\r} {\c&H00FFFFFF&}ALL.
+Dialogue: 0,0:00:26.53,0:00:26.77,Shorts,,0,0,0,,{\c&H00FFFFFF&}AT {\c&H003BD4FF&\fscx108\fscy108}ALL.{\r}
+Dialogue: 0,0:00:26.91,0:00:26.95,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}IT{\r} {\c&H00FFFFFF&}HAD
+Dialogue: 0,0:00:26.95,0:00:27.06,Shorts,,0,0,0,,{\c&H00FFFFFF&}IT {\c&H003BD4FF&\fscx108\fscy108}HAD{\r}
+Dialogue: 0,0:00:27.06,0:00:27.58,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PLUNGED{\r} {\c&H00FFFFFF&}OVER
+Dialogue: 0,0:00:27.58,0:00:27.80,Shorts,,0,0,0,,{\c&H00FFFFFF&}PLUNGED {\c&H003BD4FF&\fscx108\fscy108}OVER{\r}
+Dialogue: 0,0:00:27.81,0:00:28.06,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}100{\r} {\c&H00FFFFFF&}MILES
+Dialogue: 0,0:00:28.06,0:00:28.47,Shorts,,0,0,0,,{\c&H00FFFFFF&}100 {\c&H003BD4FF&\fscx108\fscy108}MILES{\r}
+Dialogue: 0,0:00:28.48,0:00:28.74,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TOO{\r} {\c&H00FFFFFF&}LOW
+Dialogue: 0,0:00:28.74,0:00:29.11,Shorts,,0,0,0,,{\c&H00FFFFFF&}TOO {\c&H003BD4FF&\fscx108\fscy108}LOW{\r}
+Dialogue: 0,0:00:29.22,0:00:29.32,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AND{\r} {\c&H00FFFFFF&}BURNED
+Dialogue: 0,0:00:29.32,0:00:29.64,Shorts,,0,0,0,,{\c&H00FFFFFF&}AND {\c&H003BD4FF&\fscx108\fscy108}BURNED{\r}
+Dialogue: 0,0:00:29.64,0:00:29.90,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}UP{\r} {\c&H00FFFFFF&}IN
+Dialogue: 0,0:00:29.90,0:00:29.96,Shorts,,0,0,0,,{\c&H00FFFFFF&}UP {\c&H003BD4FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:29.95,0:00:30.02,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}ATMOSPHERE.
+Dialogue: 0,0:00:30.02,0:00:30.60,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}ATMOSPHERE.{\r}
+Dialogue: 0,0:00:30.72,0:00:30.86,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SO{\r} {\c&H00FFFFFF&}HOW
+Dialogue: 0,0:00:30.86,0:00:30.95,Shorts,,0,0,0,,{\c&H00FFFFFF&}SO {\c&H003BD4FF&\fscx108\fscy108}HOW{\r}
+Dialogue: 0,0:00:30.96,0:00:31.05,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}DID{\r} {\c&H00FFFFFF&}THE
+Dialogue: 0,0:00:31.05,0:00:31.11,Shorts,,0,0,0,,{\c&H00FFFFFF&}DID {\c&H003BD4FF&\fscx108\fscy108}THE{\r}
+Dialogue: 0,0:00:31.11,0:00:31.67,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SMARTEST{\r} {\c&H00FFFFFF&}ROCKET
+Dialogue: 0,0:00:31.67,0:00:31.97,Shorts,,0,0,0,,{\c&H00FFFFFF&}SMARTEST {\c&H003BD4FF&\fscx108\fscy108}ROCKET{\r}
+Dialogue: 0,0:00:31.97,0:00:32.45,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SCIENTISTS{\r}
+Dialogue: 0,0:00:32.46,0:00:32.77,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ON{\r} {\c&H00FFFFFF&}EARTH
+Dialogue: 0,0:00:32.77,0:00:33.05,Shorts,,0,0,0,,{\c&H00FFFFFF&}ON {\c&H003BD4FF&\fscx108\fscy108}EARTH{\r}
+Dialogue: 0,0:00:33.06,0:00:33.40,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}MISS{\r} {\c&H00FFFFFF&}AN
+Dialogue: 0,0:00:33.40,0:00:33.47,Shorts,,0,0,0,,{\c&H00FFFFFF&}MISS {\c&H003BD4FF&\fscx108\fscy108}AN{\r}
+Dialogue: 0,0:00:33.45,0:00:33.83,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ENTIRE{\r} {\c&H00FFFFFF&}PLANET?
+Dialogue: 0,0:00:33.83,0:00:34.19,Shorts,,0,0,0,,{\c&H00FFFFFF&}ENTIRE {\c&H003BD4FF&\fscx108\fscy108}PLANET?{\r}
+Dialogue: 0,0:00:34.29,0:00:34.35,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}YOU{\r} {\c&H00FFFFFF&}SEE,
+Dialogue: 0,0:00:34.35,0:00:34.66,Shorts,,0,0,0,,{\c&H00FFFFFF&}YOU {\c&H003BD4FF&\fscx108\fscy108}SEE,{\r}
+Dialogue: 0,0:00:34.82,0:00:34.95,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TWO{\r} {\c&H00FFFFFF&}TEAMS
+Dialogue: 0,0:00:34.95,0:00:35.17,Shorts,,0,0,0,,{\c&H00FFFFFF&}TWO {\c&H003BD4FF&\fscx108\fscy108}TEAMS{\r}
+Dialogue: 0,0:00:35.18,0:00:35.47,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FORGOT{\r} {\c&H00FFFFFF&}TO
+Dialogue: 0,0:00:35.47,0:00:35.54,Shorts,,0,0,0,,{\c&H00FFFFFF&}FORGOT {\c&H003BD4FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:35.54,0:00:35.81,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}USE{\r} {\c&H00FFFFFF&}THE
+Dialogue: 0,0:00:35.81,0:00:35.88,Shorts,,0,0,0,,{\c&H00FFFFFF&}USE {\c&H003BD4FF&\fscx108\fscy108}THE{\r}
+Dialogue: 0,0:00:35.89,0:00:36.17,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}SAME{\r} {\c&H00FFFFFF&}RULER.
+Dialogue: 0,0:00:36.17,0:00:36.50,Shorts,,0,0,0,,{\c&H00FFFFFF&}SAME {\c&H003BD4FF&\fscx108\fscy108}RULER.{\r}
+Dialogue: 0,0:00:36.62,0:00:36.65,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}COMPANY
+Dialogue: 0,0:00:36.65,0:00:36.95,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}COMPANY{\r}
+Dialogue: 0,0:00:36.95,0:00:37.14,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THAT{\r} {\c&H00FFFFFF&}BUILT
+Dialogue: 0,0:00:37.14,0:00:37.36,Shorts,,0,0,0,,{\c&H00FFFFFF&}THAT {\c&H003BD4FF&\fscx108\fscy108}BUILT{\r}
+Dialogue: 0,0:00:37.36,0:00:37.43,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}THRUSTERS
+Dialogue: 0,0:00:37.43,0:00:38.00,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}THRUSTERS{\r}
+Dialogue: 0,0:00:38.02,0:00:38.57,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}PROGRAMMED{\r}
+Dialogue: 0,0:00:38.57,0:00:38.84,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THEM{\r} {\c&H00FFFFFF&}IN
+Dialogue: 0,0:00:38.84,0:00:38.91,Shorts,,0,0,0,,{\c&H00FFFFFF&}THEM {\c&H003BD4FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:38.92,0:00:39.27,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}AMERICAN{\r} {\c&H00FFFFFF&}POUNDS.
+Dialogue: 0,0:00:39.27,0:00:39.77,Shorts,,0,0,0,,{\c&H00FFFFFF&}AMERICAN {\c&H003BD4FF&\fscx108\fscy108}POUNDS.{\r}
+Dialogue: 0,0:00:39.90,0:00:40.19,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}NASA'S{\r} {\c&H00FFFFFF&}NAVIGATION
+Dialogue: 0,0:00:40.19,0:00:40.68,Shorts,,0,0,0,,{\c&H00FFFFFF&}NASA'S {\c&H003BD4FF&\fscx108\fscy108}NAVIGATION{\r}
+Dialogue: 0,0:00:40.68,0:00:41.10,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TEAM{\r} {\c&H00FFFFFF&}ASSUMED
+Dialogue: 0,0:00:41.10,0:00:41.47,Shorts,,0,0,0,,{\c&H00FFFFFF&}TEAM {\c&H003BD4FF&\fscx108\fscy108}ASSUMED{\r}
+Dialogue: 0,0:00:41.47,0:00:41.56,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THE{\r} {\c&H00FFFFFF&}DATA
+Dialogue: 0,0:00:41.56,0:00:41.91,Shorts,,0,0,0,,{\c&H00FFFFFF&}THE {\c&H003BD4FF&\fscx108\fscy108}DATA{\r}
+Dialogue: 0,0:00:42.09,0:00:42.19,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WAS{\r} {\c&H00FFFFFF&}IN
+Dialogue: 0,0:00:42.19,0:00:42.28,Shorts,,0,0,0,,{\c&H00FFFFFF&}WAS {\c&H003BD4FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:42.28,0:00:42.56,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}METRIC{\r} {\c&H00FFFFFF&}NEWTONS.
+Dialogue: 0,0:00:42.56,0:00:43.04,Shorts,,0,0,0,,{\c&H00FFFFFF&}METRIC {\c&H003BD4FF&\fscx108\fscy108}NEWTONS.{\r}
+Dialogue: 0,0:00:43.16,0:00:43.22,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}FOR{\r} {\c&H00FFFFFF&}NINE
+Dialogue: 0,0:00:43.22,0:00:43.42,Shorts,,0,0,0,,{\c&H00FFFFFF&}FOR {\c&H003BD4FF&\fscx108\fscy108}NINE{\r}
+Dialogue: 0,0:00:43.42,0:00:43.64,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}STRAIGHT{\r} {\c&H00FFFFFF&}MONTHS,
+Dialogue: 0,0:00:43.64,0:00:44.05,Shorts,,0,0,0,,{\c&H00FFFFFF&}STRAIGHT {\c&H003BD4FF&\fscx108\fscy108}MONTHS,{\r}
+Dialogue: 0,0:00:44.22,0:00:44.40,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}EVERY{\r} {\c&H00FFFFFF&}TINY
+Dialogue: 0,0:00:44.40,0:00:44.74,Shorts,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H003BD4FF&\fscx108\fscy108}TINY{\r}
+Dialogue: 0,0:00:44.74,0:00:45.22,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}ADJUSTMENT{\r}
+Dialogue: 0,0:00:45.30,0:00:45.48,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WAS{\r} {\c&H00FFFFFF&}MORE
+Dialogue: 0,0:00:45.48,0:00:45.75,Shorts,,0,0,0,,{\c&H00FFFFFF&}WAS {\c&H003BD4FF&\fscx108\fscy108}MORE{\r}
+Dialogue: 0,0:00:45.76,0:00:45.85,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}THAN{\r} {\c&H00FFFFFF&}FOUR
+Dialogue: 0,0:00:45.85,0:00:46.09,Shorts,,0,0,0,,{\c&H00FFFFFF&}THAN {\c&H003BD4FF&\fscx108\fscy108}FOUR{\r}
+Dialogue: 0,0:00:46.09,0:00:46.36,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}TIMES{\r} {\c&H00FFFFFF&}OFF,
+Dialogue: 0,0:00:46.36,0:00:46.64,Shorts,,0,0,0,,{\c&H00FFFFFF&}TIMES {\c&H003BD4FF&\fscx108\fscy108}OFF,{\r}
+Dialogue: 0,0:00:46.78,0:00:46.86,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}WHICH{\r} {\c&H00FFFFFF&}IS
+Dialogue: 0,0:00:46.86,0:00:46.94,Shorts,,0,0,0,,{\c&H00FFFFFF&}WHICH {\c&H003BD4FF&\fscx108\fscy108}IS{\r}
+Dialogue: 0,0:00:46.95,0:00:47.23,Shorts,,0,0,0,,{\c&H003BD4FF&\fscx108\fscy108}HOW{\r}
+Dialogue: 1,0:00:00.08,0:00:03.30,Callout,,0,0,0,,{\an5\pos(540,330)\fs146\c&H003BD4FF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}$125M
+Dialogue: 1,0:00:03.35,0:00:04.93,Callout,,0,0,0,,{\an5\pos(540,335)\fs106\c&H004D4DFF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}4TH-GRADE\NMISTAKE
+Dialogue: 1,0:00:05.01,0:00:07.47,Callout,,0,0,0,,{\an5\pos(540,310)\fs134\c&H003BD4FF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}1998
+Dialogue: 1,0:00:08.39,0:00:11.07,Callout,,0,0,0,,{\an5\pos(540,335)\fs104\c&H00FFFFFF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}400 MILLION\NMILES
+Dialogue: 1,0:00:11.13,0:00:12.37,Callout,,0,0,0,,{\an5\pos(540,325)\fs106\c&H007BFF63&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}100% PERFECT
+Dialogue: 1,0:00:12.57,0:00:15.63,Callout,,0,0,0,,{\an5\pos(540,230)\fs82\c&H007BFF63&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}CAMERAS ✓
+Dialogue: 1,0:00:13.43,0:00:15.63,Callout,,0,0,0,,{\an5\pos(540,322)\fs82\c&H007BFF63&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}SENSORS ✓
+Dialogue: 1,0:00:14.27,0:00:15.63,Callout,,0,0,0,,{\an5\pos(540,414)\fs82\c&H007BFF63&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}THRUSTERS ✓
+Dialogue: 1,0:00:15.69,0:00:18.13,Callout,,0,0,0,,{\an5\pos(540,315)\fs112\c&H004D4DFF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}SEPT 23,\N1999
+Dialogue: 1,0:00:21.08,0:00:23.30,Callout,,0,0,0,,{\an5\pos(540,315)\fs110\c&H004D4DFF&\fscx35\fscy35\t(0,100,\fscx112\fscy112)\t(100,170,\fscx100\fscy100)\t(260,360,\alpha&H55&)\t(360,460,\alpha&H00&)\t(660,760,\alpha&H55&)\t(760,860,\alpha&H00&)\t(1060,1160,\alpha&H55&)\t(1160,1260,\alpha&H00&)}SIGNAL LOST
+Dialogue: 1,0:00:23.38,0:00:26.90,Callout,,0,0,0,,{\an5\pos(540,315)\fs110\c&H004D4DFF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}ZERO ORBIT
+Dialogue: 1,0:00:26.98,0:00:30.73,Callout,,0,0,0,,{\an5\pos(540,315)\fs104\c&H004D4DFF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}100 MILES\NTOO LOW
+Dialogue: 1,0:00:30.81,0:00:34.30,Callout,,0,0,0,,{\an5\pos(540,255)\fs142\c&H003BD4FF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}HOW?!
+Dialogue: 1,0:00:34.38,0:00:36.63,Callout,,0,0,0,,{\an5\pos(540,320)\fs108\c&H003BD4FF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}WRONG RULER
+Dialogue: 1,0:00:36.71,0:00:39.90,Callout,,0,0,0,,{\an5\pos(540,335)\fs98\c&H004D4DFF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}AMERICAN\NPOUNDS (LB)
+Dialogue: 1,0:00:39.98,0:00:43.17,Callout,,0,0,0,,{\an5\pos(540,335)\fs98\c&H00FFE659&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}METRIC\NNEWTONS (N)
+Dialogue: 1,0:00:43.29,0:00:47.33,Callout,,0,0,0,,{\an5\pos(540,325)\fs134\c&H003BD4FF&\fscx35\fscy35\t(0,110,\fscx114\fscy114)\t(110,175,\fscx97\fscy97)\t(175,205,\fscx100\fscy100)}4.45x OFF

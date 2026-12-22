@@ -1,0 +1,11 @@
+{
+  "channel": "Pip's Files",
+  "lockedFrom": "EP002 v1 (commit ee86f45f, JSON/Remotion build prior to Blender rewrite)",
+  "engine": "edge-tts",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "ttsRate": "+18%",
+  "ttsPitch": "+3Hz",
+  "voiceTempo": 1.05,
+  "maxPauseSeconds": 0.10,
+  "tailSeconds": 0.05
+}

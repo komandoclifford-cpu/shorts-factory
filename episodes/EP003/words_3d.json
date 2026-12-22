@@ -1,0 +1,732 @@
+[
+  {
+    "word": "NASA",
+    "start": 0.02,
+    "end": 0.283
+  },
+  {
+    "word": "destroyed",
+    "start": 0.283,
+    "end": 0.717
+  },
+  {
+    "word": "a",
+    "start": 0.787,
+    "end": 0.852
+  },
+  {
+    "word": "125-million-dollar",
+    "start": 0.858,
+    "end": 2.585
+  },
+  {
+    "word": "spacecraft",
+    "start": 2.585,
+    "end": 3.19
+  },
+  {
+    "word": "over",
+    "start": 3.31,
+    "end": 3.463
+  },
+  {
+    "word": "a",
+    "start": 3.463,
+    "end": 3.528
+  },
+  {
+    "word": "fourth-grade",
+    "start": 3.513,
+    "end": 4.068
+  },
+  {
+    "word": "math",
+    "start": 4.078,
+    "end": 4.331
+  },
+  {
+    "word": "mistake.",
+    "start": 4.331,
+    "end": 4.805
+  },
+  {
+    "word": "In",
+    "start": 4.92,
+    "end": 5.229
+  },
+  {
+    "word": "1998,",
+    "start": 5.229,
+    "end": 5.846
+  },
+  {
+    "word": "they",
+    "start": 5.97,
+    "end": 6.049
+  },
+  {
+    "word": "launched",
+    "start": 6.059,
+    "end": 6.382
+  },
+  {
+    "word": "the",
+    "start": 6.392,
+    "end": 6.457
+  },
+  {
+    "word": "Mars",
+    "start": 6.452,
+    "end": 6.755
+  },
+  {
+    "word": "Climate",
+    "start": 6.755,
+    "end": 7.078
+  },
+  {
+    "word": "Orbiter",
+    "start": 7.078,
+    "end": 7.481
+  },
+  {
+    "word": "on",
+    "start": 7.481,
+    "end": 7.572
+  },
+  {
+    "word": "a",
+    "start": 7.572,
+    "end": 7.637
+  },
+  {
+    "word": "nine-month,",
+    "start": 7.592,
+    "end": 8.359
+  },
+  {
+    "word": "400-million-mile",
+    "start": 8.39,
+    "end": 9.491
+  },
+  {
+    "word": "journey",
+    "start": 9.491,
+    "end": 9.844
+  },
+  {
+    "word": "to",
+    "start": 10.0,
+    "end": 10.065
+  },
+  {
+    "word": "study",
+    "start": 10.036,
+    "end": 10.319
+  },
+  {
+    "word": "the",
+    "start": 10.319,
+    "end": 10.4
+  },
+  {
+    "word": "Red",
+    "start": 10.41,
+    "end": 10.591
+  },
+  {
+    "word": "Planet.",
+    "start": 10.591,
+    "end": 10.975
+  },
+  {
+    "word": "Everything",
+    "start": 11.06,
+    "end": 11.36
+  },
+  {
+    "word": "worked",
+    "start": 11.36,
+    "end": 11.552
+  },
+  {
+    "word": "flawlessly.",
+    "start": 11.552,
+    "end": 12.208
+  },
+  {
+    "word": "Every",
+    "start": 12.351,
+    "end": 12.562
+  },
+  {
+    "word": "camera,",
+    "start": 12.572,
+    "end": 13.067
+  },
+  {
+    "word": "every",
+    "start": 13.24,
+    "end": 13.421
+  },
+  {
+    "word": "sensor,",
+    "start": 13.431,
+    "end": 13.915
+  },
+  {
+    "word": "every",
+    "start": 14.09,
+    "end": 14.27
+  },
+  {
+    "word": "thruster",
+    "start": 14.27,
+    "end": 14.613
+  },
+  {
+    "word": "fired",
+    "start": 14.613,
+    "end": 14.905
+  },
+  {
+    "word": "right",
+    "start": 14.905,
+    "end": 15.026
+  },
+  {
+    "word": "on",
+    "start": 15.026,
+    "end": 15.107
+  },
+  {
+    "word": "schedule.",
+    "start": 15.107,
+    "end": 15.531
+  },
+  {
+    "word": "Until",
+    "start": 15.624,
+    "end": 15.836
+  },
+  {
+    "word": "September",
+    "start": 15.846,
+    "end": 16.968
+  },
+  {
+    "word": "23rd,",
+    "start": 16.968,
+    "end": 17.466
+  },
+  {
+    "word": "1999.",
+    "start": 17.466,
+    "end": 17.965
+  },
+  {
+    "word": "The",
+    "start": 18.12,
+    "end": 18.185
+  },
+  {
+    "word": "spacecraft",
+    "start": 18.138,
+    "end": 18.673
+  },
+  {
+    "word": "swooped",
+    "start": 18.673,
+    "end": 19.026
+  },
+  {
+    "word": "behind",
+    "start": 19.026,
+    "end": 19.419
+  },
+  {
+    "word": "Mars",
+    "start": 19.419,
+    "end": 19.863
+  },
+  {
+    "word": "to",
+    "start": 20.004,
+    "end": 20.095
+  },
+  {
+    "word": "lock",
+    "start": 20.105,
+    "end": 20.438
+  },
+  {
+    "word": "into",
+    "start": 20.448,
+    "end": 20.6
+  },
+  {
+    "word": "orbit,",
+    "start": 20.61,
+    "end": 20.912
+  },
+  {
+    "word": "and",
+    "start": 21.04,
+    "end": 21.105
+  },
+  {
+    "word": "its",
+    "start": 21.066,
+    "end": 21.157
+  },
+  {
+    "word": "radio",
+    "start": 21.167,
+    "end": 21.681
+  },
+  {
+    "word": "signal",
+    "start": 21.833,
+    "end": 22.297
+  },
+  {
+    "word": "vanished",
+    "start": 22.297,
+    "end": 22.68
+  },
+  {
+    "word": "forever.",
+    "start": 22.68,
+    "end": 23.174
+  },
+  {
+    "word": "Engineers",
+    "start": 23.31,
+    "end": 23.811
+  },
+  {
+    "word": "ran",
+    "start": 23.953,
+    "end": 24.144
+  },
+  {
+    "word": "the",
+    "start": 24.144,
+    "end": 24.209
+  },
+  {
+    "word": "numbers",
+    "start": 24.205,
+    "end": 24.689
+  },
+  {
+    "word": "and",
+    "start": 24.81,
+    "end": 24.881
+  },
+  {
+    "word": "discovered",
+    "start": 24.881,
+    "end": 25.365
+  },
+  {
+    "word": "it",
+    "start": 25.376,
+    "end": 25.441
+  },
+  {
+    "word": "hadn't",
+    "start": 25.436,
+    "end": 25.93
+  },
+  {
+    "word": "orbited",
+    "start": 25.93,
+    "end": 26.203
+  },
+  {
+    "word": "Mars",
+    "start": 26.213,
+    "end": 26.465
+  },
+  {
+    "word": "at",
+    "start": 26.475,
+    "end": 26.54
+  },
+  {
+    "word": "all.",
+    "start": 26.526,
+    "end": 26.768
+  },
+  {
+    "word": "It",
+    "start": 26.911,
+    "end": 26.976
+  },
+  {
+    "word": "had",
+    "start": 26.951,
+    "end": 27.062
+  },
+  {
+    "word": "plunged",
+    "start": 27.062,
+    "end": 27.576
+  },
+  {
+    "word": "over",
+    "start": 27.576,
+    "end": 27.798
+  },
+  {
+    "word": "100",
+    "start": 27.808,
+    "end": 28.058
+  },
+  {
+    "word": "miles",
+    "start": 28.058,
+    "end": 28.474
+  },
+  {
+    "word": "too",
+    "start": 28.484,
+    "end": 28.737
+  },
+  {
+    "word": "low",
+    "start": 28.737,
+    "end": 29.11
+  },
+  {
+    "word": "and",
+    "start": 29.221,
+    "end": 29.312
+  },
+  {
+    "word": "burned",
+    "start": 29.322,
+    "end": 29.635
+  },
+  {
+    "word": "up",
+    "start": 29.645,
+    "end": 29.816
+  },
+  {
+    "word": "in",
+    "start": 29.897,
+    "end": 29.962
+  },
+  {
+    "word": "the",
+    "start": 29.947,
+    "end": 30.012
+  },
+  {
+    "word": "atmosphere.",
+    "start": 30.018,
+    "end": 30.603
+  },
+  {
+    "word": "So",
+    "start": 30.72,
+    "end": 30.857
+  },
+  {
+    "word": "how",
+    "start": 30.857,
+    "end": 30.948
+  },
+  {
+    "word": "did",
+    "start": 30.958,
+    "end": 31.049
+  },
+  {
+    "word": "the",
+    "start": 31.049,
+    "end": 31.114
+  },
+  {
+    "word": "smartest",
+    "start": 31.109,
+    "end": 31.664
+  },
+  {
+    "word": "rocket",
+    "start": 31.674,
+    "end": 31.967
+  },
+  {
+    "word": "scientists",
+    "start": 31.967,
+    "end": 32.451
+  },
+  {
+    "word": "on",
+    "start": 32.461,
+    "end": 32.683
+  },
+  {
+    "word": "Earth",
+    "start": 32.774,
+    "end": 33.046
+  },
+  {
+    "word": "miss",
+    "start": 33.057,
+    "end": 33.339
+  },
+  {
+    "word": "an",
+    "start": 33.4,
+    "end": 33.465
+  },
+  {
+    "word": "entire",
+    "start": 33.45,
+    "end": 33.823
+  },
+  {
+    "word": "planet?",
+    "start": 33.833,
+    "end": 34.186
+  },
+  {
+    "word": "You",
+    "start": 34.29,
+    "end": 34.355
+  },
+  {
+    "word": "see,",
+    "start": 34.35,
+    "end": 34.663
+  },
+  {
+    "word": "two",
+    "start": 34.82,
+    "end": 34.936
+  },
+  {
+    "word": "teams",
+    "start": 34.946,
+    "end": 35.168
+  },
+  {
+    "word": "forgot",
+    "start": 35.178,
+    "end": 35.47
+  },
+  {
+    "word": "to",
+    "start": 35.47,
+    "end": 35.541
+  },
+  {
+    "word": "use",
+    "start": 35.541,
+    "end": 35.813
+  },
+  {
+    "word": "the",
+    "start": 35.813,
+    "end": 35.884
+  },
+  {
+    "word": "same",
+    "start": 35.894,
+    "end": 36.166
+  },
+  {
+    "word": "ruler.",
+    "start": 36.166,
+    "end": 36.499
+  },
+  {
+    "word": "The",
+    "start": 36.62,
+    "end": 36.685
+  },
+  {
+    "word": "company",
+    "start": 36.653,
+    "end": 36.955
+  },
+  {
+    "word": "that",
+    "start": 36.955,
+    "end": 37.137
+  },
+  {
+    "word": "built",
+    "start": 37.137,
+    "end": 37.359
+  },
+  {
+    "word": "the",
+    "start": 37.359,
+    "end": 37.429
+  },
+  {
+    "word": "thrusters",
+    "start": 37.429,
+    "end": 38.004
+  },
+  {
+    "word": "programmed",
+    "start": 38.015,
+    "end": 38.569
+  },
+  {
+    "word": "them",
+    "start": 38.569,
+    "end": 38.751
+  },
+  {
+    "word": "in",
+    "start": 38.842,
+    "end": 38.912
+  },
+  {
+    "word": "American",
+    "start": 38.923,
+    "end": 39.266
+  },
+  {
+    "word": "pounds.",
+    "start": 39.266,
+    "end": 39.77
+  },
+  {
+    "word": "NASA's",
+    "start": 39.9,
+    "end": 40.185
+  },
+  {
+    "word": "navigation",
+    "start": 40.185,
+    "end": 40.68
+  },
+  {
+    "word": "team",
+    "start": 40.68,
+    "end": 40.992
+  },
+  {
+    "word": "assumed",
+    "start": 41.103,
+    "end": 41.467
+  },
+  {
+    "word": "the",
+    "start": 41.467,
+    "end": 41.557
+  },
+  {
+    "word": "data",
+    "start": 41.557,
+    "end": 41.91
+  },
+  {
+    "word": "was",
+    "start": 42.09,
+    "end": 42.194
+  },
+  {
+    "word": "in",
+    "start": 42.194,
+    "end": 42.284
+  },
+  {
+    "word": "metric",
+    "start": 42.284,
+    "end": 42.557
+  },
+  {
+    "word": "newtons.",
+    "start": 42.557,
+    "end": 43.041
+  },
+  {
+    "word": "For",
+    "start": 43.16,
+    "end": 43.225
+  },
+  {
+    "word": "nine",
+    "start": 43.215,
+    "end": 43.417
+  },
+  {
+    "word": "straight",
+    "start": 43.417,
+    "end": 43.639
+  },
+  {
+    "word": "months,",
+    "start": 43.639,
+    "end": 44.052
+  },
+  {
+    "word": "every",
+    "start": 44.22,
+    "end": 44.386
+  },
+  {
+    "word": "tiny",
+    "start": 44.396,
+    "end": 44.739
+  },
+  {
+    "word": "adjustment",
+    "start": 44.739,
+    "end": 45.223
+  },
+  {
+    "word": "was",
+    "start": 45.304,
+    "end": 45.466
+  },
+  {
+    "word": "more",
+    "start": 45.476,
+    "end": 45.748
+  },
+  {
+    "word": "than",
+    "start": 45.758,
+    "end": 45.849
+  },
+  {
+    "word": "four",
+    "start": 45.849,
+    "end": 46.091
+  },
+  {
+    "word": "times",
+    "start": 46.091,
+    "end": 46.363
+  },
+  {
+    "word": "off,",
+    "start": 46.363,
+    "end": 46.636
+  },
+  {
+    "word": "which",
+    "start": 46.78,
+    "end": 46.858
+  },
+  {
+    "word": "is",
+    "start": 46.858,
+    "end": 46.939
+  },
+  {
+    "word": "how",
+    "start": 46.949,
+    "end": 47.232
+  }
+]
